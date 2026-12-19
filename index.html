@@ -47,6 +47,14 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .test[hidden],.paper .sub[hidden]{display:none!important}
 }
 @media screen and (max-width:680px){#topicList{grid-template-columns:1fr}#tools select{max-width:100%;flex:1 1 42%}}
+@media screen{
+ .reviewLink{display:inline-flex;align-items:center;padding:5px 10px;margin:4px 5px 0 0;border-radius:8px;color:#08544d;background:#e6f4ef;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:34px;white-space:nowrap}
+ .reviewTarget{background:#f0f8f5;box-shadow:inset 3px 0 var(--green);padding-inline:10px;border-radius:6px}
+ .reviewBack{display:block;margin-top:12px;border-color:var(--green);font-size:14px;color:var(--green);padding:9px 13px;font-weight:600}
+ .reviewLink:focus-visible,.reviewBack:focus-visible{outline:2px solid #09705f;outline-offset:3px}
+ .reviewLink:hover,.reviewBack:hover{background:#d9eee8}
+}
+@media print{.reviewBack{display:none!important}}
 [hidden]{display:none!important}
 #gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(155deg,#113e3b 0%,#125650 42%,#f2f5ef 42%);padding:26px 15px}
 .welcome{width:min(100%,430px);background:#fff;border-radius:19px;padding:clamp(24px,5vw,40px);box-shadow:0 15px 50px #113e3b24}
@@ -459,7 +467,7 @@ function filterQuiz(){
 }
 el('qtrack').onchange=el('qlevel').onchange=filterQuiz;
 el('track').onchange=refresh;
-function change(v,plan=false){el('track').value='';el('qtrack').value='';el('qlevel').value='';mode=v;daily=plan;miss=false;el('region').value='';el('period').value='';el('group').value='';el('level').value='';el('search').value='';
+function change(v,plan=false){clearReview();el('track').value='';el('qtrack').value='';el('qlevel').value='';mode=v;daily=plan;miss=false;el('region').value='';el('period').value='';el('group').value='';el('level').value='';el('search').value='';
  list('nav button').forEach(b=>b.classList.toggle('active',b.id===v));show('tools',['read','practice'].includes(v)&&!daily);show('cover',v==='read');show('book',['read','quiz','write'].includes(v));show('flash',v==='practice');show('today',v==='home');show('guide',v==='update');show('backup',false);list('.paper,.keys').forEach(p=>p.hidden=v!=='quiz');show('quizTools',v==='quiz');if(v==='quiz')filterQuiz();list('.writing').forEach(p=>p.hidden=v!=='write');refresh();window.scrollTo(0,0)}
 list('nav button').forEach(b=>b.onclick=()=>change(b.id));
 el('start').onclick=()=>change('practice',!!(dueList().length+newList().length));
@@ -483,10 +491,53 @@ function quizView(){
  btn.onclick=()=>{let pick=btn.dataset.answer,changes={[id]:{choice:pick}};
  if(pick!==key)for(let k of links.split(' ')){let r=get(k);changes[k]={stage:0,bad:true,due:today,first:r.first??0,last:r.last??0}}
  save(changes);quizView()}
- });e.querySelector('.reason').textContent=choice?((choice===key?'答对了。':'正确选项为 '+key+'。')+reason+'　回看 '+links):''})
+ });
+ const detail=e.querySelector('.reason');
+ detail.replaceChildren();
+ if(!choice)return;
+ detail.append((choice===key?'答对了。':'正确选项为 '+key+'。')+reason+' ');
+ for(const ref of links.split(' ')){
+  const a=document.createElement('a');a.href='#'+ref;a.className='reviewLink';a.textContent='回看 '+ref;
+  detail.append(a)
+ }
+ })
 }
 let retry=document.createElement('button');retry.textContent='重新做题';retry.onclick=()=>{save(Object.fromEntries(testIds.map(k=>[k,{choice:''}])));quizView();window.scrollTo(0,0)};document.querySelector('.paper .sub').append('　',retry);retry.className='retry';
-list('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();change('read');let t=el(a.hash.slice(1));t.classList.add('seen');t.scrollIntoView()});
+let activeReview=null;
+function clearReview(){
+ if(!activeReview)return;
+ const {target,back,seen}=activeReview;
+ target.classList.remove('reviewTarget');if(!seen)target.classList.remove('seen');
+ back.remove();activeReview=null
+}
+el('book').addEventListener('click',evt=>{
+ const link=evt.target.closest('a[href^="#"]');
+ if(!link)return;
+ const ref=link.hash.slice(1),target=el(ref);
+ if(!cardMap.has(ref)||!target)return;
+ evt.preventDefault();
+ const origin=link.closest('.test,.key,.example'),prev=mode;
+ const track=el('qtrack').value,level=el('qlevel').value;
+ const offset=origin?.getBoundingClientRect().top;
+ const seen=target.classList.contains('seen');
+ change('read');target.classList.add('seen');
+ if(origin&&(prev==='quiz'||prev==='write')){
+  const back=document.createElement('button');
+  back.type='button';back.className='reviewBack';
+  back.textContent=prev==='write'?'← 返回申论题':origin.matches('.key')?'← 返回解析':'← 返回原题 '+origin.dataset.id.slice(1);
+  back.onclick=e=>{
+   e.stopPropagation();change(prev);
+   if(prev==='quiz'){el('qtrack').value=track;el('qlevel').value=level;filterQuiz()}
+   const nextLink=origin.querySelector('a[href="#'+ref+'"]');
+   nextLink?.focus({preventScroll:true});
+   window.scrollBy(0,origin.getBoundingClientRect().top-offset)
+  };
+  target.children[1].append(back);target.classList.add('reviewTarget');
+  activeReview={target,back,seen};
+  back.focus({preventScroll:true})
+ }
+ target.scrollIntoView({block:'start'})
+});
 el('transfer').onclick=()=>show('backup',el('backup').hidden);
 put('privacy','同一账号自动同步，无需导入。仅在恢复离线备份时使用 JSON 文件。');
 el('export').onclick=()=>{let a=document.createElement('a');let url=URL.createObjectURL(new Blob([JSON.stringify({format:'fj2027-v2',records})],{type:'application/json'}));a.href=url;a.download='福建选调进度-'+fmt(today)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
