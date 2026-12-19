@@ -35,9 +35,10 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <div class="panel" id="backup" hidden><div id="cloud">
 <h3>多端同步</h3>
 <form id="loginForm">
-<p>首次注册请使用本项目团队成员的邮箱，点击验证邮件后，在手机和电脑上登录同一账号。请为本站单独设置密码。未登录时仅在本机保存。</p>
-<div class="row"><input id="email" type="email" placeholder="邮箱" aria-label="邮箱" autocomplete="email" required><input id="pass" type="password" placeholder="本站密码，至少 8 位" aria-label="本站密码" autocomplete="current-password" required minlength="8"></div>
-<div class="row" style="margin-top:12px"><button class="primary" type="submit">登录同步</button><button id="signup" type="submit">首次注册</button></div>
+<p>已有数字账号或邮箱的用户可直接登录，手机和电脑请用同一个账号。未登录时只在本机保存。</p>
+<div class="row"><input id="email" type="text" placeholder="数字账号或邮箱" aria-label="数字账号或邮箱" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required><input id="pass" type="password" placeholder="本站密码，至少 8 位" aria-label="本站密码" autocomplete="current-password" required minlength="8"></div>
+<div class="row" style="margin-top:12px"><button class="primary" type="submit">登录同步</button><button id="signup" type="submit">邮箱注册</button></div>
+<p>数字账号由管理员开通，不能通过邮件找回密码。邮箱注册仅限项目团队成员，需点击验证邮件后登录。</p>
 </form>
 <div id="signed" hidden><p id="account"></p><div class="row"><button id="mergeGuest">合并本机未登录记录</button><button id="resync">重新同步</button><button id="logout">退出本机</button></div>
 <p>同题以较新操作为准。断网时先保存到本机，重连后自动合并。请在私人设备使用。</p></div>
@@ -303,12 +304,14 @@ async function sync(){
  }catch{if(epoch===generation){status('暂存本机 · 等待重连');timer=setTimeout(sync,15000)}}
  finally{if(epoch===generation){pending=false;if(again){again=false;sync()}}}
 }
+const accountEmail=s=>/^\d{3,18}$/.test(s)?'fj-id-'+s+'@example.com':s;
+const accountLabel=s=>s?.replace(/^fj-id-(\d{3,18})@example\.com$/,'账号 $1')||'';
 function enter(session){
  const user=session?.user,id=user?.id||null;if(uid===id)return;
  uid=id;const gen=++epoch;pending=false;again=false;live=false;clearTimeout(timer);
  if(channel){client.removeChannel(channel);channel=null}
  space=id||'guest';loadLocal();quizView();if(id||gen>1)change('home');
- show('loginForm',!id);show('signed',!!id);put('authmsg','');put('account',user?.email||'');
+ show('loginForm',!id);show('signed',!!id);put('authmsg','');put('account',accountLabel(user?.email));
  put('transfer',id?'同步管理':'登录与进度');put('pass','');el('pass').value='';
  if(!id){send=()=>{};status('本机保存 · 未登录');return}
  let guest={};try{guest=JSON.parse(localStorage.getItem('fj2027-v2:guest')||'{}')||{}}catch{persist=false}
@@ -324,14 +327,16 @@ function enter(session){
  sync()
 }
 el('loginForm').onsubmit=async e=>{
- e.preventDefault();let create=e.submitter?.id==='signup',email=el('email').value.trim(),password=el('pass').value;
+ e.preventDefault();let create=e.submitter?.id==='signup',account=el('email').value.trim(),email=accountEmail(account),password=el('pass').value;
+ if(create&&(email!==account||/@example\.(com|org|net)$/i.test(account)))return put('authmsg','数字账号请直接点“登录同步”。邮箱注册需要使用项目团队成员的邮箱。');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return put('authmsg','请输入 3 至 18 位数字账号或完整邮箱地址。');
  put('authmsg','请稍候…');
  try{
  const r=create?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
  if(r.error)throw r.error;
  el('pass').value='';
  if(!r.data.session)put('authmsg','请在邮箱中确认账号后再登录。若未收到，请检查垃圾箱或使用项目所属邮箱。')
- }catch(e){put('authmsg',e.status===429?'操作过于频繁，请稍后重试。':create?'注册失败，请核对邮箱、密码和发信权限。':'登录失败，请检查网络、邮箱确认状态和密码。')}
+ }catch(e){put('authmsg',e.status===429?'操作过于频繁，请稍后重试。':create?'注册失败，请核对邮箱、密码和发信权限。':'登录失败，请核对账号、密码和网络。邮箱用户请先完成验证。')}
 };
 el('logout').onclick=async()=>{let {error}=await client.auth.signOut({scope:'local'});if(error)put('authmsg','退出失败，请联网后重试。')};
 el('resync').onclick=sync;
