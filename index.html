@@ -29,6 +29,24 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 @media print{#syncbar,#today{display:none!important}.level{padding:14px 0}.tier.t2{color:var(--green)}.tier.t3,.tier.t4{color:#655c4c}.page .num{width:43px}.front .hint{margin-top:15px}}
 
 @media screen{.timemap{display:none!important}#periodBars{display:grid;gap:6px;margin-top:12px}#periodBars button{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:5px;text-align:left;background:#f1f7f6;border:0;border-radius:8px;font-size:14px;padding:10px}#periodBars button b{color:var(--green);font-size:16px}#periodBars button:disabled{opacity:.65}#periodBars button:hover:not(:disabled){background:#dbedeb}#periodBars small{white-space:nowrap}#tools select{min-width:0}summary{cursor:pointer}#passwordForm input{width:100%}}
+@media screen{
+ #book.focused .paper h2,#book.focused .paper .kicker,#book.focused .paper footer{display:none}
+ #book.focused .paper{padding-block:12px;margin-bottom:8px}
+ .routePrint{display:none!important}
+ #topicList{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+ #topicList article{padding:15px 0;border-top:1px solid var(--line);min-width:0}
+ .topicHead{display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap;color:var(--green)}
+ #topicList p{margin:6px 0 10px;font-size:14px}
+ #topicList .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #topicList button{font-size:14px;padding:8px 4px}
+ #topicList button:first-child{background:var(--green);color:white}
+ #quizTools select{max-width:100%}
+ #quizTools .row{flex-wrap:wrap}
+ #quizSize{font-size:14px;color:var(--green)}
+ #tools select{max-width:100%;min-width:0}
+ .test[hidden],.paper .sub[hidden]{display:none!important}
+}
+@media screen and (max-width:680px){#topicList{grid-template-columns:1fr}#tools select{max-width:100%;flex:1 1 42%}}
 [hidden]{display:none!important}
 #gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(155deg,#113e3b 0%,#125650 42%,#f2f5ef 42%);padding:26px 15px}
 .welcome{width:min(100%,430px);background:#fff;border-radius:19px;padding:clamp(24px,5vw,40px);box-shadow:0 15px 50px #113e3b24}
@@ -80,12 +98,14 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <div class="metrics"><div>今日已练<b id="studied"></b></div><div>待复习<b id="due"></b></div><div>已记住<b id="learned"></b></div><div>单选答对<b id="grade"></b></div></div>
 <div class="row split"><b id="task"></b><button class="primary" id="start">开始今日练习</button></div>
 <p id="forecast"></p><p id="extra"></p></section>
-<section id="weak" class="panel" hidden><h3>薄弱专题</h3><div id="weakList" class="row"></div></section><section class="panel order"><h3>按优先级复习</h3><p>每栏展示已记住的卡片数。选择一档查看具体内容。</p><div id="bars"></div></section>
-<section class="panel"><h3>按时间分配精力</h3><p>以 100 分钟为例。百分比是建议投入，张数是资料量，均不代表命题概率。</p><div id="periodBars"></div><p id="allocation"></p><details><summary>这张卡为什么归在这里？</summary><p>长期制度与地理历史单列。时政看事件发生或政策首次发布的时间，统计看正式发布期。综合卡按主考点归类。</p><p>错题和到期卡先复习。新卡按各时段权重轮换，同期先核心后补充，了解类留给自由抽背。没有可用新卡的时段暂时跳过。官网公告未给出命题截止日。</p></details></section>
+<section class="panel" id="topics"><h3>专题复习</h3><p>先练核心，再补细节。跨专题的同一张卡共用进度。</p><div id="topicList"></div></section>
+<section id="weak" class="panel" hidden><h3>薄弱专题</h3><div id="weakList" class="row"></div></section><section class="panel order"><h3>按优先级复习</h3><p>核心要能复述，重点要能辨析，补充留到考前再看。点击查看对应卡片。</p><div id="bars"></div></section>
+<section class="panel"><h3>按时间分配精力</h3><p>以 100 分钟为例。百分比是建议投入，张数是资料量，均不代表命题概率。</p><div id="periodBars"></div><p id="allocation"></p><details><summary>这张卡为什么归在这里？</summary><p>长期制度与地理历史单列。时政看事件发生或政策首次发布的时间，统计看正式发布期。综合卡按主考点归类。</p><p>错题和到期卡先复习。新卡按时段权重轮换，同期先学核心。若冲刺周前的新卡名额只够学完剩余核心卡，就优先排核心。了解类留给自由抽背。没有可用新卡的时段暂时跳过。官网公告未给出命题截止日。</p></details></section>
 <section class="panel"><h3>怎么记得牢</h3><p>平时每天 15 分钟，先用 5 分钟重练错题，再用 6 分钟背 4 张新卡，最后用 4 分钟做两道单选。考前一周每天最多 2 张新卡，最后 3 天只复习。</p><p>按时答对，系统会在首次记住后的第 1、3、7、14 天安排回想，之后每 14 天一次。答错会重排。同一天重复答对不会跳级。</p><p>只有抽背自评计入今日已练，同一卡片每天算一次。单选的答题数另计，答错会把关联卡片加入待复习。</p></section>
 <section class="panel"><h3>近期补充</h3><div id="recent"></div></section>
 </div>
-<div id="tools" class="row"><select id="group" aria-label="选择专题"></select><select id="level" aria-label="优先级"><option value="">全部优先级</option></select><select id="period" aria-label="选择时间段"><option value="">全部时段</option></select><select id="region" aria-label="地区"><option value="">全部地区</option></select><button id="cover">遮住答案</button><input id="search" placeholder="搜关键词或编号" aria-label="搜索"><button id="missed">错题</button></div>
+<div id="tools" class="row"><select id="track" aria-label="专题路线"><option value="">全部路线</option></select><select id="group" aria-label="选择专题"></select><select id="level" aria-label="优先级"><option value="">全部优先级</option></select><select id="period" aria-label="选择时间段"><option value="">全部时段</option></select><select id="region" aria-label="地区"><option value="">全部地区</option></select><button id="cover">遮住答案</button><input id="search" placeholder="搜关键词或编号" aria-label="搜索"><button id="missed">错题</button></div>
+<section class="panel" id="quizTools" hidden><div class="row"><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><span id="quizSize"></span></div><p>按关联卡片筛题。选择答案后查看解析。</p></section>
 <p id="notice" hidden></p>
 <div id="flash" class="panel" hidden><div id="mini"></div><small id="progress"></small><h2 id="question"></h2><div id="solution" hidden></div><div id="actions" class="row"><button class="primary" id="flip">看答案</button><button id="again" hidden>没记住</button><button id="yes" hidden class="primary">记住了</button><button id="shuffle">换一组</button></div><p id="feedback" role="status"></p></div>
 <section class="panel" id="guide" hidden><h2>复习资料</h2><p id="version"></p><div class="row"><button class="primary" id="pdfFile">下载 PDF 速背册</button><button id="ankiFile">下载 Anki 卡片</button></div><p id="fileStatus" role="status"></p><p>用 Anki 导入时按制表符分隔，三列依次为正面、背面和标签，开启 HTML。题库和文件仅登录后可用，请保管好已下载的副本。</p><h3>题库更新记录</h3><div id="history"></div></section><div id="book"></div></main></div><script>var FJClient=(()=>{var Lt=Object.defineProperty;var Ys=Object.getOwnPropertyDescriptor;var Xs=Object.getOwnPropertyNames;var Qs=Object.prototype.hasOwnProperty;var Zs=(t,e)=>{for(var r in e)Lt(t,r,{get:e[r],enumerable:!0})},en=(t,e,r,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of Xs(e))!Qs.call(t,n)&&n!==r&&Lt(t,n,{get:()=>e[n],enumerable:!(s=Ys(e,n))||s.enumerable});return t};var tn=t=>en(Lt({},"__esModule",{value:!0}),t);var bo={};Zs(bo,{createClient:()=>Js});var rn=Symbol.for("@supabase/supabase-js.traceContextExtractor");function wr(){return globalThis[rn]}function ne(t,e){var r={};for(var s in t)Object.prototype.hasOwnProperty.call(t,s)&&e.indexOf(s)<0&&(r[s]=t[s]);if(t!=null&&typeof Object.getOwnPropertySymbols=="function")for(var n=0,s=Object.getOwnPropertySymbols(t);n<s.length;n++)e.indexOf(s[n])<0&&Object.prototype.propertyIsEnumerable.call(t,s[n])&&(r[s[n]]=t[s[n]]);return r}function br(t,e,r,s){function n(i){return i instanceof r?i:new r(function(o){o(i)})}return new(r||(r=Promise))(function(i,o){function a(u){try{c(s.next(u))}catch(h){o(h)}}function l(u){try{c(s.throw(u))}catch(h){o(h)}}function c(u){u.done?i(u.value):n(u.value).then(a,l)}c((s=s.apply(t,e||[])).next())})}var Er=t=>t?(...e)=>t(...e):(...e)=>fetch(...e);var ge=class extends Error{constructor(e,r="FunctionsError",s){super(e),this.name=r,this.context=s}toJSON(){return{name:this.name,message:this.message,context:this.context}}},$e=class extends ge{constructor(e){super("Failed to send a request to the Edge Function","FunctionsFetchError",e)}},ye=class extends ge{constructor(e){super("Relay Error invoking the Edge Function","FunctionsRelayError",e)}},me=class extends ge{constructor(e){super("Edge Function returned a non-2xx status code","FunctionsHttpError",e)}},Ue;(function(t){t.Any="any",t.ApNortheast1="ap-northeast-1",t.ApNortheast2="ap-northeast-2",t.ApSouth1="ap-south-1",t.ApSoutheast1="ap-southeast-1",t.ApSoutheast2="ap-southeast-2",t.CaCentral1="ca-central-1",t.EuCentral1="eu-central-1",t.EuWest1="eu-west-1",t.EuWest2="eu-west-2",t.EuWest3="eu-west-3",t.SaEast1="sa-east-1",t.UsEast1="us-east-1",t.UsWest1="us-west-1",t.UsWest2="us-west-2"})(Ue||(Ue={}));var De=class{constructor(e,{headers:r={},customFetch:s,region:n=Ue.Any}={}){this.url=e,this.headers=r,this.region=n,this.fetch=Er(s)}setAuth(e){this.headers.Authorization=`Bearer ${e}`}invoke(e){return br(this,arguments,void 0,function*(r,s={}){var n,i;let o,a,l;try{let{headers:c,method:u,body:h,signal:f,timeout:d}=s,p={},{region:g}=s;g||(g=this.region);let m=new URL(`${this.url}/${r}`);g&&g!=="any"&&(p["x-region"]=g,m.searchParams.set("forceFunctionRegion",g));let _,b=!!c&&Object.keys(c).some(Le=>Le.toLowerCase()==="content-type");h&&!b?typeof Blob<"u"&&h instanceof Blob||h instanceof ArrayBuffer?(p["Content-Type"]=h.type||"application/octet-stream",_=h):typeof h=="string"?(p["Content-Type"]="text/plain",_=h):typeof FormData<"u"&&h instanceof FormData?_=h:(p["Content-Type"]="application/json",_=JSON.stringify(h)):h&&typeof h!="string"&&!(typeof Blob<"u"&&h instanceof Blob)&&!(h instanceof ArrayBuffer)&&!(typeof FormData<"u"&&h instanceof FormData)?_=JSON.stringify(h):_=h;let w=f;d&&(a=new AbortController,o=setTimeout(()=>a.abort(),d),f?(w=a.signal,l=()=>a.abort(),f.addEventListener("abort",l)):w=a.signal);let S=yield this.fetch(m.toString(),{method:u||"POST",headers:Object.assign(Object.assign(Object.assign({},p),this.headers),c),body:_,signal:w}).catch(Le=>{throw new $e(Le)}),j=S.headers.get("x-relay-error");if(j&&j==="true")throw new ye(S);if(!S.ok)throw new me(S);let k=((n=S.headers.get("Content-Type"))!==null&&n!==void 0?n:"text/plain").split(";")[0].trim().toLowerCase(),A;return k==="application/json"?A=yield S.json():k==="application/octet-stream"||k==="application/pdf"?A=yield S.blob():k==="text/event-stream"?A=S:k==="multipart/form-data"?A=yield S.formData():A=yield S.text(),{data:A,error:null,response:S}}catch(c){return{data:null,error:c,response:c instanceof me||c instanceof ye?c.context:void 0}}finally{o&&clearTimeout(o),l&&((i=s.signal)===null||i===void 0||i.removeEventListener("abort",l))}})}};var oe=class extends Error{constructor(t){super(t.message),this.name="PostgrestError",this.details=t.details,this.hint=t.hint,this.code=t.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}},xr=3,Sr=t=>Math.min(1e3*2**t,3e4),sn=[520,503],Cr=["GET","HEAD","OPTIONS"];function Be(t){"@babel/helpers - typeof";return Be=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(e){return typeof e}:function(e){return e&&typeof Symbol=="function"&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},Be(t)}function nn(t,e){if(Be(t)!="object"||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var s=r.call(t,e||"default");if(Be(s)!="object")return s;throw new TypeError("@@toPrimitive must return a primitive value.")}return(e==="string"?String:Number)(t)}function on(t){var e=nn(t,"string");return Be(e)=="symbol"?e:e+""}function an(t,e,r){return(e=on(e))in t?Object.defineProperty(t,e,{value:r,enumerable:!0,configurable:!0,writable:!0}):t[e]=r,t}function kr(t,e){var r=Object.keys(t);if(Object.getOwnPropertySymbols){var s=Object.getOwnPropertySymbols(t);e&&(s=s.filter(function(n){return Object.getOwnPropertyDescriptor(t,n).enumerable})),r.push.apply(r,s)}return r}function ie(t){for(var e=1;e<arguments.length;e++){var r=arguments[e]!=null?arguments[e]:{};e%2?kr(Object(r),!0).forEach(function(s){an(t,s,r[s])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(r)):kr(Object(r)).forEach(function(s){Object.defineProperty(t,s,Object.getOwnPropertyDescriptor(r,s))})}return t}function Tr(t,e){return new Promise(r=>{if(e?.aborted){r();return}let s=setTimeout(()=>{e?.removeEventListener("abort",n),r()},t);function n(){clearTimeout(s),r()}e?.addEventListener("abort",n)})}function ln(t,e,r,s){return!(!s||r>=xr||!Cr.includes(t)||!sn.includes(e))}async function Pr(t,e,r,s){let n=0;for(;;){let l=ie({},r.headers);n>0&&(l["X-Retry-Count"]=String(n));let c;try{c=await t(e,{method:r.method,headers:l,body:r.body,signal:r.signal})}catch(u){var i;if(u?.name==="AbortError"||u?.code==="ABORT_ERR"||u?.name==="TimeoutError"&&(!((i=r.signal)===null||i===void 0)&&i.aborted)||!Cr.includes(r.method))throw u;if(s&&n<xr){let h=Sr(n);n++,await Tr(h,r.signal);continue}throw u}if(ln(r.method,c.status,n,s)){var o,a;let u=(o=(a=c.headers)===null||a===void 0?void 0:a.get("Retry-After"))!==null&&o!==void 0?o:null,h=u!==null?Math.max(0,parseInt(u,10)||0)*1e3:Sr(n);await c.text(),n++,await Tr(h,r.signal);continue}return c}}var cn=class{constructor(t){var e,r,s,n,i;this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=t.method,this.url=t.url,this.headers=new Headers(t.headers),this.schema=t.schema,this.body=t.body,this.shouldThrowOnError=(e=t.shouldThrowOnError)!==null&&e!==void 0?e:!1,this.signal=t.signal,this.isMaybeSingle=(r=t.isMaybeSingle)!==null&&r!==void 0?r:!1,this.shouldStripNulls=(s=t.shouldStripNulls)!==null&&s!==void 0?s:!1,this.urlLengthLimit=(n=t.urlLengthLimit)!==null&&n!==void 0?n:8e3,this.retryEnabled=(i=t.retry)!==null&&i!==void 0?i:!0,t.fetch?this.fetch=t.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(t,e){return this.headers=new Headers(this.headers),this.headers.set(t,e),this}retry(t){return this.retryEnabled=t,this}then(t,e){var r=this;if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){let o=this.headers.get("Accept");o==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!o||o==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}let s=this.fetch,i=(async()=>{let o={};r.headers.forEach((l,c)=>{o[c]=l});let a=await Pr(s,r.url.toString(),{method:r.method,headers:o,body:JSON.stringify(r.body,(l,c)=>typeof c=="bigint"?c.toString():c),signal:r.signal},r.retryEnabled);return await r.processResponse(a)})();return this.shouldThrowOnError||(i=i.catch(o=>{var a;let l="",c="",u="",h=o?.cause;if(h){var f,d,p,g;let b=(f=h?.message)!==null&&f!==void 0?f:"",w=(d=h?.code)!==null&&d!==void 0?d:"";l=`${(p=o?.name)!==null&&p!==void 0?p:"FetchError"}: ${o?.message}`,l+=`
@@ -277,7 +297,7 @@ el('update').addEventListener('click',loadHistory);
 let lastCheck=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastCheck>180000){lastCheck=Date.now();loadHistory()}});
 
- const levels=['全部优先级','核心必背','重点时政','考前补充','了解即可'];
+ const levels=['全部优先级','核心必背','重点掌握','考前补充','了解即可'];
 const day=()=>Math.floor((Date.now()+28800000)/86400000);
 const fmt=n=>new Date(n*86400000).toISOString().slice(5,10);
 let today=day(),records={},mode='home',miss=false,deck=[],pos=0,daily=false,persist=true,space=owner;
@@ -286,6 +306,8 @@ const testIds=tests.map(t=>t[0]), known=new Set(ids.concat(testIds));
 const get=id=>records[id]||{};
 const wrong=c=>get(c.id).bad===true;
 const ready=c=>get(c.id).due<=today;
+const tracks=m.tracks||[],ranked=new Map((m.firstPass||[]).map((id,i)=>[id,i]));
+const matchTrack=(key,id)=>!key||tracks[Number(key)]?.[2].includes(id);
 const byLevel=(a,b)=>a.p-b.p||a.id.localeCompare(b.id);
 const dueList=()=>cards.filter(ready).sort((a,b)=>Number(wrong(b))-Number(wrong(a))||byLevel(a,b));
 const learned=c=>get(c.id).stage>0;
@@ -294,18 +316,21 @@ const periods=Object.keys(m.periods);
 function newList(){
  const n=cards.filter(c=>c.p<4&&get(c.id).first===today).length;
  const max=Math.max(0,quota()-n);if(!max)return [];
- const pools=periods.map(k=>cards.filter(c=>c.period===k&&c.p<4&&!records[c.id]).sort(byLevel));
+ const pools=periods.map(k=>cards.filter(c=>c.period===k&&c.p<4&&!records[c.id]).sort((a,b)=>a.p-b.p||(ranked.get(a.id)??999)-(ranked.get(b.id)??999)||byLevel(a,b)));
  const studied=periods.map(k=>cards.filter(c=>c.period===k&&c.p<4&&get(c.id).first>0).length);
+ // Keep enough study slots to see the remaining core set before the last week.
+ const normalSlots=Math.max(0,remain()-7)*4-n;
+ let core=pools.reduce((sum,pool)=>sum+pool.filter(c=>c.p===1).length,0);
  const picked=[];
  while(picked.length<max){
   let best=-1,rank=Infinity;
   for(let i=0;i<pools.length;i++){
-   if(!pools[i].length)continue;
+   if(!pools[i].length||(core>0&&core>=normalSlots-picked.length&&pools[i][0].p!==1))continue;
    const value=(studied[i]+.5)/m.periods[periods[i]][1];
    if(value<rank){best=i;rank=value}
   }
   if(best<0)break;
-  picked.push(pools[best].shift());studied[best]++
+  picked.push(pools[best].shift());if(picked.at(-1).p===1)core--;studied[best]++
  }
  return picked
 }
@@ -359,6 +384,7 @@ function paint(){
  put('task','复习 '+d.length+' 张　新学 '+n.length+' 张');
  put('start',d.length+n.length?'开始今日练习':'自由抽背');
  put('todayDate',fmt(today).replace('-',' 月 ')+' 日 · 北京时间');
+ tracks.forEach(([, ,keys],i)=>{const core=cards.filter(c=>keys.includes(c.id)&&c.p===1);put('topicCount'+i,'核心已记住 '+core.filter(learned).length+' / '+core.length)});
  const future=cards.map(c=>get(c.id).due).filter(v=>v>today).sort((a,b)=>a-b);
  put('allocation',n.length?'今日待学　'+n.map(c=>c.id+' '+m.periods[c.period][0].replace('2026 年 ','')).join('、'):'今天没有待学新卡，优先回顾已学内容。');
  put('forecast',(d.length+n.length?'错题优先，每组最多 10 张。':'今日计划完成。')+(future.length?'下次复习在 '+fmt(future[0])+'，共 '+future.filter(v=>v===future[0]).length+' 张。':''));
@@ -374,9 +400,19 @@ for(const k of periods){
  const b=document.createElement('button');b.disabled=!n;b.innerHTML='<b>'+weight+'%</b><span>'+name+'</span><small>'+(n?n+' 张 ↗':'待更新')+'</small>';
  b.onclick=()=>{change('read');el('period').value=k;refresh()};el('periodBars').append(b)
 }
+show('topics',!!tracks.length);
+tracks.forEach(([title,tip,keys],i)=>{
+ for(const field of ['track','qtrack'])el(field).add(new Option(title,i));
+ const row=document.createElement('article');let head=document.createElement('div'),name=document.createElement('b'),progress=document.createElement('small'),help=document.createElement('p'),actions=document.createElement('div');
+ name.textContent=title;progress.id='topicCount'+i;head.className='topicHead';head.append(name,progress);help.textContent=tip;actions.className='row';
+ for(const [label,target,level] of [['核心速背','read','1'],['核心抽背','practice','1'],['专题单选','quiz',''],['全部 '+keys.length+' 张','read','']]){
+  const b=document.createElement('button');b.textContent=label;b.onclick=()=>{change(target);if(target==='quiz'){el('qtrack').value=i;filterQuiz()}else{el('track').value=i;el('level').value=level;refresh()}};actions.append(b)
+ }
+ row.append(head,help,actions);el('topicList').append(row)
+});
 el('group').add(new Option('全部专题',''));groups.forEach((x,i)=>el('group').add(new Option(x,i)));
 levels.slice(1).forEach((name,i)=>{
- el('level').add(new Option(name,i+1));
+ el('level').add(new Option(name,i+1));el('qlevel').add(new Option(name,i+1));
  let b=document.createElement('button');b.className='meter';b.innerHTML='<span class="t'+(i+1)+'">P'+(i+1)+'　'+name+'</span><progress id="meter'+i+'"></progress><span id="ratio'+i+'"></span>';
  b.onclick=()=>{change('read');el('level').value=i+1;refresh()};el('bars').append(b)
 });
@@ -386,9 +422,9 @@ for(let [date,title,body,sources] of m.news){let box=document.createElement('div
  sources.split(' ').forEach(k=>{let a=document.createElement('a');a.href=src[k][1];a.textContent=src[k][0]+'　';a.target='_blank';a.rel='noopener';a.className='ref';detail.append(a)});
  box.append(label,detail);el('recent').append(box)}
 function selected(c){let g=el('group').value,q=el('search').value.trim().toLowerCase(),p=el('level').value;
- return (!el('region').value||c.regions.includes(el('region').value))&&(!el('period').value||el('period').value===c.period)&&(g===''||g==c.g)&&(!p||p==c.p)&&(!miss||wrong(c))&&[c.q,c.a,c.h,c.id].join('').toLowerCase().includes(q)}
+ return (!el('region').value||c.regions.includes(el('region').value))&&(!el('period').value||el('period').value===c.period)&&matchTrack(el('track').value,c.id)&&(g===''||g==c.g)&&(!p||p==c.p)&&(!miss||wrong(c))&&[c.q,c.a,c.h,c.id].join('').toLowerCase().includes(q)}
 function refresh(){
- let a=cards.filter(selected),filtered=el('region').value||el('period').value||el('level').value||miss||el('group').value!==''||el('search').value.trim();
+ let a=cards.filter(selected),filtered=el('region').value||el('period').value||el('track').value||el('level').value||miss||el('group').value!==''||el('search').value.trim();
  cards.forEach(c=>show(c.id,selected(c)));
  list('.deck').forEach((e,i)=>e.hidden=mode!=='read'||!a.some(c=>c.g===i));
  document.querySelector('.front').hidden=mode!=='read'||!!filtered;
@@ -411,8 +447,20 @@ function next(){
  put('shuffle',daily?(c||!left?'返回今日':'继续练习'):'换一组');
  if(c){let s=el(c.id).querySelector('.solution');el('solution').innerHTML=s.innerHTML}
 }
-function change(v,plan=false){mode=v;daily=plan;miss=false;el('region').value='';el('period').value='';el('group').value='';el('level').value='';el('search').value='';
- list('nav button').forEach(b=>b.classList.toggle('active',b.id===v));show('tools',['read','practice'].includes(v)&&!daily);show('cover',v==='read');show('book',['read','quiz','write'].includes(v));show('flash',v==='practice');show('today',v==='home');show('guide',v==='update');show('backup',false);list('.paper,.keys').forEach(p=>p.hidden=v!=='quiz');list('.writing').forEach(p=>p.hidden=v!=='write');refresh();window.scrollTo(0,0)}
+const cardMap=new Map(cards.map(c=>[c.id,c]));
+function filterQuiz(){
+ const track=el('qtrack').value,level=el('qlevel').value,filtered=!!(track||level);
+ el('book').classList.toggle('focused',filtered);
+ let count=0;
+ list('.test').forEach((node,i)=>{let pass=tests[i][8].split(' ').some(id=>matchTrack(track,id)&&(!level||cardMap.get(id)?.p===+level));node.hidden=!pass;if(pass)count++});
+ list('.paper').forEach(p=>{p.hidden=!p.querySelector('.test:not([hidden])');p.querySelector('.sub').hidden=filtered});
+ list('.keys').forEach(p=>p.hidden=filtered);
+ put('quizSize',count?'共 '+count+' 道':'暂无匹配题目');
+}
+el('qtrack').onchange=el('qlevel').onchange=filterQuiz;
+el('track').onchange=refresh;
+function change(v,plan=false){el('track').value='';el('qtrack').value='';el('qlevel').value='';mode=v;daily=plan;miss=false;el('region').value='';el('period').value='';el('group').value='';el('level').value='';el('search').value='';
+ list('nav button').forEach(b=>b.classList.toggle('active',b.id===v));show('tools',['read','practice'].includes(v)&&!daily);show('cover',v==='read');show('book',['read','quiz','write'].includes(v));show('flash',v==='practice');show('today',v==='home');show('guide',v==='update');show('backup',false);list('.paper,.keys').forEach(p=>p.hidden=v!=='quiz');show('quizTools',v==='quiz');if(v==='quiz')filterQuiz();list('.writing').forEach(p=>p.hidden=v!=='write');refresh();window.scrollTo(0,0)}
 list('nav button').forEach(b=>b.onclick=()=>change(b.id));
 el('start').onclick=()=>change('practice',!!(dueList().length+newList().length));
 el('missed').onclick=()=>{miss=!miss;refresh()};
