@@ -10,7 +10,7 @@ h1{font-size:34px;letter-spacing:2px;margin:3px 0}header small{color:#c5e6db}#co
 @media print{
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:calc(14.4px - var(--tight)*.28px);line-height:1.48}
 header,nav,.retry,.panel,#tools,#guide,#flash,#notice,.reason{display:none!important}main,#book{display:block!important;max-width:none;margin:0;padding:0}.page,.page[hidden]{display:block!important;width:210mm;height:296.8mm;padding:12mm 15mm 16mm;margin:0;border:none;border-radius:0;break-after:page}.page:last-child{break-after:auto}.item[hidden]{display:grid!important}.solution,.print{display:block!important}.hiddenAnswers .item b:after{content:none!important}footer{display:flex!important;position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:1px solid var(--line);padding-top:8px;font-size:11px}.kicker{font-size:12px;padding-top:9px}
-h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item,.key{padding:calc(12px - var(--tight)*1.14px) 0;gap:10px;grid-template-columns:43px 1fr}.item p{margin:3px 0}.item small{font-size:calc(12.6px - var(--tight)*.2px)}.ref{font-size:11px}.hint{margin-top:12px;padding:12px 15px;font-size:13px}.intro{font-size:15px}.front h2{font-size:36px}.news{padding:17px 0;font-size:15px}.front .hint{font-size:14px;margin-top:20px}.choices button{border:0;padding:3px 9px;line-height:1.5;font-size:14px;background:white!important;color:var(--ink)}.choices{gap:3px;margin-top:7px}.test{padding:calc(19px - var(--tight)*1.45px) 0}.key{grid-template-columns:62px 1fr 114px;padding:calc(16px - var(--tight)*1px) 0}.example{padding:23px 0;font-size:15px;line-height:1.65}.writing .hint{font-size:14px}.example label{font-size:14px}.front h3{font-size:19px}.plan>div{font-size:14px}}
+h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item,.key{padding:calc(12px - var(--tight)*1.14px) 0;gap:10px;grid-template-columns:43px 1fr}.item p{margin:3px 0}.item small{font-size:calc(12.6px - var(--tight)*.2px)}.ref{font-size:11px}.hint{margin-top:12px;padding:12px 15px;font-size:13px}.intro{font-size:15px}.front h2{font-size:36px}.news{padding:17px 0;font-size:15px}.front .hint{font-size:14px;margin-top:20px}.choices button{border:0;padding:3px 9px;line-height:1.5;font-size:14px;background:white!important;color:var(--ink)}.choices{gap:3px;margin-top:7px}.test{padding:calc(19px - var(--tight)*1.45px) 0}.key{grid-template-columns:62px 1fr 114px;padding:calc(16px - var(--tight)*1px) 0}.example{padding:calc(20px - var(--tight)*2px) 0;font-size:calc(14.5px - var(--tight)*.35px);line-height:calc(1.55 - var(--tight)*.04)}.writing .hint{font-size:14px}.example label{font-size:14px}.front h3{font-size:19px}.plan>div{font-size:14px}}
 @media screen{
  body{background:#f1f6f5}
  header{padding:19px 20px}header h1{font-size:28px}
@@ -55,6 +55,107 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .reviewLink:hover,.reviewBack:hover{background:#d9eee8}
 }
 @media print{.reviewBack{display:none!important}}
+@media screen{
+ #moduleList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 10px}
+ #moduleList article{border:1px solid var(--line);border-radius:10px;padding:13px;background:#f8fbfa;display:flex;flex-direction:column;gap:8px;min-width:0}
+ #moduleList .topicHead b{font-size:16px}
+ #moduleList .topicHead small{font-size:12px;color:var(--green)}
+ #moduleList p{font-size:13px;margin:0;flex:1}
+ #moduleList .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #moduleList button{font-size:13px;padding:7px 4px}
+ #moduleList button:first-child{background:var(--green);color:white;border-color:var(--green)}
+ #examRefWrap{margin-top:10px;font-size:13px;color:var(--gray)}
+ .refScroll{overflow-x:auto;margin-top:6px}
+ .refTable{width:100%;border-collapse:collapse;font-size:13px}
+ .refTable th,.refTable td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+ .refTable th{color:var(--green);font-weight:600;border-top:0;background:#f1f7f6}
+}
+@media screen and (max-width:720px){#moduleList{grid-template-columns:1fr}}
+@media screen{
+ .mapTools{margin:10px 0 14px}#mapSearch{flex:1;min-width:140px;cursor:text}
+ #mapPillars{margin:12px 0 6px;gap:6px;flex-wrap:wrap}
+ #mapPillars button{font-size:13px;padding:6px 11px;border-radius:999px;background:#f1f7f6;border-color:#c6ddd7}
+ #mapPillars button.active{background:var(--green);color:#fff;border-color:var(--green)}
+ .mmTag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#e5f2ee;color:#08544d;margin-right:6px;font-weight:600;vertical-align:middle}
+ .mmTag.p-actor{background:#f9eee3;color:#8c4a1d}
+ .mmTag.p-marx{background:#eeeaf8;color:#4a357f}
+ .mmTag.p-law{background:#e7eff8;color:#1d4a7c}
+ #mapTree details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fafcfb}
+ #mapTree summary{font-weight:600;color:var(--green);font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;list-style:none}
+ #mapTree summary::-webkit-details-marker{display:none}
+ #mapTree summary small{font-weight:400;color:var(--gray);font-size:12px}
+ .mmSub{font-size:12px;color:var(--gray);margin:6px 0 8px}
+ .mmBranches{border-left:2px solid #b7d7cf;margin-left:6px;padding-left:14px;display:grid;gap:10px}
+ .mmNode{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+ .mmNode::before{content:"";position:absolute;left:-14px;top:16px;width:12px;border-top:2px solid #b7d7cf}
+ .mmNode b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+ .mmNode p{font-size:13px;color:var(--gray);margin:0 0 7px;line-height:1.55}
+ .mmChips{display:flex;flex-wrap:wrap;gap:5px}
+ .mmChip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #b7d7cf;background:#edf6f3;color:#08544d;font-weight:600;text-decoration:none}
+ .mmChip.done{background:#006d61;color:#fff;border-color:#006d61}
+ @media(max-width:650px){nav button{font-size:13px;padding:7px 2px;white-space:nowrap}#count{white-space:nowrap}header>div{gap:10px}header>div>div:last-child{flex-shrink:0;text-align:right}#meta{font-size:11px;line-height:1.4}#mapSearch,#tools #search{flex:1 1 100%}.mapTools button{flex:1}}
+}
+@media screen{
+ .deck .deckToggle{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;user-select:none}
+ .deck .deckToggle h2{margin:8px 0 4px;font-size:20px;line-height:1.35;flex:1;min-width:0}
+ .deck .deckMeta{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;color:var(--green);font-weight:600;white-space:nowrap}
+ .deck .deckArrow{display:inline-block;transition:transform .15s;font-size:12px}
+ .deck.collapsed{padding-top:14px;padding-bottom:14px;margin-bottom:8px}
+ .deck.collapsed .kicker,.deck.collapsed .sub,.deck.collapsed .item,.deck.collapsed .hint,.deck.collapsed .deckFoot{display:none!important}
+ .deck.collapsed .deckToggle h2{margin:0;font-size:16px}
+ .deck.collapsed .deckArrow{transform:rotate(-90deg)}
+ .deckFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+ .deckFoot button{font-size:13px;padding:6px 12px}
+ .item.mastered .num::after{content:"✓";display:inline-block;margin-left:3px;font-size:11px;color:var(--green)}
+ #toTop{position:fixed;right:16px;bottom:18px;z-index:20;background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(18,63,62,.28)}
+ #toTop:hover{background:#0b564d}
+ #deckExpandAll,#deckCollapseAll{font-size:13px;padding:7px 10px}
+}
+@media print{#toTop,.deckFoot,.deckMeta{display:none!important}.deckToggle{display:block!important}.deck.collapsed .item,.deck.collapsed .kicker,.deck.collapsed .sub,.deck.collapsed .hint{display:block!important}.deck.collapsed .item{display:grid!important}}
+@media screen{
+ #qModPills{gap:6px;margin-bottom:10px;flex-wrap:wrap}
+ #qModPills button{font-size:13px;padding:6px 11px;border-radius:999px;background:#f1f7f6;border-color:#c6ddd7}
+ #qModPills button.active{background:var(--green);color:#fff;border-color:var(--green)}
+ #quizTools .row{gap:6px;margin-bottom:8px}#quizTools select{flex:1 1 115px;min-width:0}
+ .quizActions button{font-size:13px;padding:7px 10px}
+ #qstats{font-size:13px;color:var(--gray);padding:8px 10px;background:#f1f7f6;border-radius:8px;margin-top:4px}
+ #qpager{justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+ #qpager button{font-size:13px;padding:7px 12px}#qpageInfo{font-size:13px;color:var(--green);font-weight:600}
+ #qsheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:10px;padding:10px;background:#fafcfb;border:1px solid var(--line);border-radius:8px;max-height:220px;overflow-y:auto}
+ #qsheet button{padding:5px 0;font-size:12px;border-radius:6px;font-weight:600;text-align:center}
+ #qsheet button.st-right{background:#ddf1e6;color:#00594d;border-color:#9bd2b8}
+ #qsheet button.st-wrong{background:#f9e5dd;color:#9e361d;border-color:#e8b3a2}
+ #qsheet button.st-cur{outline:2px solid var(--green);outline-offset:1px}
+ #qmockBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;background:#eef6f4;border-left:3px solid var(--green);border-radius:6px;font-size:13px}
+ #qmockBar button{font-size:13px;padding:6px 10px}#qmockInfo{flex:1;color:var(--ink)}
+ #qreset.confirming{background:#b2502d;color:#fff;border-color:#b2502d}
+ #qresetPanel{margin-top:8px;padding:10px 12px;background:#fff8f5;border:1px solid #e8cfc5;border-radius:8px;display:grid;gap:8px}
+ #qresetPanel button{font-size:13px;padding:6px 10px}
+ #qresetPanel button.confirming{background:#b2502d;color:#fff;border-color:#b2502d}
+ #qresetRange{flex:1;min-width:140px;cursor:text}
+ #qresetMsg{font-size:12px;color:#9e361d;margin:0}
+ #qresetMsg:empty{display:none}
+ #qmockResume{border-color:var(--green);color:var(--green);font-weight:600}
+ #book:not(.showKeys) .keys{display:none!important}
+ #prevCard{font-size:14px}
+}
+@media print{#book:not(.showKeys) .keys{display:block!important}}
+@media screen{
+ #writeTools .row{gap:6px;margin-top:8px;flex-wrap:wrap}
+ #writeTools button{font-size:13px;padding:6px 10px}
+ #wFilter button{border-radius:999px;background:#f1f7f6;border-color:#c6ddd7}
+ #wFilter button.active{background:var(--green);color:#fff;border-color:var(--green)}
+ .wTimerRow b{font-variant-numeric:tabular-nums;color:var(--green);font-size:15px;min-width:96px}
+ #wCheat{margin-top:10px;background:#f8fbfa;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px}
+ .wCheatBody p{margin:6px 0;color:var(--ink);line-height:1.55}
+ .wCtrl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+ .wCtrl button{font-size:13px;padding:6px 11px;border-color:var(--green);color:var(--green)}
+ .wCtrl small{font-size:12px;color:var(--gray)}
+ .wDraft{width:100%;min-height:82px;margin-top:8px;padding:9px 10px;border:1px solid #c6ddd7;border-radius:8px;font:inherit;font-size:14px;line-height:1.55;resize:vertical;background:#fcfdfd;color:var(--ink)}
+ .wDraft:focus{outline:2px solid var(--green);outline-offset:1px}
+ .example .wAnswer[hidden]{display:none!important}
+}
+@media print{#writeTools,.wCtrl,.wDraft{display:none!important}.example .wAnswer[hidden]{display:block!important}}
 [hidden]{display:none!important}
 #gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(155deg,#113e3b 0%,#125650 42%,#f2f5ef 42%);padding:26px 15px}
 .welcome{width:min(100%,430px);background:#fff;border-radius:19px;padding:clamp(24px,5vw,40px);box-shadow:0 15px 50px #113e3b24}
@@ -84,7 +185,7 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 </form>
 <p id="authmsg" role="status">正在检查登录状态…</p><div id="recover" hidden><button id="reload">重试</button> <button id="switch">换个账号</button></div>
 </div></section><div id="workspace" hidden><header><div><div><small id="stamp"></small><h1>福建省情自测</h1><small id="meta"></small></div><div><div id="count"></div><small>距资格考试</small></div></div></header>
-<div id="editionAlert" hidden><button id="newVersion">资料已更新，点击加载</button></div><nav><div><button id="home">今日</button><button id="read">速背</button><button id="practice">抽背</button><button id="quiz">单选</button><button id="write">申论</button><button id="update">资料</button><span id="score"></span></div></nav>
+<div id="editionAlert" hidden><button id="newVersion">资料已更新，点击加载</button></div><nav><div><button id="home">今日</button><button id="map">导图</button><button id="read">速背</button><button id="practice">抽背</button><button id="quiz">单选</button><button id="write">申论</button><button id="update">资料</button><span id="score"></span></div></nav>
 <main>
 <div id="syncbar"><span id="live" role="status"></span><button id="transfer">进度管理</button></div>
 <div class="panel" id="backup" hidden><div id="cloud"><h3>账号与同步</h3><p id="account"></p>
@@ -106,16 +207,20 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <div class="metrics"><div>今日已练<b id="studied"></b></div><div>待复习<b id="due"></b></div><div>已记住<b id="learned"></b></div><div>单选答对<b id="grade"></b></div></div>
 <div class="row split"><b id="task"></b><button class="primary" id="start">开始今日练习</button></div>
 <p id="forecast"></p><p id="extra"></p></section>
+<section class="panel" id="modules" hidden><h3>分科练习模块</h3><p>政治理论、基层实务单独练习，不占福建省情内部七档权重与每日新卡名额。同一账号进度统一同步。</p><div id="moduleList"></div><details id="examRefWrap" hidden><summary>历年福建选调常识考点分布参考（2021—2026）</summary><p id="examRefSource"></p><div class="refScroll"><table class="refTable"><thead><tr><th>板块</th><th>近年题量</th><th>备考方向</th></tr></thead><tbody id="examRefBody"></tbody></table></div></details></section>
 <section class="panel" id="topics"><h3>专题复习</h3><p>先练核心，再补细节。跨专题的同一张卡共用进度。</p><div id="topicList"></div></section>
 <section id="weak" class="panel" hidden><h3>薄弱专题</h3><div id="weakList" class="row"></div></section><section class="panel order"><h3>按优先级复习</h3><p>核心要能复述，重点要能辨析，补充留到考前再看。点击查看对应卡片。</p><div id="bars"></div></section>
-<section class="panel"><h3>按时间分配精力</h3><p>以 100 分钟为例。百分比是建议投入，张数是资料量，均不代表命题概率。</p><div id="periodBars"></div><p id="allocation"></p><details><summary>这张卡为什么归在这里？</summary><p>长期制度与地理历史单列。时政看事件发生或政策首次发布的时间，统计看正式发布期。综合卡按主考点归类。</p><p>错题和到期卡先复习。新卡按时段权重轮换，同期先学核心。若冲刺周前的新卡名额只够学完剩余核心卡，就优先排核心。了解类留给自由抽背。没有可用新卡的时段暂时跳过。官网公告未给出命题截止日。</p></details></section>
+<section class="panel"><h3>福建省情七档权重分配</h3><p>以省情模块 100 分钟为例。百分比是建议投入，张数是资料量，均不代表命题概率。政治理论、基层实务在上方模块另行安排练习。</p><div id="periodBars"></div><p id="allocation"></p><details><summary>这张卡为什么归在这里？</summary><p>总书记在闽实践与重要讲话单列 20%，福建长期基础省情 20%，2025 年 7—12 月重大事件 10%，2026 年 1—6 月 17%、7—11 月 23%、12 月 8%，2027 年 1 月考前 2%。时政按事件发生或政策首次正式公开时间归档，统计按正式发布期。</p><p>错题和到期卡先复习。每日新卡按福建省情七档权重轮换，同期先学核心。若冲刺周前的新卡名额只够学完剩余核心卡，就优先排核心。了解类留给自由抽背。没有可用新卡的时段暂时跳过。官网公告未给出命题截止日。</p></details></section>
 <section class="panel"><h3>怎么记得牢</h3><p>平时每天 15 分钟，先用 5 分钟重练错题，再用 6 分钟背 4 张新卡，最后用 4 分钟做两道单选。考前一周每天最多 2 张新卡，最后 3 天只复习。</p><p>按时答对，系统会在首次记住后的第 1、3、7、14 天安排回想，之后每 14 天一次。答错会重排。同一天重复答对不会跳级。</p><p>只有抽背自评计入今日已练，同一卡片每天算一次。单选的答题数另计，答错会把关联卡片加入待复习。</p></section>
 <section class="panel"><h3>近期补充</h3><div id="recent"></div></section>
 </div>
-<div id="tools" class="row"><select id="track" aria-label="专题路线"><option value="">全部路线</option></select><select id="group" aria-label="选择专题"></select><select id="level" aria-label="优先级"><option value="">全部优先级</option></select><select id="period" aria-label="选择时间段"><option value="">全部时段</option></select><select id="region" aria-label="地区"><option value="">全部地区</option></select><button id="cover">遮住答案</button><input id="search" placeholder="搜关键词或编号" aria-label="搜索"><button id="missed">错题</button></div>
-<section class="panel" id="quizTools" hidden><div class="row"><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><span id="quizSize"></span></div><p>按关联卡片筛题。选择答案后查看解析。</p></section>
+<section class="panel" id="mindmapView" hidden><h2>政治理论与新法思维导图</h2><p>按<b>会议时间点</b>、<b>领导人/发文主体区分</b>、<b>马哲与政经独立板块</b>、<b>新法与基层</b>四条主轴串联成 11 棵轻量知识树（纯文本渲染，省数据库流量）。点卡号直接背题，答完点「返回导图」。</p><div id="mapPillars" class="row"><button data-pillar="" class="active">全部 (12)</button><button data-pillar="time">会议时间点</button><button data-pillar="actor">领导人/主体</button><button data-pillar="marx">马哲与政经</button><button data-pillar="law">新法与基层</button></div><div class="row mapTools"><input id="mapSearch" placeholder="搜会议/领导人/考点（如 五中全会 / 毛泽东 / 矛盾）" aria-label="搜索导图"><button id="mapExpand">展开全部</button><button id="mapCollapse">收起全部</button></div><div id="mapTree"></div></section>
+<div id="tools" class="row"><select id="subject" aria-label="练习模块"><option value="">全部模块</option></select><select id="track" aria-label="专题路线"><option value="">全部路线</option></select><select id="group" aria-label="选择专题"></select><select id="level" aria-label="优先级"><option value="">全部优先级</option></select><select id="period" aria-label="选择时间段"><option value="">全部时段</option></select><select id="region" aria-label="地区"><option value="">全部地区</option></select><button id="cover">遮住答案</button><input id="search" placeholder="搜关键词或编号" aria-label="搜索"><button id="missed">错题</button><button id="deckExpandAll" type="button">展开全部</button><button id="deckCollapseAll" type="button">收起全部</button></div>
+<button id="toTop" type="button" aria-label="回到顶部" hidden>↑ 顶部</button>
+<section class="panel" id="quizTools" hidden><div id="qModPills" class="row"></div><div class="row"><select id="qsubject" aria-label="单选模块"><option value="">全部模块</option></select><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><select id="qstate" aria-label="作答状态"><option value="">全部状态</option><option value="todo">未做</option><option value="wrong">做错</option><option value="right">做对</option></select><select id="qview" aria-label="显示方式"><option value="page10">10 题/组</option><option value="single">单题专注</option><option value="all">整卷浏览</option></select></div><div class="row quizActions"><button id="qmock" type="button" class="primary">30 题模考</button><button id="qmockResume" type="button" hidden>继续模考</button><button id="qsheetBtn" type="button">答题卡</button><button id="qkeysBtn" type="button">答案汇总</button><button id="qreset" type="button">选择重置</button><span id="quizSize"></span></div><div id="qresetPanel" hidden><div class="row"><button type="button" data-reset="cur">重置当前范围</button><button type="button" data-reset="fujian">福建省情</button><button type="button" data-reset="politics">政治理论</button><button type="button" data-reset="work">基层实务与新法</button><button type="button" data-reset="all">全部清空</button></div><div class="row"><input id="qresetRange" placeholder="指定题号，如 4 或 10-20 或 3,8,15" aria-label="指定重置题号"><button id="qresetRangeBtn" type="button">重置题号</button><button id="qresetClose" type="button">收起</button></div><p id="qresetMsg" role="status"></p></div><div id="qmockBar" hidden><b id="qmockTimer">用时 00:00</b><span id="qmockInfo"></span><button id="qmockSubmit" type="button" class="primary">交卷出分</button><button id="qmockExit" type="button">退出模考</button></div><div id="qstats"></div><div id="qsheet" hidden></div><div id="qpager" class="row" hidden><button id="qprev" type="button">← 上一组</button><span id="qpageInfo"></span><button id="qnext" type="button">下一组 →</button></div></section>
 <p id="notice" hidden></p>
-<div id="flash" class="panel" hidden><div id="mini"></div><small id="progress"></small><h2 id="question"></h2><div id="solution" hidden></div><div id="actions" class="row"><button class="primary" id="flip">看答案</button><button id="again" hidden>没记住</button><button id="yes" hidden class="primary">记住了</button><button id="shuffle">换一组</button></div><p id="feedback" role="status"></p></div>
+<div id="flash" class="panel" hidden><div id="mini"></div><small id="progress"></small><h2 id="question"></h2><div id="solution" hidden></div><div id="actions" class="row"><button id="prevCard" hidden type="button">← 上一张</button><button class="primary" id="flip">看答案</button><button id="again" hidden>没记住</button><button id="yes" hidden class="primary">记住了</button><button id="shuffle">换一组</button></div><p id="feedback" role="status"></p></div>
+<section class="panel" id="writeTools" hidden><h3>申论实战工作台（2024—2026 真题回忆 + 乡村振兴通用素材）</h3><p><b>考情核心</b>：近三年连考<b>乡村振兴与基层治理</b>；本硕实操约 80—90 分钟，<b>完篇比硬凑字数更重要</b>！<b>12.31 晚必收 2027 新年贺词</b>（2024/2025 连续考原句）。草稿自动存本机，不占云端空间。</p><div id="wFilter" class="row"><button type="button" data-wf="" class="active">全部</button><button type="button" data-wf="recall">2024—2026 真题回忆</button><button type="button" data-wf="rural">乡村振兴通用素材</button><button type="button" data-wf="short">小题·发言/信息/对策</button><button type="button" data-wf="report">大题·报告/策论文</button></div><div class="row wTimerRow"><b id="wTimer">计时 00:00</b><button type="button" data-wt="60">60 秒口述</button><button type="button" data-wt="1800">30 分小题</button><button type="button" data-wt="3600">60 分大题</button><button type="button" id="wTimerStop">暂停/归零</button><button type="button" id="wToggleAll">展开全部参考</button></div><details id="wCheat"><summary>四大真实题型格式速查 & 乡村振兴“五大振兴”抓手</summary><div class="wCheatBody"><p><b>① 现场发言提纲（500 字，2026 小题）</b>：称呼 → 共情肯定初衷 → 算利弊账 → 分条自治/带头/服务/底线措施 → 开放收尾听意见。</p><p><b>② 政务信息（≤300 字，2024 小题）</b>：标题（××县扎实推进××试点）→ 一句导语 → 3—4 个“四字短语+动词+机制”小分点，严控字数无客套。</p><p><b>③ 自主对策（400 字，2025 小题）</b>：材料几乎无现成对策时，按<b>“规则标准 → 兑换/服务场景 → 多元供给 → 资金与透明监督”</b>自主推导！</p><p><b>④ 专题报告/策论文（1000—1500 字，大题）</b>：标题+主送 → 一、现状与机遇（扣材料）→ 二、突出痛点 → 三、对策与长效机制（主体+抓手+检验）→ 落款。</p><p><b>⑤ 乡村振兴通用万能抓手</b>：<b>产业</b>（土特产+冷链品控+电商直播+联农带农）· <b>人才</b>（引育留用+新农人+科特派）· <b>文化</b>（塑形铸魂+红白理事会+积分制+移风易俗）· <b>生态</b>（千万工程+无废乡村+两山转化）· <b>组织</b>（党建引领+三治融合+基层减负）。</p></div></details></section>
 <section class="panel" id="guide" hidden><h2>复习资料</h2><p id="version"></p><div class="row"><button class="primary" id="pdfFile">下载 PDF 速背册</button><button id="ankiFile">下载 Anki 卡片</button></div><p id="fileStatus" role="status"></p><p>用 Anki 导入时按制表符分隔，三列依次为正面、背面和标签，开启 HTML。题库和文件仅登录后可用，请保管好已下载的副本。</p><h3>题库更新记录</h3><div id="history"></div></section><div id="book"></div></main></div><script>var FJClient=(()=>{var Lt=Object.defineProperty;var Ys=Object.getOwnPropertyDescriptor;var Xs=Object.getOwnPropertyNames;var Qs=Object.prototype.hasOwnProperty;var Zs=(t,e)=>{for(var r in e)Lt(t,r,{get:e[r],enumerable:!0})},en=(t,e,r,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of Xs(e))!Qs.call(t,n)&&n!==r&&Lt(t,n,{get:()=>e[n],enumerable:!(s=Ys(e,n))||s.enumerable});return t};var tn=t=>en(Lt({},"__esModule",{value:!0}),t);var bo={};Zs(bo,{createClient:()=>Js});var rn=Symbol.for("@supabase/supabase-js.traceContextExtractor");function wr(){return globalThis[rn]}function ne(t,e){var r={};for(var s in t)Object.prototype.hasOwnProperty.call(t,s)&&e.indexOf(s)<0&&(r[s]=t[s]);if(t!=null&&typeof Object.getOwnPropertySymbols=="function")for(var n=0,s=Object.getOwnPropertySymbols(t);n<s.length;n++)e.indexOf(s[n])<0&&Object.prototype.propertyIsEnumerable.call(t,s[n])&&(r[s[n]]=t[s[n]]);return r}function br(t,e,r,s){function n(i){return i instanceof r?i:new r(function(o){o(i)})}return new(r||(r=Promise))(function(i,o){function a(u){try{c(s.next(u))}catch(h){o(h)}}function l(u){try{c(s.throw(u))}catch(h){o(h)}}function c(u){u.done?i(u.value):n(u.value).then(a,l)}c((s=s.apply(t,e||[])).next())})}var Er=t=>t?(...e)=>t(...e):(...e)=>fetch(...e);var ge=class extends Error{constructor(e,r="FunctionsError",s){super(e),this.name=r,this.context=s}toJSON(){return{name:this.name,message:this.message,context:this.context}}},$e=class extends ge{constructor(e){super("Failed to send a request to the Edge Function","FunctionsFetchError",e)}},ye=class extends ge{constructor(e){super("Relay Error invoking the Edge Function","FunctionsRelayError",e)}},me=class extends ge{constructor(e){super("Edge Function returned a non-2xx status code","FunctionsHttpError",e)}},Ue;(function(t){t.Any="any",t.ApNortheast1="ap-northeast-1",t.ApNortheast2="ap-northeast-2",t.ApSouth1="ap-south-1",t.ApSoutheast1="ap-southeast-1",t.ApSoutheast2="ap-southeast-2",t.CaCentral1="ca-central-1",t.EuCentral1="eu-central-1",t.EuWest1="eu-west-1",t.EuWest2="eu-west-2",t.EuWest3="eu-west-3",t.SaEast1="sa-east-1",t.UsEast1="us-east-1",t.UsWest1="us-west-1",t.UsWest2="us-west-2"})(Ue||(Ue={}));var De=class{constructor(e,{headers:r={},customFetch:s,region:n=Ue.Any}={}){this.url=e,this.headers=r,this.region=n,this.fetch=Er(s)}setAuth(e){this.headers.Authorization=`Bearer ${e}`}invoke(e){return br(this,arguments,void 0,function*(r,s={}){var n,i;let o,a,l;try{let{headers:c,method:u,body:h,signal:f,timeout:d}=s,p={},{region:g}=s;g||(g=this.region);let m=new URL(`${this.url}/${r}`);g&&g!=="any"&&(p["x-region"]=g,m.searchParams.set("forceFunctionRegion",g));let _,b=!!c&&Object.keys(c).some(Le=>Le.toLowerCase()==="content-type");h&&!b?typeof Blob<"u"&&h instanceof Blob||h instanceof ArrayBuffer?(p["Content-Type"]=h.type||"application/octet-stream",_=h):typeof h=="string"?(p["Content-Type"]="text/plain",_=h):typeof FormData<"u"&&h instanceof FormData?_=h:(p["Content-Type"]="application/json",_=JSON.stringify(h)):h&&typeof h!="string"&&!(typeof Blob<"u"&&h instanceof Blob)&&!(h instanceof ArrayBuffer)&&!(typeof FormData<"u"&&h instanceof FormData)?_=JSON.stringify(h):_=h;let w=f;d&&(a=new AbortController,o=setTimeout(()=>a.abort(),d),f?(w=a.signal,l=()=>a.abort(),f.addEventListener("abort",l)):w=a.signal);let S=yield this.fetch(m.toString(),{method:u||"POST",headers:Object.assign(Object.assign(Object.assign({},p),this.headers),c),body:_,signal:w}).catch(Le=>{throw new $e(Le)}),j=S.headers.get("x-relay-error");if(j&&j==="true")throw new ye(S);if(!S.ok)throw new me(S);let k=((n=S.headers.get("Content-Type"))!==null&&n!==void 0?n:"text/plain").split(";")[0].trim().toLowerCase(),A;return k==="application/json"?A=yield S.json():k==="application/octet-stream"||k==="application/pdf"?A=yield S.blob():k==="text/event-stream"?A=S:k==="multipart/form-data"?A=yield S.formData():A=yield S.text(),{data:A,error:null,response:S}}catch(c){return{data:null,error:c,response:c instanceof me||c instanceof ye?c.context:void 0}}finally{o&&clearTimeout(o),l&&((i=s.signal)===null||i===void 0||i.removeEventListener("abort",l))}})}};var oe=class extends Error{constructor(t){super(t.message),this.name="PostgrestError",this.details=t.details,this.hint=t.hint,this.code=t.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}},xr=3,Sr=t=>Math.min(1e3*2**t,3e4),sn=[520,503],Cr=["GET","HEAD","OPTIONS"];function Be(t){"@babel/helpers - typeof";return Be=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(e){return typeof e}:function(e){return e&&typeof Symbol=="function"&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},Be(t)}function nn(t,e){if(Be(t)!="object"||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var s=r.call(t,e||"default");if(Be(s)!="object")return s;throw new TypeError("@@toPrimitive must return a primitive value.")}return(e==="string"?String:Number)(t)}function on(t){var e=nn(t,"string");return Be(e)=="symbol"?e:e+""}function an(t,e,r){return(e=on(e))in t?Object.defineProperty(t,e,{value:r,enumerable:!0,configurable:!0,writable:!0}):t[e]=r,t}function kr(t,e){var r=Object.keys(t);if(Object.getOwnPropertySymbols){var s=Object.getOwnPropertySymbols(t);e&&(s=s.filter(function(n){return Object.getOwnPropertyDescriptor(t,n).enumerable})),r.push.apply(r,s)}return r}function ie(t){for(var e=1;e<arguments.length;e++){var r=arguments[e]!=null?arguments[e]:{};e%2?kr(Object(r),!0).forEach(function(s){an(t,s,r[s])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(r)):kr(Object(r)).forEach(function(s){Object.defineProperty(t,s,Object.getOwnPropertyDescriptor(r,s))})}return t}function Tr(t,e){return new Promise(r=>{if(e?.aborted){r();return}let s=setTimeout(()=>{e?.removeEventListener("abort",n),r()},t);function n(){clearTimeout(s),r()}e?.addEventListener("abort",n)})}function ln(t,e,r,s){return!(!s||r>=xr||!Cr.includes(t)||!sn.includes(e))}async function Pr(t,e,r,s){let n=0;for(;;){let l=ie({},r.headers);n>0&&(l["X-Retry-Count"]=String(n));let c;try{c=await t(e,{method:r.method,headers:l,body:r.body,signal:r.signal})}catch(u){var i;if(u?.name==="AbortError"||u?.code==="ABORT_ERR"||u?.name==="TimeoutError"&&(!((i=r.signal)===null||i===void 0)&&i.aborted)||!Cr.includes(r.method))throw u;if(s&&n<xr){let h=Sr(n);n++,await Tr(h,r.signal);continue}throw u}if(ln(r.method,c.status,n,s)){var o,a;let u=(o=(a=c.headers)===null||a===void 0?void 0:a.get("Retry-After"))!==null&&o!==void 0?o:null,h=u!==null?Math.max(0,parseInt(u,10)||0)*1e3:Sr(n);await c.text(),n++,await Tr(h,r.signal);continue}return c}}var cn=class{constructor(t){var e,r,s,n,i;this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=t.method,this.url=t.url,this.headers=new Headers(t.headers),this.schema=t.schema,this.body=t.body,this.shouldThrowOnError=(e=t.shouldThrowOnError)!==null&&e!==void 0?e:!1,this.signal=t.signal,this.isMaybeSingle=(r=t.isMaybeSingle)!==null&&r!==void 0?r:!1,this.shouldStripNulls=(s=t.shouldStripNulls)!==null&&s!==void 0?s:!1,this.urlLengthLimit=(n=t.urlLengthLimit)!==null&&n!==void 0?n:8e3,this.retryEnabled=(i=t.retry)!==null&&i!==void 0?i:!0,t.fetch?this.fetch=t.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(t,e){return this.headers=new Headers(this.headers),this.headers.set(t,e),this}retry(t){return this.retryEnabled=t,this}then(t,e){var r=this;if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){let o=this.headers.get("Accept");o==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!o||o==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}let s=this.fetch,i=(async()=>{let o={};r.headers.forEach((l,c)=>{o[c]=l});let a=await Pr(s,r.url.toString(),{method:r.method,headers:o,body:JSON.stringify(r.body,(l,c)=>typeof c=="bigint"?c.toString():c),signal:r.signal},r.retryEnabled);return await r.processResponse(a)})();return this.shouldThrowOnError||(i=i.catch(o=>{var a;let l="",c="",u="",h=o?.cause;if(h){var f,d,p,g;let b=(f=h?.message)!==null&&f!==void 0?f:"",w=(d=h?.code)!==null&&d!==void 0?d:"";l=`${(p=o?.name)!==null&&p!==void 0?p:"FetchError"}: ${o?.message}`,l+=`
 
 Caused by: ${(g=h?.name)!==null&&g!==void 0?g:"Error"}: ${b}`,w&&(l+=` (${w})`),h?.stack&&(l+=`
@@ -156,7 +261,7 @@ const look=ids=>ids.split(' ').map(id=>{if(!all[id])throw Error(id);return '<a h
 const pad=x=>String(x).padStart(2,0);
 const pages=[];
 function page(t,s,b,kind=''){let i=pages.length+1;pages.push('<section class="page '+kind+'"><div class="kicker"><b>闽　/　福建选调　·　省情笔记</b><span>'+m.date+'　/　'+pad(i)+'</span></div><h2>'+t+'</h2><p class="sub">'+s+'</p>'+b+'<footer><b>福建省情　 /　2027 选调</b><span>自编复习材料　·　来源可点击　 /　'+pad(i)+'</span></footer></section>')}
-for(let [n,g] of groups.entries())page(pad(n+1)+'　'+esc(g.title),esc(g.sub),g.items.map(c=>'<div class="item" id="'+c.id+'"><div class="num">'+c.id+'<em class="tier t'+c.p+'">'+short[c.p]+'</em>'+'</div><div><b>'+esc(c.q)+'</b><div class="solution"><p>'+esc(c.a)+'</p><small>'+esc(c.h)+'　'+m.periods[c.period][0]+' · '+refs(c.s)+'</small></div></div></div>').join('')+'<div class="hint">'+esc(g.hint)+'</div>','deck');
+for(let [n,g] of groups.entries())page(pad(n+1)+'　'+esc(g.title),esc(g.sub),g.items.map(c=>'<div class="item" id="'+c.id+'"><div class="num">'+c.id+'<em class="tier t'+c.p+'">'+short[c.p]+'</em>'+'</div><div><b>'+esc(c.q)+'</b><div class="solution"><p>'+esc(c.a)+'</p><small>'+esc(c.h)+'　'+esc((()=>{let s=(m.subjects||[]).find(x=>x.ids.includes(c.id));return s&&!s.weighted?s.name+' · 独立模块':m.periods[c.period][0]})())+' · '+refs(c.s)+'</small></div></div></div>').join('')+'<div class="hint">'+esc(g.hint)+'</div>','deck');
 for(let n=0;n<tests.length;n+=6)page('单选自测　'+pad(n+1)+' — '+pad(Math.min(n+6,tests.length)),'每题只有一个正确答案。先限时独立作答，再到答案页核对理由。',tests.slice(n,n+6).map(([id,q,...rest])=>'<div class="test" data-id="'+id+'"><b>'+id.slice(1)+'　'+esc(q)+'</b><div class="choices">'+rest.slice(0,4).map((x,i)=>'<button data-answer="'+'ABCD'[i]+'">'+'ABCD'[i]+'　'+esc(x)+'</button>').join('')+'</div><div class="reason"></div></div>').join('')+'<div class="hint print">答题栏　'+tests.slice(n,n+6).map(t=>t[0].slice(1)+' ____').join('　')+'</div>','paper');
 for(let n=0;n<tests.length;n+=12)page('答案与易错点　'+pad(n+1)+' — '+pad(Math.min(n+12,tests.length)),'先看为什么错，再按右侧编号回到对应卡片。',tests.slice(n,n+12).map(([id,q,a,b,c,d,k,h,s])=>'<div class="key"><strong>'+id.slice(1)+'　'+k+'</strong><p>'+esc(h)+'</p><div>'+look(s)+'</div></div>').join(''),'keys');
 for(let n=0;n<ex.length;n+=4)page('申论练习　'+pad(n+1)+' — '+pad(Math.min(n+4,ex.length)),'限时口述 60 秒。先说问题，再选一条可核验的事实，最后提出有执行人、有检验办法的措施。',ex.slice(n,n+4).map(([t,q,f,d,s])=>'<div class="example"><label>'+esc(t)+'</label>　<b>'+esc(q)+'</b><p><strong>福建实践　</strong>'+esc(f)+'　'+look(s)+'</p><p><strong>模拟作答　</strong>'+esc(d)+'</p></div>').join('')+'<div class="hint">改写练习　把题中的地点换成你报考的县市，保留工作方法。没有当地数据时，直接写调研步骤，避免移用别处的成绩。</div>','writing');
@@ -314,7 +419,112 @@ const testIds=tests.map(t=>t[0]), known=new Set(ids.concat(testIds));
 const get=id=>records[id]||{};
 const wrong=c=>get(c.id).bad===true;
 const ready=c=>get(c.id).due<=today;
-const tracks=m.tracks||[],ranked=new Map((m.firstPass||[]).map((id,i)=>[id,i]));
+const mindmaps=m.mindmaps||[];
+const mmNodeChips=[];
+function renderMindmaps(){
+ const box=el('mapTree');if(!box)return;box.replaceChildren();mmNodeChips.length=0;
+ show('map',!!mindmaps.length);
+ let activePillar='';
+ mindmaps.forEach((mm,idx)=>{
+  const det=document.createElement('details');det.open=idx===0||mm.id==='m1';det.dataset.mm=mm.id;det.dataset.pillar=mm.pillar||'';
+  const sum=document.createElement('summary'),title=document.createElement('span'),prog=document.createElement('small');
+  if(mm.pillarLabel){const tag=document.createElement('span');tag.className='mmTag p-'+(mm.pillar||'time');tag.textContent=mm.pillarLabel;title.append(tag)}
+  title.append(mm.title);prog.id='mmProg'+idx;sum.append(title,prog);
+  const sub=document.createElement('p');sub.className='mmSub';sub.textContent=mm.sub;
+  const brWrap=document.createElement('div');brWrap.className='mmBranches';
+  mm.branches.forEach(br=>{
+   const nd=document.createElement('div');nd.className='mmNode';
+   nd.dataset.text=(mm.title+' '+br.label+' '+br.note+' '+br.cards.join(' ')).toLowerCase();
+   const b=document.createElement('b');b.textContent=br.label;
+   const p=document.createElement('p');p.textContent=br.note;
+   const chips=document.createElement('div');chips.className='mmChips';
+   br.cards.forEach(cid=>{
+    const a=document.createElement('a');a.href='#'+cid;a.className='mmChip';a.textContent=cid;a.dataset.cid=cid;
+    a.onclick=evt=>{
+     evt.preventDefault();const target=el(cid);if(!target)return;
+     const seen=target.classList.contains('seen');
+     change('read');target.closest('.deck')?.classList.remove('collapsed');target.classList.add('seen');
+     const back=document.createElement('button');back.type='button';back.className='reviewBack';back.textContent='← 返回导图';
+     back.onclick=e=>{e.stopPropagation();change('map');a.focus({preventScroll:true});a.scrollIntoView({block:'center'})};
+     target.children[1].append(back);target.classList.add('reviewTarget');activeReview={target,back,seen};
+     back.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+    };
+    chips.append(a);mmNodeChips.push(a);
+   });
+   nd.append(b,p,chips);brWrap.append(nd);
+  });
+  det.append(sum,sub,brWrap);box.append(det);
+ });
+}
+function paintMindmaps(){
+ mindmaps.forEach((mm,i)=>{
+  const uniq=[...new Set(mm.branches.flatMap(b=>b.cards))];
+  const done=uniq.filter(id=>get(id).stage>0).length;
+  if(el('mmProg'+i))put('mmProg'+i,'已记 '+done+' / '+uniq.length);
+ });
+ mmNodeChips.forEach(a=>a.classList.toggle('done',get(a.dataset.cid).stage>0));
+}
+if(el('mapSearch')){
+ let curPillar='';
+ const applyMapFilter=()=>{
+  const q=el('mapSearch').value.trim().toLowerCase();
+  list('#mapTree details').forEach(det=>{
+   const pok=!curPillar||det.dataset.pillar===curPillar;
+   let any=false;
+   det.querySelectorAll('.mmNode').forEach(nd=>{const ok=pok&&(!q||nd.dataset.text.includes(q));nd.hidden=!ok;if(ok)any=true});
+   det.hidden=!any;if((q||curPillar)&&any)det.open=true;
+  });
+ };
+ el('mapSearch').oninput=applyMapFilter;
+ list('#mapPillars button').forEach(btn=>{
+  btn.onclick=()=>{
+   curPillar=btn.dataset.pillar||'';
+   list('#mapPillars button').forEach(b=>b.classList.toggle('active',b===btn));
+   applyMapFilter();
+  };
+ });
+ el('mapExpand').onclick=()=>list('#mapTree details:not([hidden])').forEach(d=>d.open=true);
+ el('mapCollapse').onclick=()=>list('#mapTree details:not([hidden])').forEach(d=>d.open=false);
+}
+function wireDecks(){
+ list('.deck').forEach((e,i)=>{
+  if(e.dataset.wired)return;e.dataset.wired='1';
+  const h2=e.querySelector('h2');if(!h2)return;
+  const bar=document.createElement('div');bar.className='deckToggle';
+  const meta=document.createElement('span');meta.className='deckMeta';
+  const prog=document.createElement('span');prog.id='deckProg'+i;
+  const arrow=document.createElement('span');arrow.className='deckArrow';arrow.textContent='▾';
+  meta.append(prog,arrow);h2.replaceWith(bar);bar.append(h2,meta);
+  bar.onclick=()=>e.classList.toggle('collapsed');
+  const foot=document.createElement('div');foot.className='deckFoot';
+  const pracBtn=document.createElement('button');pracBtn.type='button';pracBtn.textContent='抽背本组 ↗';
+  pracBtn.onclick=()=>{change('practice');el('group').value=i;refresh()};
+  const foldBtn=document.createElement('button');foldBtn.type='button';foldBtn.textContent='收起本组';
+  foldBtn.onclick=()=>{e.classList.add('collapsed');e.scrollIntoView({block:'nearest'})};
+  foot.append(pracBtn,foldBtn);const ftr=e.querySelector('footer');if(ftr)ftr.before(foot);else e.append(foot);
+  if(i>0)e.classList.add('collapsed');
+ });
+ if(el('deckExpandAll'))el('deckExpandAll').onclick=()=>list('.deck:not([hidden])').forEach(d=>d.classList.remove('collapsed'));
+ if(el('deckCollapseAll'))el('deckCollapseAll').onclick=()=>list('.deck:not([hidden])').forEach(d=>d.classList.add('collapsed'));
+ if(el('toTop')){
+  el('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  window.addEventListener('scroll',()=>{if(el('toTop'))el('toTop').hidden=window.scrollY<420||mode==='home'},{passive:true});
+ }
+}
+function paintDecks(){
+ groups.forEach((_,i)=>{
+  const cs=cards.filter(c=>c.g===i),d=cs.filter(learned).length;
+  if(el('deckProg'+i))put('deckProg'+i,d+' / '+cs.length);
+ });
+ cards.forEach(c=>{const n=el(c.id);if(n)n.classList.toggle('mastered',learned(c))});
+}
+renderMindmaps();
+wireDecks();
+const tracks=m.tracks||[],subjects=m.subjects||[],ranked=new Map((m.firstPass||[]).map((id,i)=>[id,i]));
+const subjectMap=new Map(subjects.flatMap(s=>s.ids.map(id=>[id,s.key])));
+const weightedSet=new Set(subjects.length?subjects.filter(s=>s.weighted).flatMap(s=>s.ids):cards.map(c=>c.id));
+const isWeighted=c=>weightedSet.has(c.id);
+const matchSubject=(key,id)=>!key||subjectMap.get(id)===key;
 const matchTrack=(key,id)=>!key||tracks[Number(key)]?.[2].includes(id);
 const byLevel=(a,b)=>a.p-b.p||a.id.localeCompare(b.id);
 const dueList=()=>cards.filter(ready).sort((a,b)=>Number(wrong(b))-Number(wrong(a))||byLevel(a,b));
@@ -322,11 +532,11 @@ const learned=c=>get(c.id).stage>0;
 const quota=()=>remain()<=3?0:remain()<=7?2:4;
 const periods=Object.keys(m.periods);
 function newList(){
- const n=cards.filter(c=>c.p<4&&get(c.id).first===today).length;
+ const n=cards.filter(c=>isWeighted(c)&&c.p<4&&get(c.id).first===today).length;
  const max=Math.max(0,quota()-n);if(!max)return [];
- const pools=periods.map(k=>cards.filter(c=>c.period===k&&c.p<4&&!records[c.id]).sort((a,b)=>a.p-b.p||(ranked.get(a.id)??999)-(ranked.get(b.id)??999)||byLevel(a,b)));
- const studied=periods.map(k=>cards.filter(c=>c.period===k&&c.p<4&&get(c.id).first>0).length);
- // Keep enough study slots to see the remaining core set before the last week.
+ const pools=periods.map(k=>cards.filter(c=>isWeighted(c)&&c.period===k&&c.p<4&&!records[c.id]).sort((a,b)=>a.p-b.p||(ranked.get(a.id)??999)-(ranked.get(b.id)??999)||byLevel(a,b)));
+ const studied=periods.map(k=>cards.filter(c=>isWeighted(c)&&c.period===k&&c.p<4&&get(c.id).first>0).length);
+ // Keep enough study slots to see the remaining Fujian core set before the last week.
  const normalSlots=Math.max(0,remain()-7)*4-n;
  let core=pools.reduce((sum,pool)=>sum+pool.filter(c=>c.p===1).length,0);
  const picked=[];
@@ -393,8 +603,14 @@ function paint(){
  put('start',d.length+n.length?'开始今日练习':'自由抽背');
  put('todayDate',fmt(today).replace('-',' 月 ')+' 日 · 北京时间');
  tracks.forEach(([, ,keys],i)=>{const core=cards.filter(c=>keys.includes(c.id)&&c.p===1);put('topicCount'+i,'核心已记住 '+core.filter(learned).length+' / '+core.length)});
+ subjects.forEach((s,i)=>{const subCards=cards.filter(c=>s.ids.includes(c.id));put('modCount'+i,'已记住 '+subCards.filter(learned).length+' / '+subCards.length)});
+ paintMindmaps();
+ paintDecks();
  const future=cards.map(c=>get(c.id).due).filter(v=>v>today).sort((a,b)=>a-b);
- put('allocation',n.length?'今日待学　'+n.map(c=>c.id+' '+m.periods[c.period][0].replace('2026 年 ','')).join('、'):'今天没有待学新卡，优先回顾已学内容。');
+ const coreLeft=cards.filter(c=>isWeighted(c)&&c.p===1&&!records[c.id]).length;
+ const slotsLeft=Math.max(0,remain()-7)*4-cards.filter(c=>isWeighted(c)&&c.p<4&&get(c.id).first===today).length;
+ const capNote=coreLeft>slotsLeft?'（提示：省情未学核心 '+coreLeft+' 张，略超冲刺周前剩余名额 '+Math.max(0,slotsLeft)+'，建议用自由抽背加练。）':'';
+ put('allocation',(n.length?'今日省情待学　'+n.map(c=>c.id+' '+m.periods[c.period][0].replace('2026 年 ','')).join('、'):'今天没有待学省情新卡，可切换政治理论或基层实务加练。')+capNote);
  put('forecast',(d.length+n.length?'错题优先，每组最多 10 张。':'今日计划完成。')+(future.length?'下次复习在 '+fmt(future[0])+'，共 '+future.filter(v=>v===future[0]).length+' 张。':''));
  put('extra',bad?'还有 '+bad+' 张错题。先尝试复述，再看答案。':'');
  put('count',remain()>0?remain()+' 天':remain()===0?'今天':'已过');
@@ -403,10 +619,24 @@ function paint(){
 const remain=()=>Date.parse(m.exam+'T00:00:00Z')/86400000-today;
 put('stamp','2027 福建选调　/　核验至 '+m.date);
 for(const k of periods){
- const [name,weight]=m.periods[k],n=cards.filter(c=>c.period===k).length;
+ const [name,weight]=m.periods[k],n=cards.filter(c=>isWeighted(c)&&c.period===k).length;
  const opt=new Option(name,k);opt.disabled=!n;el('period').add(opt);
  const b=document.createElement('button');b.disabled=!n;b.innerHTML='<b>'+weight+'%</b><span>'+name+'</span><small>'+(n?n+' 张 ↗':'待更新')+'</small>';
- b.onclick=()=>{change('read');el('period').value=k;refresh()};el('periodBars').append(b)
+ b.onclick=()=>{change('read');if(subjects.length)el('subject').value='fujian';el('period').value=k;refresh()};el('periodBars').append(b)
+}
+show('modules',!!subjects.length);
+subjects.forEach((s,i)=>{
+ for(const field of ['subject','qsubject'])el(field).add(new Option(s.name,s.key));
+ const card=document.createElement('article'),head=document.createElement('div'),name=document.createElement('b'),prog=document.createElement('small'),desc=document.createElement('p'),act=document.createElement('div');
+ name.textContent=s.name;prog.id='modCount'+i;head.className='topicHead';head.append(name,prog);desc.textContent=s.desc;act.className='row';
+ for(const [label,target,lv] of [['核心速背','read','1'],['自由抽背','practice',''],['专项单选','quiz',''],['全部 '+s.ids.length+' 张','read','']]){
+  const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{change(target);if(target==='quiz'){el('qsubject').value=s.key;filterQuiz()}else{el('subject').value=s.key;el('level').value=lv;refresh()}};act.append(btn)
+ }
+ card.append(head,desc,act);el('moduleList').append(card)
+});
+if(m.examRef){
+ show('examRefWrap',true);put('examRefSource',m.examRef.source);
+ m.examRef.rows.forEach(cols=>{const tr=document.createElement('tr');cols.forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});el('examRefBody').append(tr)})
 }
 show('topics',!!tracks.length);
 tracks.forEach(([title,tip,keys],i)=>{
@@ -430,50 +660,268 @@ for(let [date,title,body,sources] of m.news){let box=document.createElement('div
  sources.split(' ').forEach(k=>{let a=document.createElement('a');a.href=src[k][1];a.textContent=src[k][0]+'　';a.target='_blank';a.rel='noopener';a.className='ref';detail.append(a)});
  box.append(label,detail);el('recent').append(box)}
 function selected(c){let g=el('group').value,q=el('search').value.trim().toLowerCase(),p=el('level').value;
- return (!el('region').value||c.regions.includes(el('region').value))&&(!el('period').value||el('period').value===c.period)&&matchTrack(el('track').value,c.id)&&(g===''||g==c.g)&&(!p||p==c.p)&&(!miss||wrong(c))&&[c.q,c.a,c.h,c.id].join('').toLowerCase().includes(q)}
-function refresh(){
- let a=cards.filter(selected),filtered=el('region').value||el('period').value||el('track').value||el('level').value||miss||el('group').value!==''||el('search').value.trim();
+ return (!el('region').value||c.regions.includes(el('region').value))&&(!el('period').value||el('period').value===c.period)&&matchSubject(el('subject').value,c.id)&&matchTrack(el('track').value,c.id)&&(g===''||g==c.g)&&(!p||p==c.p)&&(!miss||wrong(c))&&[c.q,c.a,c.h,c.id].join('').toLowerCase().includes(q)}
+let savedPractice=null;
+function refresh(keepDeck=false){
+ let a=cards.filter(selected),q=el('search').value.trim(),gval=el('group').value;
+ let filtered=el('region').value||el('period').value||el('subject').value||el('track').value||el('level').value||miss||gval!==''||q;
+ let autoExpand=!!(q||gval!==''||a.length<=24);
+ let firstShown=true;
  cards.forEach(c=>show(c.id,selected(c)));
- list('.deck').forEach((e,i)=>e.hidden=mode!=='read'||!a.some(c=>c.g===i));
+ list('.deck').forEach((e,i)=>{
+  const has=a.some(c=>c.g===i);e.hidden=mode!=='read'||!has;
+  if(has){
+   if(autoExpand)e.classList.remove('collapsed');
+   else if(filtered){e.classList.toggle('collapsed',!firstShown);firstShown=false}
+  }
+ });
+ show('deckExpandAll',mode==='read'&&!daily);show('deckCollapseAll',mode==='read'&&!daily);
+ if(el('toTop'))el('toTop').hidden=window.scrollY<420||mode==='home';
  document.querySelector('.front').hidden=mode!=='read'||!!filtered;
  show('notice',mode==='read'&&!a.length);put('notice','没有匹配的卡片，试试切换专题或清除筛选。');
  el('missed').classList.toggle('active',miss);
- if(mode==='practice'){
+ if(mode==='practice'&&!keepDeck){
  if(daily)a=[...dueList(),...newList()];
  else for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  deck=a.slice(0,10);pos=0;put('feedback','');next()
- }
+ }else if(mode==='practice'&&keepDeck){next()}
  paint()
 }
-function next(){
- while(daily&&deck[pos]&&records[deck[pos].id]&&!ready(deck[pos]))pos++;
- let c=deck[pos];show('solution',false);show('again',false);show('yes',false);show('flip',!!c);
+function next(reviewPrev=false){
+ if(!reviewPrev)while(daily&&deck[pos]&&records[deck[pos].id]&&!ready(deck[pos]))pos++;
+ let c=deck[pos];
+ show('prevCard',pos>0);
+ show('solution',reviewPrev&&!!c);show('again',reviewPrev&&!!c);show('yes',reviewPrev&&!!c);show('flip',!reviewPrev&&!!c);
  let left=dueList().length+newList().length;
  put('mini',(daily?'今日练习':'自由抽背')+'　·　今日已练 '+cards.filter(c=>get(c.id).last===today).length+' 张　·　待复习 '+dueList().length+' 张');
- put('progress',c?(pos+1)+' / '+deck.length+'　·　'+levels[c.p]+'　·　'+m.periods[c.period][0]+'　·　'+groups[c.g]+'　/　'+c.id:'本轮已练 '+pos+' 张');
+ const periodText=c=>isWeighted(c)?m.periods[c.period][0]:((subjects.find(x=>x.ids.includes(c.id))?.name)||'独立模块');
+ put('progress',c?(pos+1)+' / '+deck.length+'　·　'+levels[c.p]+'　·　'+periodText(c)+'　·　'+groups[c.g]+'　/　'+c.id:'本轮已练 '+pos+' 张');
  put('question',c?c.q:daily?(left?'本轮结束，还有 '+left+' 张待练。':'今日计划已完成。'):deck.length?'本轮完成，换一组或重练错题。':miss?'当前筛选下没有错题。':'当前筛选下没有卡片。');
  put('shuffle',daily?(c||!left?'返回今日':'继续练习'):'换一组');
  if(c){let s=el(c.id).querySelector('.solution');el('solution').innerHTML=s.innerHTML}
 }
+if(el('prevCard'))el('prevCard').onclick=()=>{if(pos>0){pos--;put('feedback','已回到上一张 '+deck[pos].id+'，可重新背诵或重新自评。');next(true)}};
 const cardMap=new Map(cards.map(c=>[c.id,c]));
-function filterQuiz(){
- const track=el('qtrack').value,level=el('qlevel').value,filtered=!!(track||level);
- el('book').classList.toggle('focused',filtered);
- let count=0;
- list('.test').forEach((node,i)=>{let pass=tests[i][8].split(' ').some(id=>matchTrack(track,id)&&(!level||cardMap.get(id)?.p===+level));node.hidden=!pass;if(pass)count++});
- list('.paper').forEach(p=>{p.hidden=!p.querySelector('.test:not([hidden])');p.querySelector('.sub').hidden=filtered});
- list('.keys').forEach(p=>p.hidden=filtered);
- put('quizSize',count?'共 '+count+' 道':'暂无匹配题目');
+let qPage=0,qFiltered=[],qMockIds=null,qMockStart=0,qMockElapsed=0,qMockTick=null,qMockDone=false,qResetTimer=null;
+const mockKey=()=>'fj2027-mock:'+space;
+function saveMockState(){
+ if(!qMockIds)return;
+ try{
+  const elap=qMockDone?qMockElapsed:(qMockTick?qMockElapsed+(Date.now()-qMockStart):qMockElapsed);
+  localStorage.setItem(mockKey(),JSON.stringify({ids:qMockIds,elapsed:elap,done:qMockDone,page:qPage}));
+ }catch{}
 }
-el('qtrack').onchange=el('qlevel').onchange=filterQuiz;
-el('track').onchange=refresh;
-function change(v,plan=false){clearReview();el('track').value='';el('qtrack').value='';el('qlevel').value='';mode=v;daily=plan;miss=false;el('region').value='';el('period').value='';el('group').value='';el('level').value='';el('search').value='';
- list('nav button').forEach(b=>b.classList.toggle('active',b.id===v));show('tools',['read','practice'].includes(v)&&!daily);show('cover',v==='read');show('book',['read','quiz','write'].includes(v));show('flash',v==='practice');show('today',v==='home');show('guide',v==='update');show('backup',false);list('.paper,.keys').forEach(p=>p.hidden=v!=='quiz');show('quizTools',v==='quiz');if(v==='quiz')filterQuiz();list('.writing').forEach(p=>p.hidden=v!=='write');refresh();window.scrollTo(0,0)}
-list('nav button').forEach(b=>b.onclick=()=>change(b.id));
-el('start').onclick=()=>change('practice',!!(dueList().length+newList().length));
-el('missed').onclick=()=>{miss=!miss;refresh()};
-el('region').onchange=el('period').onchange=el('level').onchange=el('group').onchange=refresh;el('search').oninput=refresh;
-el('shuffle').onclick=()=>daily&&(deck[pos]||!(dueList().length+newList().length))?change('home'):refresh();
+function loadMockState(){
+ try{
+  const s=JSON.parse(localStorage.getItem(mockKey())||'null');
+  if(!s||!Array.isArray(s.ids)||!s.ids.length||!s.ids.every(i=>Number.isInteger(i)&&i>=0&&i<tests.length))return null;
+  return s;
+ }catch{return null}
+}
+function clearMockState(){try{localStorage.removeItem(mockKey())}catch{}}
+function pauseMock(){
+ if(qMockIds&&qMockTick){qMockElapsed+=Date.now()-qMockStart;clearInterval(qMockTick);qMockTick=null;saveMockState()}
+}
+function paintMockResume(){
+ const btn=el('qmockResume');if(!btn)return;
+ const s=qMockIds?null:loadMockState();
+ show('qmockResume',!!s);
+ if(s){
+  const done=s.ids.filter(i=>get(tests[i][0]).choice).length;
+  put('qmockResume',(s.done?'查看上次模考 ':'继续模考 ')+done+'/'+s.ids.length);
+ }
+}
+function resumeMock(s){
+ s=s||loadMockState();if(!s)return;
+ stopMockTick();qMockIds=[...s.ids];qMockElapsed=s.elapsed||0;qMockDone=!!s.done;qPage=s.page||0;
+ show('qmockBar',true);show('qmockSubmit',!qMockDone);
+ put('qmockTimer','用时 '+formatClock(qMockElapsed));
+ put('qmockInfo','共 '+qMockIds.length+' 题 · '+(qMockDone?'已完成':'完成后点交卷出分'));
+ if(!qMockDone){qMockStart=Date.now();qMockTick=setInterval(()=>{put('qmockTimer','用时 '+formatClock(qMockElapsed+(Date.now()-qMockStart)));saveMockState()},1000)}
+ if(el('qview').value==='all')el('qview').value='page10';
+ filterQuiz(true);paintMockResume();
+}
+function renderQModPills(){
+ const box=el('qModPills');if(!box||!subjects.length)return;box.replaceChildren();
+ const cur=qMockIds?'__mock__':el('qsubject').value;
+ const opts=[['','全部'],...subjects.map(s=>[s.key,s.name])];
+ opts.forEach(([key,label])=>{
+  const rel=tests.filter(t=>!key||t[8].split(' ').some(cid=>matchSubject(key,cid)));
+  const done=rel.filter(t=>get(t[0]).choice).length;
+  const b=document.createElement('button');b.type='button';b.dataset.sub=key;
+  b.textContent=label+' '+done+'/'+rel.length;
+  b.classList.toggle('active',cur===key);
+  b.onclick=()=>{if(qMockIds){pauseMock();exitMock(false)}el('qsubject').value=key;filterQuiz(false)};
+  box.append(b);
+ });
+}
+function updateQStatsOnly(){
+ const ans=qFiltered.filter(i=>get(tests[i][0]).choice),wins=ans.filter(i=>get(tests[i][0]).choice===tests[i][6]).length,errs=ans.length-wins;
+ const pct=ans.length?Math.round(wins*100/ans.length)+'%':'—';
+ put('qstats','当前范围：已答 '+ans.length+' / '+qFiltered.length+'　·　答对 '+wins+'　·　错题 '+errs+'　·　正确率 '+pct);
+ if(el('qreset')&&!el('qreset').classList.contains('confirming'))put('qreset','选择重置');
+ if(qMockIds&&qMockDone){put('qmockInfo','得分 '+wins+' / '+qMockIds.length+'（正确率 '+pct+'，错题 '+errs+'）')}
+ const view=el('qview').value,size=view==='single'?1:view==='page10'?10:Math.max(1,qFiltered.length);
+ const visibleSet=new Set(view==='all'?qFiltered:qFiltered.slice(qPage*size,(qPage+1)*size));
+ renderQSheet(visibleSet);
+ renderQModPills();
+}
+function formatClock(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function stopMockTick(){if(qMockTick){clearInterval(qMockTick);qMockTick=null}}
+function startMock(){
+ stopMockTick();qMockDone=false;
+ const pool=qFiltered.length>=30?qFiltered:[...tests.map((_,i)=>i)];
+ const fj=pool.filter(i=>tests[i][8].split(' ').some(id=>isWeighted(cardMap.get(id)||{id})));
+ const non=pool.filter(i=>!fj.includes(i));
+ const shuf=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const pick=shuf(qFiltered.length>=30&&pool.length!==tests.length?shuf(pool).slice(0,30):[...shuf(fj).slice(0,18),...shuf(non).slice(0,12)]).slice(0,Math.min(30,tests.length));
+ qMockIds=pick;qMockElapsed=0;qMockStart=Date.now();qPage=0;saveMockState();
+ show('qmockBar',true);put('qmockInfo','共 '+pick.length+' 题 · 完成后点交卷出分');put('qmockTimer','用时 00:00');show('qmockSubmit',true);
+ qMockTick=setInterval(()=>{put('qmockTimer','用时 '+formatClock(qMockElapsed+(Date.now()-qMockStart)));saveMockState()},1000);
+ if(el('qview').value==='all')el('qview').value='page10';
+ filterQuiz(true);paintMockResume();window.scrollTo(0,0);
+}
+function exitMock(clearStorage=true){stopMockTick();if(clearStorage)clearMockState();qMockIds=null;qMockDone=false;qMockElapsed=0;show('qmockBar',false);qPage=0;filterQuiz(true);paintMockResume()}
+function renderQSheet(visibleSet){
+ const box=el('qsheet');if(!box||box.hidden)return;box.replaceChildren();
+ const view=el('qview').value,size=view==='single'?1:view==='page10'?10:qFiltered.length||1;
+ qFiltered.forEach((ti,idx)=>{
+  const [id,,,,,,key]=tests[ti],ch=get(id).choice;
+  const b=document.createElement('button');b.type='button';b.textContent=id.slice(1);
+  if(ch)b.classList.add(ch===key?'st-right':'st-wrong');
+  if(visibleSet.has(ti))b.classList.add('st-cur');
+  b.onclick=()=>{qPage=Math.floor(idx/size);filterQuiz(true);el('book').querySelector('[data-id="'+id+'"]')?.scrollIntoView({block:'center'})};
+  box.append(b);
+ });
+}
+function filterQuiz(keepPage=false){
+ const sub=el('qsubject').value,track=el('qtrack').value,level=el('qlevel').value,state=el('qstate').value,view=el('qview').value;
+ if(!keepPage)qPage=0;
+ const filtered=!!(qMockIds||sub||track||level||state||view!=='all');
+ el('book').classList.toggle('focused',filtered);
+ qFiltered=[];
+ const nodes=list('.test');
+ if(qMockIds){
+  qFiltered=[...qMockIds];
+ }else{
+  nodes.forEach((node,i)=>{
+   const [id,,,,,,key]=tests[i],ch=get(id).choice;
+   const metaOk=tests[i][8].split(' ').some(cid=>matchSubject(sub,cid)&&matchTrack(track,cid)&&(!level||cardMap.get(cid)?.p===+level));
+   const stOk=!state||(state==='todo'?!ch:state==='wrong'?(!!ch&&ch!==key):(ch===key));
+   if(metaOk&&stOk)qFiltered.push(i);
+  });
+ }
+ const count=qFiltered.length;
+ const size=view==='single'?1:view==='page10'?10:Math.max(1,count);
+ const pages=Math.max(1,Math.ceil(count/size));
+ if(qPage>=pages)qPage=pages-1;if(qPage<0)qPage=0;
+ const slice=view==='all'?qFiltered:qFiltered.slice(qPage*size,(qPage+1)*size);
+ const visibleSet=new Set(slice);
+ nodes.forEach((node,i)=>node.hidden=!visibleSet.has(i));
+ list('.paper').forEach(p=>{p.hidden=!p.querySelector('.test:not([hidden])');p.querySelector('.sub').hidden=filtered});
+ list('.keys').forEach(p=>p.hidden=mode!=='quiz');
+ const ans=qFiltered.filter(i=>get(tests[i][0]).choice),wins=ans.filter(i=>get(tests[i][0]).choice===tests[i][6]).length,errs=ans.length-wins;
+ const pct=ans.length?Math.round(wins*100/ans.length)+'%':'—';
+ put('quizSize',count?'共 '+count+' 道':'暂无匹配题目');
+ put('qstats','当前范围：已答 '+ans.length+' / '+count+'　·　答对 '+wins+'　·　错题 '+errs+'　·　正确率 '+pct);
+ const showPager=view!=='all'&&count>size;show('qpager',showPager);
+ if(showPager){
+  put('qpageInfo',(view==='single'?'第 '+(qPage+1)+' / '+count+' 题':'第 '+(qPage+1)+' / '+pages+' 组（本组 '+slice.length+' 题）'));
+  el('qprev').disabled=qPage===0;el('qnext').disabled=qPage>=pages-1;
+ }
+ if(qMockIds&&qMockDone){put('qmockInfo','得分 '+wins+' / '+qMockIds.length+'（正确率 '+pct+'，错题 '+errs+'）')}
+ if(el('qreset')&&!el('qreset').classList.contains('confirming'))put('qreset','选择重置');
+ renderQSheet(visibleSet);
+ renderQModPills();
+ paintMockResume();
+}
+function parseResetNums(raw){
+ const out=new Set();
+ for(const tok of raw.split(/[,，、\s]+/).filter(Boolean)){
+  const m=tok.match(/^P?(\d+)\s*[-—~至到]\s*P?(\d+)$/i);
+  if(m){const a=+m[1],b=+m[2];for(let n=Math.min(a,b);n<=Math.max(a,b);n++)out.add('P'+String(n).padStart(2,'0'))}
+  else if(/^P?\d+$/i.test(tok)){out.add('P'+String(+tok.replace(/^P/i,'')).padStart(2,'0'))}
+ }
+ return testIds.filter(id=>out.has(id));
+}
+function doResetWithConfirm(btn,idsToReset,label){
+ if(!idsToReset.length){put('qresetMsg','没有匹配到可重置的题目。');return}
+ if(btn.dataset.armed!==label){
+  list('#qresetPanel button.confirming').forEach(x=>{x.classList.remove('confirming');x.dataset.armed='';if(x.dataset.orig)x.textContent=x.dataset.orig});
+  btn.dataset.orig=btn.dataset.orig||btn.textContent;
+  btn.dataset.armed=label;btn.classList.add('confirming');btn.textContent='确认清空 '+idsToReset.length+' 题？';
+  put('qresetMsg','再点一次确认清空「'+label+'」共 '+idsToReset.length+' 道作答记录。');
+  clearTimeout(qResetTimer);qResetTimer=setTimeout(()=>{btn.classList.remove('confirming');btn.dataset.armed='';btn.textContent=btn.dataset.orig;put('qresetMsg','')},5000);
+  return;
+ }
+ clearTimeout(qResetTimer);btn.classList.remove('confirming');btn.dataset.armed='';btn.textContent=btn.dataset.orig||btn.textContent;
+ save(Object.fromEntries(idsToReset.map(k=>[k,{choice:''}])));quizView();filterQuiz(true);
+ put('qresetMsg','已重置「'+label+'」'+idsToReset.length+' 题。');
+}
+if(el('qmock')){
+ el('qmock').onclick=startMock;
+ if(el('qmockResume'))el('qmockResume').onclick=()=>resumeMock();
+ el('qmockExit').onclick=()=>exitMock(true);
+ el('qmockSubmit').onclick=()=>{pauseMock();qMockDone=true;saveMockState();show('qmockSubmit',false);filterQuiz(true)};
+ el('qsheetBtn').onclick=()=>{show('qsheet',el('qsheet').hidden);filterQuiz(true)};
+ el('qkeysBtn').onclick=()=>{const on=el('book').classList.toggle('showKeys');put('qkeysBtn',on?'收起汇总':'答案汇总')};
+ el('qprev').onclick=()=>{if(qPage>0){qPage--;saveMockState();filterQuiz(true);window.scrollTo(0,0)}};
+ el('qnext').onclick=()=>{qPage++;saveMockState();filterQuiz(true);window.scrollTo(0,0)};
+ el('qreset').onclick=()=>{show('qresetPanel',el('qresetPanel').hidden);put('qresetMsg','')};
+ if(el('qresetClose'))el('qresetClose').onclick=()=>{show('qresetPanel',false);put('qresetMsg','')};
+ list('#qresetPanel button[data-reset]').forEach(btn=>{
+  btn.onclick=()=>{
+   const k=btn.dataset.reset;
+   const idsToReset=k==='cur'?qFiltered.map(i=>tests[i][0]):k==='all'?[...testIds]:tests.filter(t=>t[8].split(' ').some(cid=>matchSubject(k,cid))).map(t=>t[0]);
+   const names={cur:qMockIds?'当前模考':'当前筛选',fujian:'福建省情',politics:'政治理论',work:'基层实务与新法',all:'全部题目'};
+   doResetWithConfirm(btn,idsToReset,names[k]||k);
+  };
+ });
+ if(el('qresetRangeBtn'))el('qresetRangeBtn').onclick=()=>{
+  const idsToReset=parseResetNums(el('qresetRange').value.trim());
+  doResetWithConfirm(el('qresetRangeBtn'),idsToReset,'指定题号');
+ };
+}
+window.addEventListener('keydown',evt=>{
+ if(mode!=='quiz'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;
+ const k=evt.key.toUpperCase();
+ if(['A','B','C','D'].includes(k)){
+  const nextQ=list('.test:not([hidden])').find(n=>!n.querySelector('button.correct'));
+  nextQ?.querySelector('button[data-answer="'+k+'"]')?.click();
+ }else if(evt.key==='ArrowLeft'&&!el('qpager').hidden&&!el('qprev').disabled){el('qprev').click()}
+ else if(evt.key==='ArrowRight'&&!el('qpager').hidden&&!el('qnext').disabled){el('qnext').click()}
+});
+el('qsubject').onchange=el('qtrack').onchange=el('qlevel').onchange=el('qstate').onchange=()=>{if(qMockIds){pauseMock();exitMock(false)}filterQuiz(false)};
+el('qview').onchange=()=>filterQuiz(false);
+el('subject').onchange=el('track').onchange=()=>refresh(false);
+function change(v,plan=false,resume=false,keepMock=false){clearReview();if(v!=='quiz'&&qMockIds&&!keepMock){pauseMock();exitMock(false)}
+ if(mode==='practice'&&v!=='practice'&&deck.length&&pos<deck.length&&!miss)savedPractice={deck:[...deck],pos,daily};
+ el('subject').value='';el('qsubject').value='';el('track').value='';el('qtrack').value='';el('qlevel').value='';el('qstate').value='';mode=v;daily=plan;miss=false;el('region').value='';el('period').value='';el('group').value='';el('level').value='';el('search').value='';
+ let keepDeck=false;
+ if(v==='practice'&&resume&&savedPractice&&savedPractice.deck.length&&savedPractice.pos<savedPractice.deck.length){
+  deck=[...savedPractice.deck];pos=savedPractice.pos;daily=savedPractice.daily;keepDeck=true;
+ }
+ list('nav button').forEach(b=>b.classList.toggle('active',b.id===v));show('mindmapView',v==='map');show('tools',['read','practice'].includes(v)&&!daily);show('cover',v==='read');show('book',['read','quiz','write'].includes(v));show('flash',v==='practice');show('today',v==='home');show('guide',v==='update');show('backup',false);list('.paper,.keys').forEach(p=>p.hidden=v!=='quiz');show('quizTools',v==='quiz');if(v==='quiz'){show('qmockBar',!!qMockIds);filterQuiz(!!qMockIds)}show('writeTools',v==='write');list('.writing').forEach(p=>p.hidden=v!=='write');if(v==='write')applyWriteFilter();refresh(keepDeck);if(keepDeck)put('feedback','已恢复原有抽背进度（第 '+(pos+1)+' / '+deck.length+' 张）。');window.scrollTo(0,0)}
+list('nav button').forEach(b=>b.onclick=()=>change(b.id,false,b.id==='practice'));
+el('start').onclick=()=>{savedPractice=null;change('practice',!!(dueList().length+newList().length),false)};
+el('missed').onclick=()=>{
+ if(mode==='practice'){
+  if(!miss){
+   if(deck.length&&pos<deck.length)savedPractice={deck:[...deck],pos,daily};
+   miss=true;refresh(false);
+  }else{
+   miss=false;
+   if(savedPractice&&savedPractice.deck.length&&savedPractice.pos<savedPractice.deck.length){
+    deck=[...savedPractice.deck];pos=savedPractice.pos;daily=savedPractice.daily;
+    refresh(true);put('feedback','已返回原有抽背进度（第 '+(pos+1)+' / '+deck.length+' 张）。');
+   }else{refresh(false)}
+  }
+  return;
+ }
+ miss=!miss;refresh(false);
+};
+el('region').onchange=el('period').onchange=el('level').onchange=el('group').onchange=()=>refresh(false);el('search').oninput=()=>refresh(false);
+el('shuffle').onclick=()=>{savedPractice=null;daily&&(deck[pos]||!(dueList().length+newList().length))?change('home'):refresh(false)};
 el('cover').onclick=()=>{let on=el('book').classList.toggle('hiddenAnswers');put('cover',on?'显示答案':'遮住答案');list('.seen').forEach(e=>e.classList.remove('seen'))};
 list('.item').forEach(e=>e.onclick=evt=>{if(!evt.target.closest('a'))e.classList.toggle('seen')});
 el('flip').onclick=()=>{show('flip',false);['solution','again','yes'].forEach(i=>show(i,true))};
@@ -490,7 +938,7 @@ function quizView(){
  btn.disabled=!!choice;btn.classList.toggle('correct',!!choice&&btn.dataset.answer===key);btn.classList.toggle('wrong',choice===btn.dataset.answer&&choice!==key);
  btn.onclick=()=>{let pick=btn.dataset.answer,changes={[id]:{choice:pick}};
  if(pick!==key)for(let k of links.split(' ')){let r=get(k);changes[k]={stage:0,bad:true,due:today,first:r.first??0,last:r.last??0}}
- save(changes);quizView()}
+ save(changes);quizView();if(mode==='quiz')updateQStatsOnly()}
  });
  const detail=e.querySelector('.reason');
  detail.replaceChildren();
@@ -502,7 +950,7 @@ function quizView(){
  }
  })
 }
-let retry=document.createElement('button');retry.textContent='重新做题';retry.onclick=()=>{save(Object.fromEntries(testIds.map(k=>[k,{choice:''}])));quizView();window.scrollTo(0,0)};document.querySelector('.paper .sub').append('　',retry);retry.className='retry';
+let retry=document.createElement('button');retry.textContent='重新做题';retry.onclick=()=>{if(!retry.dataset.ok){retry.dataset.ok='1';retry.textContent='确认清空全部？';setTimeout(()=>{retry.dataset.ok='';retry.textContent='重新做题'},4000);return}retry.dataset.ok='';retry.textContent='重新做题';save(Object.fromEntries(testIds.map(k=>[k,{choice:''}])));quizView();filterQuiz(true);window.scrollTo(0,0)};document.querySelector('.paper .sub').append('　',retry);retry.className='retry';
 let activeReview=null;
 function clearReview(){
  if(!activeReview)return;
@@ -517,17 +965,18 @@ el('book').addEventListener('click',evt=>{
  if(!cardMap.has(ref)||!target)return;
  evt.preventDefault();
  const origin=link.closest('.test,.key,.example'),prev=mode;
- const track=el('qtrack').value,level=el('qlevel').value;
+ const sub=el('qsubject').value,track=el('qtrack').value,level=el('qlevel').value,qst=el('qstate').value,qv=el('qview').value,qp=qPage;
  const offset=origin?.getBoundingClientRect().top;
  const seen=target.classList.contains('seen');
- change('read');target.classList.add('seen');
+ const wasMock=prev==='quiz'&&!!qMockIds;
+ change('read',false,false,wasMock);target.closest('.deck')?.classList.remove('collapsed');target.classList.add('seen');
  if(origin&&(prev==='quiz'||prev==='write')){
   const back=document.createElement('button');
   back.type='button';back.className='reviewBack';
-  back.textContent=prev==='write'?'← 返回申论题':origin.matches('.key')?'← 返回解析':'← 返回原题 '+origin.dataset.id.slice(1);
+  back.textContent=prev==='write'?'← 返回申论题':origin.matches('.key')?'← 返回解析':(wasMock?'← 返回模考题 ':'← 返回原题 ')+origin.dataset.id.slice(1);
   back.onclick=e=>{
-   e.stopPropagation();change(prev);
-   if(prev==='quiz'){el('qtrack').value=track;el('qlevel').value=level;filterQuiz()}
+   e.stopPropagation();change(prev,false,false,wasMock);
+   if(prev==='quiz'){el('qsubject').value=sub;el('qtrack').value=track;el('qlevel').value=level;el('qstate').value=qst;el('qview').value=qv;qPage=qp;filterQuiz(true);if(wasMock)show('qmockBar',true)}
    const nextLink=origin.querySelector('a[href="#'+ref+'"]');
    nextLink?.focus({preventScroll:true});
    window.scrollBy(0,origin.getBoundingClientRect().top-offset)
@@ -547,6 +996,73 @@ el('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>200000)t
  let delta=merge(x.records);save();quizView();send(Object.fromEntries(delta.map(k=>[k,records[k]])));put('result','已合并 '+delta.length+' 条较新记录。')
  }catch{put('result','请选择本网页导出的进度文件。')}e.target.value=''};
 function checkDay(){if(today!==day()){today=day();paint();if(daily)refresh()}}
+let wFilter='',wTimerId=null,wLeft=0,wAllOpen=false;
+function wireWriting(){
+ list('.example').forEach((node,i)=>{
+  if(node.dataset.ww)return;node.dataset.ww='1';
+  const label=node.querySelector('label')?.textContent||'';
+  node.dataset.wf=label.includes('真题回忆')?'recall':label.includes('通用素材')?'rural':(label.includes('提纲')||label.includes('倡议')||label.includes('发言')||label.includes('政务信息')||label.includes('自主对策'))?'short':(label.includes('报告')||label.includes('方案')||label.includes('策论文')||label.includes('对策文章'))?'report':'other';
+  const ansP=node.querySelectorAll('p')[1];
+  if(!ansP)return;
+  ansP.classList.add('wAnswer');ansP.hidden=true;
+  const ctrl=document.createElement('div');ctrl.className='wCtrl';
+  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='展开参考作答';
+  const draftBtn=document.createElement('button');draftBtn.type='button';draftBtn.textContent='写提纲草稿';
+  const charInfo=document.createElement('small');
+  const ta=document.createElement('textarea');ta.className='wDraft';ta.placeholder='在这里先列你的提纲/分论点（自动保存本机）…';ta.hidden=true;
+  const dk='fj2027-draft:'+space+':'+i;
+  try{const old=localStorage.getItem(dk);if(old){ta.value=old;charInfo.textContent='已存 '+old.length+' 字'}}catch{}
+  ta.oninput=()=>{try{localStorage.setItem(dk,ta.value)}catch{};charInfo.textContent=ta.value.length?'已存 '+ta.value.length+' 字':''};
+  toggle.onclick=()=>{const open=ansP.hidden;ansP.hidden=!open;toggle.textContent=open?'遮住参考作答':'展开参考作答'};
+  draftBtn.onclick=()=>{const showTa=ta.hidden;ta.hidden=!showTa;draftBtn.textContent=showTa?'收起草稿':'写提纲草稿';if(showTa)ta.focus()};
+  ctrl.append(toggle,draftBtn,charInfo);
+  ansP.before(ctrl,ta);
+ });
+ if(el('wFilter')){
+  list('#wFilter button').forEach(btn=>{
+   btn.onclick=()=>{
+    wFilter=btn.dataset.wf||'';
+    list('#wFilter button').forEach(b=>b.classList.toggle('active',b===btn));
+    applyWriteFilter();
+   };
+  });
+ }
+ if(el('wToggleAll')){
+  el('wToggleAll').onclick=()=>{
+   wAllOpen=!wAllOpen;
+   list('.example .wAnswer').forEach(p=>p.hidden=!wAllOpen);
+   list('.example .wCtrl button:first-child').forEach(b=>b.textContent=wAllOpen?'遮住参考作答':'展开参考作答');
+   put('wToggleAll',wAllOpen?'遮住全部参考':'展开全部参考');
+  };
+ }
+ list('[data-wt]').forEach(btn=>{
+  btn.onclick=()=>{
+   clearInterval(wTimerId);wLeft=+btn.dataset.wt;
+   put('wTimer','倒计时 '+formatClock(wLeft*1000));
+   wTimerId=setInterval(()=>{
+    wLeft--;
+    if(wLeft<=0){clearInterval(wTimerId);wTimerId=null;put('wTimer','时间到！')}
+    else put('wTimer','倒计时 '+formatClock(wLeft*1000));
+   },1000);
+  };
+ });
+ if(el('wTimerStop'))el('wTimerStop').onclick=()=>{
+  if(wTimerId){clearInterval(wTimerId);wTimerId=null;put('wTimer','已暂停 '+formatClock(wLeft*1000))}
+  else{wLeft=0;put('wTimer','计时 00:00')}
+ };
+}
+function applyWriteFilter(){
+ if(mode!=='write')return;
+ list('.example').forEach(n=>{
+  const lbl=n.querySelector('label')?.textContent||'';
+  const isShort=/小题|提纲|倡议|发言|政务信息|自主对策/.test(lbl);
+  const isReport=/大题|报告|方案|策论文|对策文章/.test(lbl);
+  const ok=!wFilter||n.dataset.wf===wFilter||(wFilter==='short'&&isShort)||(wFilter==='report'&&isReport);
+  n.hidden=!ok;
+ });
+ list('.writing').forEach(p=>{p.hidden=!p.querySelector('.example:not([hidden])')});
+}
+wireWriting();
 setInterval(checkDay,30000);window.addEventListener('focus',checkDay);
 loadLocal();attachPrevious();storeLocal();quizView();
 
