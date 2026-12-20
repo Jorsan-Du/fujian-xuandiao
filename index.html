@@ -96,19 +96,22 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  @media(max-width:650px){nav button{font-size:13px;padding:7px 2px;white-space:nowrap}#count{white-space:nowrap}header>div{gap:10px}header>div>div:last-child{flex-shrink:0;text-align:right}#meta{font-size:11px;line-height:1.4}#mapSearch,#tools #search{flex:1 1 100%}.mapTools button{flex:1}}
 }
 @media screen{
- .deck .deckToggle{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;user-select:none}
- .deck .deckToggle h2{margin:8px 0 4px;font-size:20px;line-height:1.35;flex:1;min-width:0}
- .deck .deckMeta{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;color:var(--green);font-weight:600;white-space:nowrap}
- .deck .deckArrow{display:inline-block;transition:transform .15s;font-size:12px}
- .deck.collapsed{padding-top:14px;padding-bottom:14px;margin-bottom:8px}
+ .deck{scroll-margin-top:66px}
+ .deck .deckToggle{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,109,97,.08);padding:4px 0}
+ .deck .deckToggle h2{margin:6px 0 4px;font-size:20px;line-height:1.35;flex:1;min-width:0}
+ .deck .deckMeta{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:12px;color:var(--green);font-weight:600;white-space:nowrap;background:#edf6f3;border:1px solid #c6ddd7;border-radius:999px;padding:4px 10px}
+ .deck .deckArrow{display:inline-block;transition:transform .15s;font-size:11px}
+ .deck .deckArrow::after{content:" 收起"}
+ .deck.collapsed{padding-top:12px;padding-bottom:12px;margin-bottom:8px}
  .deck.collapsed .kicker,.deck.collapsed .sub,.deck.collapsed .item,.deck.collapsed .hint,.deck.collapsed .deckFoot{display:none!important}
- .deck.collapsed .deckToggle h2{margin:0;font-size:16px}
- .deck.collapsed .deckArrow{transform:rotate(-90deg)}
+ .deck.collapsed .deckToggle h2{margin:0;font-size:15px}
+ .deck.collapsed .deckArrow{transform:none}
+ .deck.collapsed .deckArrow::after{content:" 展开"}
  .deckFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
  .deckFoot button{font-size:13px;padding:6px 12px}
  .item.mastered .num::after{content:"✓";display:inline-block;margin-left:3px;font-size:11px;color:var(--green)}
- #toTop{position:fixed;right:16px;bottom:18px;z-index:20;background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(18,63,62,.28)}
- #toTop:hover{background:#0b564d}
+ #toTop{position:fixed;right:12px;bottom:14px;z-index:20;background:var(--green);color:#fff;border:0;border-radius:999px;width:40px;height:40px;padding:0;font-size:18px;line-height:40px;text-align:center;opacity:.88;box-shadow:0 4px 14px rgba(18,63,62,.28)}
+ #toTop:hover{background:#0b564d;opacity:1}
  #deckExpandAll,#deckCollapseAll{font-size:13px;padding:7px 10px}
 }
 @media print{#toTop,.deckFoot,.deckMeta{display:none!important}.deckToggle{display:block!important}.deck.collapsed .item,.deck.collapsed .kicker,.deck.collapsed .sub,.deck.collapsed .hint{display:block!important}.deck.collapsed .item{display:grid!important}}
@@ -119,15 +122,41 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  #quizTools .row{gap:6px;margin-bottom:8px}#quizTools select{flex:1 1 115px;min-width:0}
  .quizActions button{font-size:13px;padding:7px 10px}
  #qstats{font-size:13px;color:var(--gray);padding:8px 10px;background:#f1f7f6;border-radius:8px;margin-top:4px}
- #qpager{justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
- #qpager button{font-size:13px;padding:7px 12px}#qpageInfo{font-size:13px;color:var(--green);font-weight:600}
+ #quizTools.mockActive .qFilterRow{display:none!important}
+ #qpager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+ #qpager button{font-size:13px;padding:7px 11px;white-space:nowrap}#qpageInfo{font-size:13px;color:var(--green);font-weight:600;text-align:center}
  #qsheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin-top:10px;padding:10px;background:#fafcfb;border:1px solid var(--line);border-radius:8px;max-height:220px;overflow-y:auto}
  #qsheet button{padding:5px 0;font-size:12px;border-radius:6px;font-weight:600;text-align:center}
  #qsheet button.st-right{background:#ddf1e6;color:#00594d;border-color:#9bd2b8}
  #qsheet button.st-wrong{background:#f9e5dd;color:#9e361d;border-color:#e8b3a2}
  #qsheet button.st-cur{outline:2px solid var(--green);outline-offset:1px}
- #qmockBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;background:#eef6f4;border-left:3px solid var(--green);border-radius:6px;font-size:13px}
- #qmockBar button{font-size:13px;padding:6px 10px}#qmockInfo{flex:1;color:var(--ink)}
+ #qmockBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:10px 12px;background:#eef6f4;border-left:3px solid var(--green);border-radius:6px;font-size:13px}
+ .qmockHead{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0;flex-wrap:wrap}
+ .qmockBtns{display:flex;gap:6px;flex-shrink:0}
+ #qmockBar button{font-size:13px;padding:7px 12px;white-space:nowrap}
+ #qmockTimer{font-variant-numeric:tabular-nums;color:var(--green);font-size:14px;white-space:nowrap}
+ #qmockInfo{color:var(--ink)}
+ @media(max-width:650px){
+  #tools:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #tools select{width:100%;max-width:100%!important;padding:7px 22px 7px 8px;font-size:13px;order:0}
+  #tools #search{grid-column:1 / -1;width:100%;font-size:14px;padding:8px 10px;order:1}
+  #tools button{padding:7px 6px;font-size:13px;white-space:nowrap;text-align:center;order:2}
+  #quizTools .qFilterRow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #quizTools .qFilterRow #qview{grid-column:1 / -1}
+  #quizTools .qFilterRow select{width:100%;max-width:100%;font-size:13px;padding:7px 8px}
+  #quizTools .quizActions{gap:6px}
+  #quizTools .quizActions button{padding:7px 9px;font-size:13px}
+  #quizTools #quizSize{margin-left:auto;white-space:nowrap}
+  #qmockBar{flex-direction:column;align-items:stretch}
+  .qmockHead{flex:none;justify-content:space-between}
+  .qmockBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #qresetPanel .qResetInputRow{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+  #qresetRange{min-width:0;width:100%;font-size:13px}
+  #writeTools #wFilter button{font-size:12px;padding:5px 9px}
+  #qpager button{font-size:12px;padding:7px 9px}
+  #qpageInfo{font-size:12px}
+  .item,.news{scroll-margin-top:66px}
+ }
  #qreset.confirming{background:#b2502d;color:#fff;border-color:#b2502d}
  #qresetPanel{margin-top:8px;padding:10px 12px;background:#fff8f5;border:1px solid #e8cfc5;border-radius:8px;display:grid;gap:8px}
  #qresetPanel button{font-size:13px;padding:6px 10px}
@@ -170,7 +199,7 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 #authmsg:empty,#fileStatus:empty{display:none}#authmsg{color:#8a411d}#editionAlert{text-align:center;background:#e3eee8;padding:8px}
 #account{font-weight:bold}#live{overflow-wrap:anywhere}#passwordForm input{min-width:0;flex:1 1 200px}#weakList button{color:var(--green);font-size:14px;text-align:left}
 #history details{padding:12px 0;border-top:1px solid var(--line)}#tools{flex-wrap:wrap}#tools select{max-width:100%}
-@media screen and (max-width:540px){header{padding:16px 13px}header small{font-size:10px}#count{font-size:25px}h1{font-size:24px}#meta{display:block;max-width:229px}#tools button{padding:8px}#tools select{max-width:47%}#tools select#group{width:100%;max-width:100%}#tools input{min-width:0;max-width:100%}#live{font-size:12px}.row{flex-wrap:wrap}}
+@media screen and (max-width:540px){header{padding:16px 13px}header small{font-size:10px}#count{font-size:25px}h1{font-size:24px}#meta{display:block;max-width:229px}#tools button{padding:7px 8px;font-size:13px}#tools select{max-width:100%}#tools input{min-width:0;max-width:100%}#live{font-size:12px}.row{flex-wrap:wrap}}
 
 </style>
 <body><section id="gate"><div class="welcome">
@@ -214,10 +243,10 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <section class="panel"><h3>怎么记得牢</h3><p>平时每天 15 分钟，先用 5 分钟重练错题，再用 6 分钟背 4 张新卡，最后用 4 分钟做两道单选。考前一周每天最多 2 张新卡，最后 3 天只复习。</p><p>按时答对，系统会在首次记住后的第 1、3、7、14 天安排回想，之后每 14 天一次。答错会重排。同一天重复答对不会跳级。</p><p>只有抽背自评计入今日已练，同一卡片每天算一次。单选的答题数另计，答错会把关联卡片加入待复习。</p></section>
 <section class="panel"><h3>近期补充</h3><div id="recent"></div></section>
 </div>
-<section class="panel" id="mindmapView" hidden><h2>政治理论与新法思维导图</h2><p>按<b>会议时间点</b>、<b>领导人/发文主体区分</b>、<b>马哲与政经独立板块</b>、<b>新法与基层</b>四条主轴串联成 11 棵轻量知识树（纯文本渲染，省数据库流量）。点卡号直接背题，答完点「返回导图」。</p><div id="mapPillars" class="row"><button data-pillar="" class="active">全部 (12)</button><button data-pillar="time">会议时间点</button><button data-pillar="actor">领导人/主体</button><button data-pillar="marx">马哲与政经</button><button data-pillar="law">新法与基层</button></div><div class="row mapTools"><input id="mapSearch" placeholder="搜会议/领导人/考点（如 五中全会 / 毛泽东 / 矛盾）" aria-label="搜索导图"><button id="mapExpand">展开全部</button><button id="mapCollapse">收起全部</button></div><div id="mapTree"></div></section>
+<section class="panel" id="mindmapView" hidden><h2>政治理论与新法思维导图</h2><p>按<b>会议时间点</b>、<b>领导人/发文主体区分</b>、<b>马哲与政经独立板块</b>、<b>新法与基层</b>四条主轴串联成 12 棵轻量知识树（纯文本渲染，省数据库流量）。点卡号直接背题，答完点「返回导图」。</p><div id="mapPillars" class="row"><button data-pillar="" class="active">全部 (12)</button><button data-pillar="time">会议时间点</button><button data-pillar="actor">领导人/主体</button><button data-pillar="marx">马哲与政经</button><button data-pillar="law">新法与基层</button></div><div class="row mapTools"><input id="mapSearch" placeholder="搜会议/领导人/考点（如 五中全会 / 毛泽东 / 矛盾）" aria-label="搜索导图"><button id="mapExpand">展开全部</button><button id="mapCollapse">收起全部</button></div><div id="mapTree"></div></section>
 <div id="tools" class="row"><select id="subject" aria-label="练习模块"><option value="">全部模块</option></select><select id="track" aria-label="专题路线"><option value="">全部路线</option></select><select id="group" aria-label="选择专题"></select><select id="level" aria-label="优先级"><option value="">全部优先级</option></select><select id="period" aria-label="选择时间段"><option value="">全部时段</option></select><select id="region" aria-label="地区"><option value="">全部地区</option></select><button id="cover">遮住答案</button><input id="search" placeholder="搜关键词或编号" aria-label="搜索"><button id="missed">错题</button><button id="deckExpandAll" type="button">展开全部</button><button id="deckCollapseAll" type="button">收起全部</button></div>
-<button id="toTop" type="button" aria-label="回到顶部" hidden>↑ 顶部</button>
-<section class="panel" id="quizTools" hidden><div id="qModPills" class="row"></div><div class="row"><select id="qsubject" aria-label="单选模块"><option value="">全部模块</option></select><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><select id="qstate" aria-label="作答状态"><option value="">全部状态</option><option value="todo">未做</option><option value="wrong">做错</option><option value="right">做对</option></select><select id="qview" aria-label="显示方式"><option value="page10">10 题/组</option><option value="single">单题专注</option><option value="all">整卷浏览</option></select></div><div class="row quizActions"><button id="qmock" type="button" class="primary">30 题模考</button><button id="qmockResume" type="button" hidden>继续模考</button><button id="qsheetBtn" type="button">答题卡</button><button id="qkeysBtn" type="button">答案汇总</button><button id="qreset" type="button">选择重置</button><span id="quizSize"></span></div><div id="qresetPanel" hidden><div class="row"><button type="button" data-reset="cur">重置当前范围</button><button type="button" data-reset="fujian">福建省情</button><button type="button" data-reset="politics">政治理论</button><button type="button" data-reset="work">基层实务与新法</button><button type="button" data-reset="all">全部清空</button></div><div class="row"><input id="qresetRange" placeholder="指定题号，如 4 或 10-20 或 3,8,15" aria-label="指定重置题号"><button id="qresetRangeBtn" type="button">重置题号</button><button id="qresetClose" type="button">收起</button></div><p id="qresetMsg" role="status"></p></div><div id="qmockBar" hidden><b id="qmockTimer">用时 00:00</b><span id="qmockInfo"></span><button id="qmockSubmit" type="button" class="primary">交卷出分</button><button id="qmockExit" type="button">退出模考</button></div><div id="qstats"></div><div id="qsheet" hidden></div><div id="qpager" class="row" hidden><button id="qprev" type="button">← 上一组</button><span id="qpageInfo"></span><button id="qnext" type="button">下一组 →</button></div></section>
+<button id="toTop" type="button" aria-label="回到顶部" hidden>↑</button>
+<section class="panel" id="quizTools" hidden><div id="qModPills" class="row"></div><div class="row qFilterRow"><select id="qsubject" aria-label="单选模块"><option value="">全部模块</option></select><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><select id="qstate" aria-label="作答状态"><option value="">全部状态</option><option value="todo">未做</option><option value="wrong">做错</option><option value="right">做对</option></select><select id="qview" aria-label="显示方式"><option value="page10">10 题/组</option><option value="single">单题专注</option><option value="all">整卷浏览</option></select></div><div class="row quizActions"><button id="qmock" type="button" class="primary">30 题模考</button><button id="qmockResume" type="button" hidden>继续模考</button><button id="qsheetBtn" type="button">答题卡</button><button id="qkeysBtn" type="button">答案汇总</button><button id="qreset" type="button">选择重置</button><span id="quizSize"></span></div><div id="qresetPanel" hidden><div class="row"><button type="button" data-reset="cur">重置当前范围</button><button type="button" data-reset="fujian">福建省情</button><button type="button" data-reset="politics">政治理论</button><button type="button" data-reset="work">基层实务与新法</button><button type="button" data-reset="all">全部清空</button></div><div class="row qResetInputRow"><input id="qresetRange" placeholder="如 4 / 10-20 / 3,8" aria-label="指定重置题号"><button id="qresetRangeBtn" type="button">重置题号</button><button id="qresetClose" type="button">收起</button></div><p id="qresetMsg" role="status"></p></div><div id="qmockBar" hidden><div class="qmockHead"><b id="qmockTimer">用时 00:00</b><span id="qmockInfo"></span></div><div class="qmockBtns"><button id="qmockSubmit" type="button" class="primary">交卷出分</button><button id="qmockExit" type="button">退出模考</button></div></div><div id="qstats"></div><div id="qsheet" hidden></div><div id="qpager" class="row" hidden><button id="qprev" type="button">← 上一组</button><span id="qpageInfo"></span><button id="qnext" type="button">下一组 →</button></div></section>
 <p id="notice" hidden></p>
 <div id="flash" class="panel" hidden><div id="mini"></div><small id="progress"></small><h2 id="question"></h2><div id="solution" hidden></div><div id="actions" class="row"><button id="prevCard" hidden type="button">← 上一张</button><button class="primary" id="flip">看答案</button><button id="again" hidden>没记住</button><button id="yes" hidden class="primary">记住了</button><button id="shuffle">换一组</button></div><p id="feedback" role="status"></p></div>
 <section class="panel" id="writeTools" hidden><h3>申论实战工作台（2024—2026 真题回忆 + 乡村振兴通用素材）</h3><p><b>考情核心</b>：近三年连考<b>乡村振兴与基层治理</b>；本硕实操约 80—90 分钟，<b>完篇比硬凑字数更重要</b>！<b>12.31 晚必收 2027 新年贺词</b>（2024/2025 连续考原句）。草稿自动存本机，不占云端空间。</p><div id="wFilter" class="row"><button type="button" data-wf="" class="active">全部</button><button type="button" data-wf="recall">2024—2026 真题回忆</button><button type="button" data-wf="rural">乡村振兴通用素材</button><button type="button" data-wf="short">小题·发言/信息/对策</button><button type="button" data-wf="report">大题·报告/策论文</button></div><div class="row wTimerRow"><b id="wTimer">计时 00:00</b><button type="button" data-wt="60">60 秒口述</button><button type="button" data-wt="1800">30 分小题</button><button type="button" data-wt="3600">60 分大题</button><button type="button" id="wTimerStop">暂停/归零</button><button type="button" id="wToggleAll">展开全部参考</button></div><details id="wCheat"><summary>四大真实题型格式速查 & 乡村振兴“五大振兴”抓手</summary><div class="wCheatBody"><p><b>① 现场发言提纲（500 字，2026 小题）</b>：称呼 → 共情肯定初衷 → 算利弊账 → 分条自治/带头/服务/底线措施 → 开放收尾听意见。</p><p><b>② 政务信息（≤300 字，2024 小题）</b>：标题（××县扎实推进××试点）→ 一句导语 → 3—4 个“四字短语+动词+机制”小分点，严控字数无客套。</p><p><b>③ 自主对策（400 字，2025 小题）</b>：材料几乎无现成对策时，按<b>“规则标准 → 兑换/服务场景 → 多元供给 → 资金与透明监督”</b>自主推导！</p><p><b>④ 专题报告/策论文（1000—1500 字，大题）</b>：标题+主送 → 一、现状与机遇（扣材料）→ 二、突出痛点 → 三、对策与长效机制（主体+抓手+检验）→ 落款。</p><p><b>⑤ 乡村振兴通用万能抓手</b>：<b>产业</b>（土特产+冷链品控+电商直播+联农带农）· <b>人才</b>（引育留用+新农人+科特派）· <b>文化</b>（塑形铸魂+红白理事会+积分制+移风易俗）· <b>生态</b>（千万工程+无废乡村+两山转化）· <b>组织</b>（党建引领+三治融合+基层减负）。</p></div></details></section>
@@ -490,22 +519,23 @@ function wireDecks(){
  list('.deck').forEach((e,i)=>{
   if(e.dataset.wired)return;e.dataset.wired='1';
   const h2=e.querySelector('h2');if(!h2)return;
-  const bar=document.createElement('div');bar.className='deckToggle';
+  const bar=document.createElement('div');bar.className='deckToggle';bar.setAttribute('role','button');bar.tabIndex=0;
   const meta=document.createElement('span');meta.className='deckMeta';
   const prog=document.createElement('span');prog.id='deckProg'+i;
   const arrow=document.createElement('span');arrow.className='deckArrow';arrow.textContent='▾';
   meta.append(prog,arrow);h2.replaceWith(bar);bar.append(h2,meta);
-  bar.onclick=()=>e.classList.toggle('collapsed');
+  const toggleDeck=()=>{const col=e.classList.toggle('collapsed');arrow.textContent=col?'▸':'▾';bar.setAttribute('aria-expanded',String(!col))};
+  bar.onclick=toggleDeck;bar.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggleDeck()}};
   const foot=document.createElement('div');foot.className='deckFoot';
   const pracBtn=document.createElement('button');pracBtn.type='button';pracBtn.textContent='抽背本组 ↗';
   pracBtn.onclick=()=>{change('practice');el('group').value=i;refresh()};
   const foldBtn=document.createElement('button');foldBtn.type='button';foldBtn.textContent='收起本组';
-  foldBtn.onclick=()=>{e.classList.add('collapsed');e.scrollIntoView({block:'nearest'})};
+  foldBtn.onclick=()=>{e.classList.add('collapsed');arrow.textContent='▸';bar.setAttribute('aria-expanded','false');e.scrollIntoView({block:'nearest'})};
   foot.append(pracBtn,foldBtn);const ftr=e.querySelector('footer');if(ftr)ftr.before(foot);else e.append(foot);
-  if(i>0)e.classList.add('collapsed');
+  if(i>0){e.classList.add('collapsed');arrow.textContent='▸';bar.setAttribute('aria-expanded','false')}else bar.setAttribute('aria-expanded','true');
  });
- if(el('deckExpandAll'))el('deckExpandAll').onclick=()=>list('.deck:not([hidden])').forEach(d=>d.classList.remove('collapsed'));
- if(el('deckCollapseAll'))el('deckCollapseAll').onclick=()=>list('.deck:not([hidden])').forEach(d=>d.classList.add('collapsed'));
+ if(el('deckExpandAll'))el('deckExpandAll').onclick=()=>list('.deck:not([hidden])').forEach(d=>{d.classList.remove('collapsed');const a=d.querySelector('.deckArrow');if(a)a.textContent='▾';d.querySelector('.deckToggle')?.setAttribute('aria-expanded','true')});
+ if(el('deckCollapseAll'))el('deckCollapseAll').onclick=()=>list('.deck:not([hidden])').forEach(d=>{d.classList.add('collapsed');const a=d.querySelector('.deckArrow');if(a)a.textContent='▸';d.querySelector('.deckToggle')?.setAttribute('aria-expanded','false')});
  if(el('toTop')){
   el('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   window.addEventListener('scroll',()=>{if(el('toTop'))el('toTop').hidden=window.scrollY<420||mode==='home'},{passive:true});
@@ -673,6 +703,7 @@ function refresh(keepDeck=false){
   if(has){
    if(autoExpand)e.classList.remove('collapsed');
    else if(filtered){e.classList.toggle('collapsed',!firstShown);firstShown=false}
+   const col=e.classList.contains('collapsed'),a=e.querySelector('.deckArrow');if(a)a.textContent=col?'▸':'▾';e.querySelector('.deckToggle')?.setAttribute('aria-expanded',String(!col));
   }
  });
  show('deckExpandAll',mode==='read'&&!daily);show('deckCollapseAll',mode==='read'&&!daily);
@@ -787,7 +818,7 @@ function renderQSheet(visibleSet){
  const view=el('qview').value,size=view==='single'?1:view==='page10'?10:qFiltered.length||1;
  qFiltered.forEach((ti,idx)=>{
   const [id,,,,,,key]=tests[ti],ch=get(id).choice;
-  const b=document.createElement('button');b.type='button';b.textContent=id.slice(1);
+  const b=document.createElement('button');b.type='button';b.textContent=qMockIds?String(idx+1):id.slice(1);b.title=id;
   if(ch)b.classList.add(ch===key?'st-right':'st-wrong');
   if(visibleSet.has(ti))b.classList.add('st-cur');
   b.onclick=()=>{qPage=Math.floor(idx/size);filterQuiz(true);el('book').querySelector('[data-id="'+id+'"]')?.scrollIntoView({block:'center'})};
@@ -799,6 +830,7 @@ function filterQuiz(keepPage=false){
  if(!keepPage)qPage=0;
  const filtered=!!(qMockIds||sub||track||level||state||view!=='all');
  el('book').classList.toggle('focused',filtered);
+ el('quizTools')?.classList.toggle('mockActive',!!qMockIds);
  qFiltered=[];
  const nodes=list('.test');
  if(qMockIds){
@@ -826,7 +858,7 @@ function filterQuiz(keepPage=false){
  put('qstats','当前范围：已答 '+ans.length+' / '+count+'　·　答对 '+wins+'　·　错题 '+errs+'　·　正确率 '+pct);
  const showPager=view!=='all'&&count>size;show('qpager',showPager);
  if(showPager){
-  put('qpageInfo',(view==='single'?'第 '+(qPage+1)+' / '+count+' 题':'第 '+(qPage+1)+' / '+pages+' 组（本组 '+slice.length+' 题）'));
+  put('qpageInfo',(view==='single'?'第 '+(qPage+1)+' / '+count+' 题':'第 '+(qPage+1)+' / '+pages+' 组'));
   el('qprev').disabled=qPage===0;el('qnext').disabled=qPage>=pages-1;
  }
  if(qMockIds&&qMockDone){put('qmockInfo','得分 '+wins+' / '+qMockIds.length+'（正确率 '+pct+'，错题 '+errs+'）')}
