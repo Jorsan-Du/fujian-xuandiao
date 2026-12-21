@@ -10,7 +10,7 @@ h1{font-size:34px;letter-spacing:2px;margin:3px 0}header small{color:#c5e6db}#co
 @media print{
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:calc(14.4px - var(--tight)*.28px);line-height:1.48}
 header,nav,.retry,.panel,#tools,#guide,#flash,#notice,.reason{display:none!important}main,#book{display:block!important;max-width:none;margin:0;padding:0}.page,.page[hidden]{display:block!important;width:210mm;height:296.8mm;padding:12mm 15mm 16mm;margin:0;border:none;border-radius:0;break-after:page}.page:last-child{break-after:auto}.item[hidden]{display:grid!important}.solution,.print{display:block!important}.hiddenAnswers .item b:after{content:none!important}footer{display:flex!important;position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:1px solid var(--line);padding-top:8px;font-size:11px}.kicker{font-size:12px;padding-top:9px}
-h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item,.key{padding:calc(12px - var(--tight)*1.14px) 0;gap:10px;grid-template-columns:43px 1fr}.item p{margin:3px 0}.item small{font-size:calc(12.6px - var(--tight)*.2px)}.ref{font-size:11px}.hint{margin-top:12px;padding:12px 15px;font-size:13px}.intro{font-size:15px}.front h2{font-size:36px}.news{padding:17px 0;font-size:15px}.front .hint{font-size:14px;margin-top:20px}.choices button{border:0;padding:3px 9px;line-height:1.5;font-size:14px;background:white!important;color:var(--ink)}.choices{gap:3px;margin-top:7px}.test{padding:calc(19px - var(--tight)*1.45px) 0}.key{grid-template-columns:62px 1fr 114px;padding:calc(16px - var(--tight)*1px) 0}.example{padding:calc(20px - var(--tight)*2px) 0;font-size:calc(14.5px - var(--tight)*.35px);line-height:calc(1.55 - var(--tight)*.04)}.writing .hint{font-size:14px}.example label{font-size:14px}.front h3{font-size:19px}.plan>div{font-size:14px}}
+h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item,.key{padding:calc(12px - var(--tight)*1.14px) 0;gap:10px;grid-template-columns:43px 1fr}.item p{margin:3px 0}.item small{font-size:calc(12.6px - var(--tight)*.2px)}.ref{font-size:11px}.hint{margin-top:12px;padding:12px 15px;font-size:13px}.intro{font-size:15px}.front h2{font-size:36px}.news{padding:17px 0;font-size:15px}.front .hint{font-size:14px;margin-top:20px}.choices button{border:0;padding:3px 9px;line-height:1.5;font-size:14px;background:white!important;color:var(--ink)}.choices{gap:3px;margin-top:7px}.test{padding:calc(19px - var(--tight)*1.45px) 0}.key{grid-template-columns:62px 1fr 114px;padding:calc(16px - var(--tight)*1px) 0}.example{padding:calc(18px - var(--tight)*2.2px) 0;font-size:calc(14px - var(--tight)*.45px);line-height:calc(1.5 - var(--tight)*.05)}.writing .hint{font-size:14px}.example label{font-size:14px}.front h3{font-size:19px}.plan>div{font-size:14px}}
 @media screen{
  body{background:#f1f6f5}
  header{padding:19px 20px}header h1{font-size:28px}
@@ -183,6 +183,30 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .wDraft{width:100%;min-height:82px;margin-top:8px;padding:9px 10px;border:1px solid #c6ddd7;border-radius:8px;font:inherit;font-size:14px;line-height:1.55;resize:vertical;background:#fcfdfd;color:var(--ink)}
  .wDraft:focus{outline:2px solid var(--green);outline-offset:1px}
  .example .wAnswer[hidden]{display:none!important}
+ #wDrawers{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+ #writeTools.drawerMode .wTimerRow,#writeTools.drawerMode #wCheat{display:none!important}
+ #wFilter button[data-wf="drawers"]{border-color:#d8b79f;background:#fff8f2;color:#8c4218}
+ #wFilter button[data-wf="drawers"].active{background:#9b4a1c;color:#fff;border-color:#9b4a1c}
+ .wDrawerTools{margin:8px 0;gap:6px}
+ #wDrawerSearch{flex:1;min-width:160px;cursor:text;font-size:13px;padding:6px 10px}
+ #wDrawerList{display:grid;gap:8px;margin-top:6px}
+ .wDrawerCard{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 11px}
+ .wDrawerCard summary{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:14px;list-style:none}
+ .wDrawerCard summary::-webkit-details-marker{display:none}
+ .wDrawerCard summary small{font-size:12px;color:var(--green);background:#edf6f3;border:1px solid #c6ddd7;border-radius:999px;padding:1px 8px;font-weight:600;white-space:nowrap}
+ .wDrawerRows{margin-top:8px;display:grid;gap:6px}
+ .wPair{display:grid;grid-template-columns:1fr auto 1.25fr;align-items:stretch;gap:6px;padding:7px 9px;border-radius:7px;background:#fafcfb;border:1px solid #e6eeec;font-size:13px;line-height:1.45}
+ .wPair .wP{color:#8f3818}
+ .wPair .wArrow{color:var(--green);font-weight:700;display:flex;align-items:center}
+ .wPair .wS{color:#0d5649}
+ .wPair b{font-size:11px;margin-right:4px;opacity:.75}
+ @media(max-width:650px){
+  .wPair{grid-template-columns:1fr;gap:3px}
+  .wPair .wArrow{display:none}
+  .wPair .wS::before{content:"→ ";color:var(--green);font-weight:700}
+  #wDrawerSearch{flex:1 1 100%}
+  .wDrawerTools button{flex:1}
+ }
 }
 @media print{#writeTools,.wCtrl,.wDraft{display:none!important}.example .wAnswer[hidden]{display:block!important}}
 [hidden]{display:none!important}
@@ -249,7 +273,7 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <section class="panel" id="quizTools" hidden><div id="qModPills" class="row"></div><div class="row qFilterRow"><select id="qsubject" aria-label="单选模块"><option value="">全部模块</option></select><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><select id="qstate" aria-label="作答状态"><option value="">全部状态</option><option value="todo">未做</option><option value="wrong">做错</option><option value="right">做对</option></select><select id="qview" aria-label="显示方式"><option value="page10">10 题/组</option><option value="single">单题专注</option><option value="all">整卷浏览</option></select></div><div class="row quizActions"><button id="qmock" type="button" class="primary">30 题模考</button><button id="qmockResume" type="button" hidden>继续模考</button><button id="qsheetBtn" type="button">答题卡</button><button id="qkeysBtn" type="button">答案汇总</button><button id="qreset" type="button">选择重置</button><span id="quizSize"></span></div><div id="qresetPanel" hidden><div class="row"><button type="button" data-reset="cur">重置当前范围</button><button type="button" data-reset="fujian">福建省情</button><button type="button" data-reset="politics">政治理论</button><button type="button" data-reset="work">基层实务与新法</button><button type="button" data-reset="all">全部清空</button></div><div class="row qResetInputRow"><input id="qresetRange" placeholder="如 4 / 10-20 / 3,8" aria-label="指定重置题号"><button id="qresetRangeBtn" type="button">重置题号</button><button id="qresetClose" type="button">收起</button></div><p id="qresetMsg" role="status"></p></div><div id="qmockBar" hidden><div class="qmockHead"><b id="qmockTimer">用时 00:00</b><span id="qmockInfo"></span></div><div class="qmockBtns"><button id="qmockSubmit" type="button" class="primary">交卷出分</button><button id="qmockExit" type="button">退出模考</button></div></div><div id="qstats"></div><div id="qsheet" hidden></div><div id="qpager" class="row" hidden><button id="qprev" type="button">← 上一组</button><span id="qpageInfo"></span><button id="qnext" type="button">下一组 →</button></div></section>
 <p id="notice" hidden></p>
 <div id="flash" class="panel" hidden><div id="mini"></div><small id="progress"></small><h2 id="question"></h2><div id="solution" hidden></div><div id="actions" class="row"><button id="prevCard" hidden type="button">← 上一张</button><button class="primary" id="flip">看答案</button><button id="again" hidden>没记住</button><button id="yes" hidden class="primary">记住了</button><button id="shuffle">换一组</button></div><p id="feedback" role="status"></p></div>
-<section class="panel" id="writeTools" hidden><h3>申论实战工作台（2024—2026 真题回忆 + 乡村振兴通用素材）</h3><p><b>考情核心</b>：近三年连考<b>乡村振兴与基层治理</b>；本硕实操约 80—90 分钟，<b>完篇比硬凑字数更重要</b>！<b>12.31 晚必收 2027 新年贺词</b>（2024/2025 连续考原句）。草稿自动存本机，不占云端空间。</p><div id="wFilter" class="row"><button type="button" data-wf="" class="active">全部</button><button type="button" data-wf="recall">2024—2026 真题回忆</button><button type="button" data-wf="rural">乡村振兴通用素材</button><button type="button" data-wf="short">小题·发言/信息/对策</button><button type="button" data-wf="report">大题·报告/策论文</button></div><div class="row wTimerRow"><b id="wTimer">计时 00:00</b><button type="button" data-wt="60">60 秒口述</button><button type="button" data-wt="1800">30 分小题</button><button type="button" data-wt="3600">60 分大题</button><button type="button" id="wTimerStop">暂停/归零</button><button type="button" id="wToggleAll">展开全部参考</button></div><details id="wCheat"><summary>四大真实题型格式速查 & 乡村振兴“五大振兴”抓手</summary><div class="wCheatBody"><p><b>① 现场发言提纲（500 字，2026 小题）</b>：称呼 → 共情肯定初衷 → 算利弊账 → 分条自治/带头/服务/底线措施 → 开放收尾听意见。</p><p><b>② 政务信息（≤300 字，2024 小题）</b>：标题（××县扎实推进××试点）→ 一句导语 → 3—4 个“四字短语+动词+机制”小分点，严控字数无客套。</p><p><b>③ 自主对策（400 字，2025 小题）</b>：材料几乎无现成对策时，按<b>“规则标准 → 兑换/服务场景 → 多元供给 → 资金与透明监督”</b>自主推导！</p><p><b>④ 专题报告/策论文（1000—1500 字，大题）</b>：标题+主送 → 一、现状与机遇（扣材料）→ 二、突出痛点 → 三、对策与长效机制（主体+抓手+检验）→ 落款。</p><p><b>⑤ 乡村振兴通用万能抓手</b>：<b>产业</b>（土特产+冷链品控+电商直播+联农带农）· <b>人才</b>（引育留用+新农人+科特派）· <b>文化</b>（塑形铸魂+红白理事会+积分制+移风易俗）· <b>生态</b>（千万工程+无废乡村+两山转化）· <b>组织</b>（党建引领+三治融合+基层减负）。</p></div></details></section>
+<section class="panel" id="writeTools" hidden><h3>申论实战工作台（2021—2026 六年真题回忆 + 乡村振兴通用素材）</h3><p><b>考情核心</b>：近六年<b>全考乡村振兴与基层治理</b>（小题 30 分年年换题型，大题 70 分重对策/汇报/决策参考）；提醒：<b>2026 发两张答题卡，第 2 题不紧接第 1 题</b>；<b>12.31 晚必收 2027 新年贺词</b>。草稿自动存本机。</p><div id="wFilter" class="row"><button type="button" data-wf="" class="active">全部</button><button type="button" data-wf="recall">2021—2026 真题回忆</button><button type="button" data-wf="rural">乡村振兴通用素材</button><button type="button" data-wf="short">小题·应用文/分析/对策</button><button type="button" data-wf="report">大题·汇报/决策/策论文</button><button type="button" data-wf="drawers">6 大抽屉 (22 对)</button></div><div class="row wTimerRow"><b id="wTimer">计时 00:00</b><button type="button" data-wt="60">60 秒口述</button><button type="button" data-wt="1800">30 分小题</button><button type="button" data-wt="3600">60 分大题</button><button type="button" id="wTimerStop">暂停/归零</button><button type="button" id="wToggleAll">展开全部参考</button></div><details id="wCheat"><summary>六大真实题型格式速查 & 乡村振兴“五大振兴”抓手</summary><div class="wCheatBody"><p><b>① 发言提纲（500 字，2026）</b>：称呼 → 共情肯定 → 算利弊账 → 带头/自治/服务/底线 → 开放收尾。</p><p><b>② 信息稿/政务信息（≤300 字，2021/2024）</b>：标题（××扎实推进××）→ 一句导语 → 3—4 个“四字动词+机制”干货分点。</p><p><b>③ 自主对策 / 宣传策划（300—400 字，2022/2025）</b>：自主对策按“标准 → 场景 → 主体 → 资金监督”；宣传策划按“受众亮点 → 线上线下联动 → 发动造势 → 服务保障”。</p><p><b>④ 解释分析 / 图表分析（200—400 字，2023/2024）</b>：解释题“表态释义 → 分层论述 → 落实举措”；图表题“总趋势 → 增速结构 → 对比 → 结论”。</p><p><b>⑤ 汇报/决策参考/对策文章（1000—1500 字，大题 70 分）</b>：标题 → 现状机遇 → 痛点短板 → 分维度对策（主体+抓手+机制）→ 结尾/落款。</p><p><b>⑥ 五大振兴通用抓手</b>：<b>产业</b>（土特产+冷链品控+电商+联农带农）· <b>人才</b>（引育留用+新农人+科特派）· <b>文化</b>（红白理事会+积分制+移风易俗）· <b>生态</b>（千万工程+无废乡村+两山转化）· <b>组织</b>（党建引领+三治融合+基层减负）。</p></div></details><div id="wDrawers" hidden><div class="wDrawerTools row"><input id="wDrawerSearch" placeholder="搜关键词，如 救不起 / 审批 / 抛荒 / 流量" aria-label="搜索申论抽屉"><button type="button" id="wDrawerExpand">展开全部</button><button type="button" id="wDrawerCollapse">收起全部</button></div><div id="wDrawerList"></div></div></section>
 <section class="panel" id="guide" hidden><h2>复习资料</h2><p id="version"></p><div class="row"><button class="primary" id="pdfFile">下载 PDF 速背册</button><button id="ankiFile">下载 Anki 卡片</button></div><p id="fileStatus" role="status"></p><p>用 Anki 导入时按制表符分隔，三列依次为正面、背面和标签，开启 HTML。题库和文件仅登录后可用，请保管好已下载的副本。</p><h3>题库更新记录</h3><div id="history"></div></section><div id="book"></div></main></div><script>var FJClient=(()=>{var Lt=Object.defineProperty;var Ys=Object.getOwnPropertyDescriptor;var Xs=Object.getOwnPropertyNames;var Qs=Object.prototype.hasOwnProperty;var Zs=(t,e)=>{for(var r in e)Lt(t,r,{get:e[r],enumerable:!0})},en=(t,e,r,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of Xs(e))!Qs.call(t,n)&&n!==r&&Lt(t,n,{get:()=>e[n],enumerable:!(s=Ys(e,n))||s.enumerable});return t};var tn=t=>en(Lt({},"__esModule",{value:!0}),t);var bo={};Zs(bo,{createClient:()=>Js});var rn=Symbol.for("@supabase/supabase-js.traceContextExtractor");function wr(){return globalThis[rn]}function ne(t,e){var r={};for(var s in t)Object.prototype.hasOwnProperty.call(t,s)&&e.indexOf(s)<0&&(r[s]=t[s]);if(t!=null&&typeof Object.getOwnPropertySymbols=="function")for(var n=0,s=Object.getOwnPropertySymbols(t);n<s.length;n++)e.indexOf(s[n])<0&&Object.prototype.propertyIsEnumerable.call(t,s[n])&&(r[s[n]]=t[s[n]]);return r}function br(t,e,r,s){function n(i){return i instanceof r?i:new r(function(o){o(i)})}return new(r||(r=Promise))(function(i,o){function a(u){try{c(s.next(u))}catch(h){o(h)}}function l(u){try{c(s.throw(u))}catch(h){o(h)}}function c(u){u.done?i(u.value):n(u.value).then(a,l)}c((s=s.apply(t,e||[])).next())})}var Er=t=>t?(...e)=>t(...e):(...e)=>fetch(...e);var ge=class extends Error{constructor(e,r="FunctionsError",s){super(e),this.name=r,this.context=s}toJSON(){return{name:this.name,message:this.message,context:this.context}}},$e=class extends ge{constructor(e){super("Failed to send a request to the Edge Function","FunctionsFetchError",e)}},ye=class extends ge{constructor(e){super("Relay Error invoking the Edge Function","FunctionsRelayError",e)}},me=class extends ge{constructor(e){super("Edge Function returned a non-2xx status code","FunctionsHttpError",e)}},Ue;(function(t){t.Any="any",t.ApNortheast1="ap-northeast-1",t.ApNortheast2="ap-northeast-2",t.ApSouth1="ap-south-1",t.ApSoutheast1="ap-southeast-1",t.ApSoutheast2="ap-southeast-2",t.CaCentral1="ca-central-1",t.EuCentral1="eu-central-1",t.EuWest1="eu-west-1",t.EuWest2="eu-west-2",t.EuWest3="eu-west-3",t.SaEast1="sa-east-1",t.UsEast1="us-east-1",t.UsWest1="us-west-1",t.UsWest2="us-west-2"})(Ue||(Ue={}));var De=class{constructor(e,{headers:r={},customFetch:s,region:n=Ue.Any}={}){this.url=e,this.headers=r,this.region=n,this.fetch=Er(s)}setAuth(e){this.headers.Authorization=`Bearer ${e}`}invoke(e){return br(this,arguments,void 0,function*(r,s={}){var n,i;let o,a,l;try{let{headers:c,method:u,body:h,signal:f,timeout:d}=s,p={},{region:g}=s;g||(g=this.region);let m=new URL(`${this.url}/${r}`);g&&g!=="any"&&(p["x-region"]=g,m.searchParams.set("forceFunctionRegion",g));let _,b=!!c&&Object.keys(c).some(Le=>Le.toLowerCase()==="content-type");h&&!b?typeof Blob<"u"&&h instanceof Blob||h instanceof ArrayBuffer?(p["Content-Type"]=h.type||"application/octet-stream",_=h):typeof h=="string"?(p["Content-Type"]="text/plain",_=h):typeof FormData<"u"&&h instanceof FormData?_=h:(p["Content-Type"]="application/json",_=JSON.stringify(h)):h&&typeof h!="string"&&!(typeof Blob<"u"&&h instanceof Blob)&&!(h instanceof ArrayBuffer)&&!(typeof FormData<"u"&&h instanceof FormData)?_=JSON.stringify(h):_=h;let w=f;d&&(a=new AbortController,o=setTimeout(()=>a.abort(),d),f?(w=a.signal,l=()=>a.abort(),f.addEventListener("abort",l)):w=a.signal);let S=yield this.fetch(m.toString(),{method:u||"POST",headers:Object.assign(Object.assign(Object.assign({},p),this.headers),c),body:_,signal:w}).catch(Le=>{throw new $e(Le)}),j=S.headers.get("x-relay-error");if(j&&j==="true")throw new ye(S);if(!S.ok)throw new me(S);let k=((n=S.headers.get("Content-Type"))!==null&&n!==void 0?n:"text/plain").split(";")[0].trim().toLowerCase(),A;return k==="application/json"?A=yield S.json():k==="application/octet-stream"||k==="application/pdf"?A=yield S.blob():k==="text/event-stream"?A=S:k==="multipart/form-data"?A=yield S.formData():A=yield S.text(),{data:A,error:null,response:S}}catch(c){return{data:null,error:c,response:c instanceof me||c instanceof ye?c.context:void 0}}finally{o&&clearTimeout(o),l&&((i=s.signal)===null||i===void 0||i.removeEventListener("abort",l))}})}};var oe=class extends Error{constructor(t){super(t.message),this.name="PostgrestError",this.details=t.details,this.hint=t.hint,this.code=t.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}},xr=3,Sr=t=>Math.min(1e3*2**t,3e4),sn=[520,503],Cr=["GET","HEAD","OPTIONS"];function Be(t){"@babel/helpers - typeof";return Be=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(e){return typeof e}:function(e){return e&&typeof Symbol=="function"&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},Be(t)}function nn(t,e){if(Be(t)!="object"||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var s=r.call(t,e||"default");if(Be(s)!="object")return s;throw new TypeError("@@toPrimitive must return a primitive value.")}return(e==="string"?String:Number)(t)}function on(t){var e=nn(t,"string");return Be(e)=="symbol"?e:e+""}function an(t,e,r){return(e=on(e))in t?Object.defineProperty(t,e,{value:r,enumerable:!0,configurable:!0,writable:!0}):t[e]=r,t}function kr(t,e){var r=Object.keys(t);if(Object.getOwnPropertySymbols){var s=Object.getOwnPropertySymbols(t);e&&(s=s.filter(function(n){return Object.getOwnPropertyDescriptor(t,n).enumerable})),r.push.apply(r,s)}return r}function ie(t){for(var e=1;e<arguments.length;e++){var r=arguments[e]!=null?arguments[e]:{};e%2?kr(Object(r),!0).forEach(function(s){an(t,s,r[s])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(r)):kr(Object(r)).forEach(function(s){Object.defineProperty(t,s,Object.getOwnPropertyDescriptor(r,s))})}return t}function Tr(t,e){return new Promise(r=>{if(e?.aborted){r();return}let s=setTimeout(()=>{e?.removeEventListener("abort",n),r()},t);function n(){clearTimeout(s),r()}e?.addEventListener("abort",n)})}function ln(t,e,r,s){return!(!s||r>=xr||!Cr.includes(t)||!sn.includes(e))}async function Pr(t,e,r,s){let n=0;for(;;){let l=ie({},r.headers);n>0&&(l["X-Retry-Count"]=String(n));let c;try{c=await t(e,{method:r.method,headers:l,body:r.body,signal:r.signal})}catch(u){var i;if(u?.name==="AbortError"||u?.code==="ABORT_ERR"||u?.name==="TimeoutError"&&(!((i=r.signal)===null||i===void 0)&&i.aborted)||!Cr.includes(r.method))throw u;if(s&&n<xr){let h=Sr(n);n++,await Tr(h,r.signal);continue}throw u}if(ln(r.method,c.status,n,s)){var o,a;let u=(o=(a=c.headers)===null||a===void 0?void 0:a.get("Retry-After"))!==null&&o!==void 0?o:null,h=u!==null?Math.max(0,parseInt(u,10)||0)*1e3:Sr(n);await c.text(),n++,await Tr(h,r.signal);continue}return c}}var cn=class{constructor(t){var e,r,s,n,i;this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=t.method,this.url=t.url,this.headers=new Headers(t.headers),this.schema=t.schema,this.body=t.body,this.shouldThrowOnError=(e=t.shouldThrowOnError)!==null&&e!==void 0?e:!1,this.signal=t.signal,this.isMaybeSingle=(r=t.isMaybeSingle)!==null&&r!==void 0?r:!1,this.shouldStripNulls=(s=t.shouldStripNulls)!==null&&s!==void 0?s:!1,this.urlLengthLimit=(n=t.urlLengthLimit)!==null&&n!==void 0?n:8e3,this.retryEnabled=(i=t.retry)!==null&&i!==void 0?i:!0,t.fetch?this.fetch=t.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(t,e){return this.headers=new Headers(this.headers),this.headers.set(t,e),this}retry(t){return this.retryEnabled=t,this}then(t,e){var r=this;if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){let o=this.headers.get("Accept");o==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!o||o==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}let s=this.fetch,i=(async()=>{let o={};r.headers.forEach((l,c)=>{o[c]=l});let a=await Pr(s,r.url.toString(),{method:r.method,headers:o,body:JSON.stringify(r.body,(l,c)=>typeof c=="bigint"?c.toString():c),signal:r.signal},r.retryEnabled);return await r.processResponse(a)})();return this.shouldThrowOnError||(i=i.catch(o=>{var a;let l="",c="",u="",h=o?.cause;if(h){var f,d,p,g;let b=(f=h?.message)!==null&&f!==void 0?f:"",w=(d=h?.code)!==null&&d!==void 0?d:"";l=`${(p=o?.name)!==null&&p!==void 0?p:"FetchError"}: ${o?.message}`,l+=`
 
 Caused by: ${(g=h?.name)!==null&&g!==void 0?g:"Error"}: ${b}`,w&&(l+=` (${w})`),h?.stack&&(l+=`
@@ -1085,16 +1109,86 @@ function wireWriting(){
 }
 function applyWriteFilter(){
  if(mode!=='write')return;
+ const isDrawers=wFilter==='drawers';
+ show('wDrawers',isDrawers);
+ if(el('writeTools'))el('writeTools').classList.toggle('drawerMode',isDrawers);
+ if(isDrawers){list('.writing').forEach(p=>p.hidden=true);return}
  list('.example').forEach(n=>{
   const lbl=n.querySelector('label')?.textContent||'';
-  const isShort=/小题|提纲|倡议|发言|政务信息|自主对策/.test(lbl);
-  const isReport=/大题|报告|方案|策论文|对策文章/.test(lbl);
+  const isShort=/小题|提纲|倡议|发言|政务信息|信息稿|自主对策|宣传策划|解释分析/.test(lbl);
+  const isReport=/大题|报告|方案|策论文|对策文章|汇报材料|决策参考/.test(lbl);
   const ok=!wFilter||n.dataset.wf===wFilter||(wFilter==='short'&&isShort)||(wFilter==='report'&&isReport);
   n.hidden=!ok;
  });
  list('.writing').forEach(p=>{p.hidden=!p.querySelector('.example:not([hidden])')});
 }
 wireWriting();
+const W_DRAWERS=[
+ ['① 规矩、审批与作风',[
+  ['审批部门多、周期长，错过黄金期','跨部门统筹（林长制/河长制/田长制）+ 急事绿色通道、减少材料'],
+  ['缺乏标准 / 规则乱','明确清单标准、写进村规民约 / 建红白理事会'],
+  ['重形式轻实效（凑时长/摆样子）','完善考核评议、定期公开公示'],
+ ]],
+ ['② 宣传、普法与沟通',[
+  ['宣传不到位、群众知晓率低','大喇叭 + 微信群 + 图文对照 + 板凳会'],
+  ['方式单一（老人听不懂/看不到）','树旁/村口挂牌科普 + 党员入户宣讲'],
+  ['法治意识淡薄（不知违法）','入户普法宣讲 + 划定保护范围、依法管护'],
+ ]],
+ ['③ 钱、资源与激励',[
+  ['资金不足 / 没钱干事','多渠道筹资（上级专项 + 村集体收益 + 乡贤/社会捐赠）'],
+  ['经营者/村里独力难支（救不起）','引入保险 / 社会资本共护、盘活闲置资源'],
+  ['群众参与积极性不高','积分奖励 / 兑换刚需、党员乡贤带头示范'],
+ ]],
+ ['④ 设施、监管、防灾与科技',[
+  ['环节脱节（前分后混）','补齐专用硬件 + 明责考核，杜绝重形式'],
+  ['配套短板（交通/停车/如厕/接待/桶远）','因地制宜优化布局、补齐基础设施'],
+  ['监管/服务隐患（宰客/食安/差评）','明码标价、严守食安底线、及时回应诉求'],
+  ['灾前防灾弱 / 环境脏乱差','变事后抢救为事前加固；人居整治、“两山”转化'],
+  ['人工巡查效率低、电子档案利用浅','“电子档案 + 无人机/监控”人机协同'],
+  ['一线环境险 / 客观困难（山路/动物）','配齐防护装备、优化巡护网格'],
+ ]],
+ ['⑤ 产业、耕地与流量',[
+  ['盲目跟风同质化、脱离实际','深耕特色“土特产”、打造差异化品牌'],
+  ['流量难持续、复购率低（无回头客）','严控品控溯源、补齐冷链供应链'],
+  ['农户 / 村集体获益弱','“村集体 + 合作社 + 农户”联农带农'],
+  ['耕地抛荒 / 土地闲置','推进土地流转、代耕托管经营'],
+ ]],
+ ['⑥ 人才、专业与组织',[
+  ['青壮年外流、劳动力不足','引育返乡青年 / 新农人 / 科技特派员'],
+  ['缺专业知识（保护性破坏）','先请专家指导修复、建专业应急队、培训干部'],
+  ['人手不足 / 基层单打独斗','党建引领 + 四下基层 + 党员包片 + 推举村民骨干'],
+ ]],
+];
+function wireWDrawers(){
+ const box=el('wDrawerList');if(!box)return;
+ box.replaceChildren();
+ W_DRAWERS.forEach(([title,pairs],i)=>{
+  const det=document.createElement('details');det.className='wDrawerCard';det.open=false;
+  const sum=document.createElement('summary'),nm=document.createElement('span'),cnt=document.createElement('small');
+  nm.textContent=title;cnt.textContent=pairs.length+' 对';sum.append(nm,cnt);
+  const rows=document.createElement('div');rows.className='wDrawerRows';
+  pairs.forEach(([prob,sol])=>{
+   const row=document.createElement('div');row.className='wPair';row.dataset.kw=(title+prob+sol).toLowerCase();
+   const pEl=document.createElement('div');pEl.className='wP';const pb=document.createElement('b');pb.textContent='问题';pEl.append(pb,prob);
+   const arr=document.createElement('div');arr.className='wArrow';arr.textContent='→';
+   const sEl=document.createElement('div');sEl.className='wS';const sb=document.createElement('b');sb.textContent='对策';sEl.append(sb,sol);
+   row.append(pEl,arr,sEl);rows.append(row);
+  });
+  det.append(sum,rows);box.append(det);
+ });
+ if(el('wDrawerSearch'))el('wDrawerSearch').oninput=()=>{
+  const q=el('wDrawerSearch').value.trim().toLowerCase();
+  list('#wDrawerList .wDrawerCard').forEach(card=>{
+   let hits=0;
+   card.querySelectorAll('.wPair').forEach(r=>{const ok=!q||r.dataset.kw.includes(q);r.hidden=!ok;if(ok)hits++});
+   card.hidden=!!q&&!hits;
+   if(q&&hits)card.open=true;
+  });
+ };
+ if(el('wDrawerExpand'))el('wDrawerExpand').onclick=()=>list('#wDrawerList .wDrawerCard:not([hidden])').forEach(c=>c.open=true);
+ if(el('wDrawerCollapse'))el('wDrawerCollapse').onclick=()=>list('#wDrawerList .wDrawerCard:not([hidden])').forEach(c=>c.open=false);
+}
+wireWDrawers();
 setInterval(checkDay,30000);window.addEventListener('focus',checkDay);
 loadLocal();attachPrevious();storeLocal();quizView();
 
