@@ -267,6 +267,11 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 #nbNotice:not(:empty){padding:6px 0}.nbentry details{margin-top:7px}
 #nbNew #nbEdit summary{padding-bottom:0}#nbNew .nbbuttons:first-child{margin-top:0}
 
+#nbSpeechOptions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:3px 0}
+#nbSpeechOptions button{font-size:13px;color:#00685a;background:transparent;padding:4px 2px;border:none;text-decoration:underline;text-underline-offset:3px}
+#nbSpeak{min-width:0}#nbSpeak[aria-pressed=true]{font-size:14px}
+@media(max-width:390px){#nbNew .nbbuttons:first-child{gap:5px}#nbNew .nbbuttons:first-child button{padding:10px 6px}#nbSpeak{font-size:14px}}
+
 </style>
 <body><section id="gate"><div class="welcome">
 <div class="eyebrow">福建选调　 /　 2027</div><h1>福建省情自测</h1>
@@ -305,7 +310,8 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
   <div class="nbbuttons"><button id="nbSpeak" class="primary" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg><span id="nbSpeakText">连续语音</span></button><button id="nbCamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="13" r="4"/></svg>拍照</button><button id="nbChoose">相册</button></div>
   <input hidden id="nbShot" type="file" accept="image/*" capture="environment"><input hidden id="nbFile" type="file" accept="image/*">
   <div class="nbhint" id="nbVoiceHint">说「下一条」自动保存并继续，最后说「结束复盘」。浏览器可能联网识别，本站不保存录音。</div>
-  <div id="nbInterim" aria-live="polite"></div>
+  <div id="nbSpeechOptions" class="nbhint"><span id="nbEngine"></span><button type="button" id="nbSwitch"></button></div>
+  <div id="nbInterim"  aria-live="polite"></div>
   <div id="nbPreview" hidden><img id="nbThumb" alt="本题照片"><div><button id="nbOCR">提取题文</button> <button id="nbRemove">移除照片</button><div class="nbhint">仅在本机识别，首次需下载约 6 MB 组件。保存后照片私有同步。</div></div></div>
   <div id="nbPhotoMsg" role="status"></div>
   <label class="nbblock">只说错因就好，不用读题<textarea rows="3" id="nbText" maxlength="3200" placeholder="例如，资料分析忘看基期。下一条。言语里原本选对了，后来改错了。"></textarea></label>
@@ -635,6 +641,114 @@ async function readNoteImage(photo){
  }finally{clearTimeout(timer);worker?.terminate();urls.forEach(x=>URL.revokeObjectURL(x))}
 }
 
+ // Offline recognizer is lazy. No microphone access until the model is ready.
+function localMandarin(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!Ctx||!window.WebAssembly)return null;
+ let model,loading,disposeTimer,current;
+ const base=new URL('speech/',document.baseURI);
+ function release(){
+  if(model){try{model.terminate()}catch{}model=null}
+  loading=null
+ }
+ function later(){clearTimeout(disposeTimer);disposeTimer=setTimeout(()=>{if(!current)release()},120000)}
+ async function load(){
+  if(!window.Vosk)await new Promise((ok,fail)=>{
+   const s=document.createElement('script');
+   s.src=new URL('vosk-008.js',base);s.integrity='sha256-KVBFFVJul09MsFPPCIEcTeX7KnQAfApalX21DqqNXQw=';
+   s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();fail(Error('script'))};
+   document.head.append(s)
+  });
+  return new Promise((ok,fail)=>{
+   const instance=new window.Vosk.Model(new URL('zh-cn-022.tar.gz',base).href,-1);
+   let finished=false;
+   const failed=()=>{
+    if(finished)return;
+    finished=true;clearTimeout(t);instance.terminate();fail(Error('load'))
+   };
+   const t=setTimeout(failed,240000);
+   instance.on('error',failed);
+   instance.on('load',e=>{
+    if(finished)return;
+    if(!e.result)return failed();
+    finished=true;clearTimeout(t);model=instance;ok(instance);if(!current)later()
+   })
+  })
+ }
+ async function attach(ctx,callback){
+  if(ctx.audioWorklet&&window.AudioWorkletNode){
+   const src='class Recorder extends AudioWorkletProcessor{constructor(){super();this.buf=new Float32Array(2048);this.off=0}process(inputs){const a=inputs[0][0];if(a)for(const val of a){this.buf[this.off++]=val;if(this.off===this.buf.length){this.port.postMessage(this.buf,[this.buf.buffer]);this.buf=new Float32Array(2048);this.off=0}}return true}}registerProcessor("fj-microphone",Recorder)';
+   const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+   try{
+    await ctx.audioWorklet.addModule(u);
+    const node=new AudioWorkletNode(ctx,'fj-microphone',{channelCount:1});
+    node.port.onmessage=({data})=>callback(data);
+    return node
+   }catch{}finally{URL.revokeObjectURL(u)}
+  }
+  const n=ctx.createScriptProcessor(2048,1,1);
+  n.onaudioprocess=e=>callback(e.inputBuffer.getChannelData(0));return n
+ }
+ return class LocalVoice{
+  index=0;
+  active(){return current===this&&!this.dead}
+  abort(){
+   if(this.dead)return;this.dead=true;
+   if(current===this)current=null;
+   clearTimeout(this.deadline);
+   this.stream?.getTracks().forEach(t=>t.stop());
+   try{this.mic?.disconnect();this.pipe?.disconnect();this.pipe?.port?.close();this.rec?.remove()}catch{}
+   this.ctx?.close().catch(()=>{});later()
+  }
+  emit(line,done){
+   if(!this.active())return;
+   const transcript=line.replace(/\s+/g,'').replace(/记录下一提/g,'记录下一题').replace(/结束复[盘磐牌]/g,'结束复盘');
+   if(!transcript&&done)return;
+   const i=this.index,results=[];
+   results[i]=Object.assign([{transcript}],{isFinal:done});
+   if(done)this.index++;
+   this.onresult({resultIndex:i,results})
+  }
+  async start(){
+   current=this;clearTimeout(disposeTimer);
+   let fail='local-model';
+   try{
+    try{this.ctx=new Ctx({sampleRate:16000})}catch{this.ctx=new Ctx()}
+    const ctx=this.ctx;ctx.resume().catch(()=>{});
+    this.status(model?'正在准备本机听写…':'正在加载本机语音包，首次约 50 MB，请等到提示可以说话。','加载中 · 取消');
+    loading ||=load().catch(e=>{loading=null;throw e});
+    const engine=await loading;
+    if(!this.active())return;
+    fail='audio-capture';
+    this.status('语音包已就绪，请允许使用麦克风。','等待麦克风');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false});
+    if(!this.active()){stream.getTracks().forEach(t=>t.stop());return}
+    this.stream=stream;
+    stream.getAudioTracks()[0].onended=()=>{if(this.active())this.onerror({error:'audio-capture'})};
+    this.deadline=setTimeout(()=>{if(this.active())this.onerror({error:'local-paused'})},6500);
+    await ctx.resume();
+    if(!this.active())return;
+    const rec=this.rec=new engine.KaldiRecognizer(ctx.sampleRate);
+    rec.on('result',o=>this.emit(o.result.text||'',true));
+    rec.on('partialresult',o=>this.emit(o.result.partial||'',false));
+    rec.on('error',()=>{if(this.active())this.onerror({error:'local-error'})});
+    const pipe=this.pipe=await attach(ctx,pcm=>{
+     if(!this.active())return;
+     clearTimeout(this.deadline);
+     try{rec.acceptWaveformFloat(pcm,ctx.sampleRate)}catch{this.onerror({error:'local-error'})}
+    });
+    if(!this.active()){pipe.disconnect();pipe.port?.close();return}
+    this.mic=ctx.createMediaStreamSource(stream);
+    this.mic.connect(pipe);
+    const silence=ctx.createGain();silence.gain.value=0;pipe.connect(silence);silence.connect(ctx.destination);
+    this.status('可以说话了。说「下一条」或「结束复盘」后停顿一秒。语音只在本机处理。','停止听写')
+   }catch(e){
+    if(this.active())this.onerror({error:e.name==='NotAllowedError'?'not-allowed':fail})
+   }
+  }
+ }
+}
+
  // Generate recall cues from the stated mistake alone. Do not treat answer choices as facts.
 function focusNote(text){
  const raw=text.normalize('NFKC').replace(/\s+/g,'');
@@ -676,7 +790,7 @@ function focusNote(text){
 function diagnoseMistake(input,subject=''){
  const raw=input.normalize('NFKC').replace(/\s+/g,'');
  let t=raw;
- if(/资料分析|比重|增长|现期|基期|同比|环比|资料题/.test(raw)||subject==='资料分析')t=t.replace(/机器|机期|基金期|鸡期/g,'基期');
+ if(/资料分析|比重|增长|现期|基期|同比|环比|资料题/.test(raw)||subject==='资料分析')t=t.replace(/机器|机期|基金期|鸡期/g,'基期').replace(/(忘了看|忘记看|没看|漏看|忘看)七七?(?=了|$|[，。！？,])/g,'$1基期');
  if(/选项|主题词|词语|语境|成语|文段|填空|主旨|选词|改错/.test(t))t=t.replace(/点语|言宇|言于|言语中|言语题/g,'言语理解');
  const verbal=/言语|主题词|主体词|中心词|文段|成语|语境|选词|关联词|逻辑填空|主旨|填空|搭配/.test(t)||subject==='言语理解';
  const analysis=/资料分析|基期|现期|同比|环比|增长率|比重/.test(t)||subject==='资料分析';
@@ -802,9 +916,21 @@ function diagnoseMistake(input,subject=''){
  for(const k of fields)$(k).oninput=()=>{if(val(k))manual.add(k);else manual.delete(k);infer()};
  $('Question').oninput=infer;
  let interimText='',tab='new',editing=null,blob=null,photo='',nextNumber='',busy=false,thumb='',zoom='',limit=20,revealed='',practice='',urls=[],speech=null,want=false,restarts=0,version=0;
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const BrowserSpeech=window.SpeechRecognition||window.webkitSpeechRecognition,Local=localMandarin();
+ let local=!!Local&&(!BrowserSpeech||readStore('fj-voice-mode')==='local'),Speech=local?Local:BrowserSpeech;
+ const offlineHelp='本机识别只在设备上处理声音。首次用 Wi-Fi 下载约 50 MB，加载后再开口。';
+ function engineHint(){
+  Speech=local?Local:BrowserSpeech;
+  put('nbSpeakText',local?'本机连续语音':Speech?'连续语音':'键盘听写');
+  put('nbEngine',local?'当前使用本机识别':'当前使用浏览器识别');
+  $('SpeechOptions').hidden=!Local||!BrowserSpeech;
+  put('nbSwitch',local?'切回浏览器':'改用本机识别');
+  put('nbVoiceHint',local?offlineHelp:voiceHelp)
+ }
+ function chooseEngine(v){local=v;try{localStorage.setItem('fj-voice-mode',local?'local':'browser')}catch{}engineHint()}
+ $('Switch').onclick=()=>{if(want)keepDictation();chooseEngine(!local)};
  const voiceHelp='说「下一条」自动保存并继续，最后说「结束复盘」。浏览器可能联网识别，本站不保存录音。';
- if(!Speech)put('nbSpeakText','键盘听写');
+ engineHint();
  if(!Speech)put('nbVoiceHint','当前浏览器不支持连续识别，可用键盘听写。说「下一条」或点保存。');
  function setPaper(){try{localStorage.setItem(draftKey,val('Paper'))}catch{}}
  $('Paper').onchange=()=>{setPaper();if(!editing){nextNumber='';manual.delete('No');infer()}};
@@ -864,8 +990,8 @@ function diagnoseMistake(input,subject=''){
  $('Clear').onclick=()=>{stop();if(editing)set('Paper',readStore(draftKey)||'');reset();say('')};
  function stop(reason){
   want=false;interimText='';const r=speech;speech=null;if(r)try{r.abort()}catch{}
-  put('nbSpeakText',Speech?'连续语音':'键盘听写');$('Speak').setAttribute('aria-pressed','false');put('nbInterim','');
-  if(reason)put('nbVoiceHint',reason)
+  put('nbSpeakText',local?'本机连续语音':Speech?'连续语音':'键盘听写');$('Speak').setAttribute('aria-pressed','false');put('nbInterim','');
+  put('nbVoiceHint',reason||(local?'已停止本机听写，可继续录入。':voiceHelp))
  }
  function listen(){
   if(!want||!active()||document.hidden||tab!=='new'||mode!=='notes')return stop();
@@ -885,19 +1011,24 @@ function diagnoseMistake(input,subject=''){
    };
    r.onerror=e=>{
     if(r!==speech||e.error==='no-speech')return;
-    stop(({ 'not-allowed':'未获麦克风权限，请允许后重试或使用键盘听写。','audio-capture':'没有可用的麦克风，请使用键盘听写。',network:'语音服务连接失败，请改用键盘听写或手动输入。'})[e.error]||'语音服务不可用，请使用键盘听写或手动输入。')
+    keepDictation();
+    if(!local&&Local&&['network','service-not-allowed','language-not-supported','aborted'].includes(e.error)){
+     chooseEngine(true);put('nbVoiceHint','浏览器听写未接通，已切到本机模式。点「本机连续语音」启动，首次下载约 50 MB。');return
+    }
+    stop(({'local-model':'本机语音包未加载成功，请检查网络后重试，或使用键盘听写。','local-error':'本机语音识别中断，请重新启动。','local-paused':'音频输入已暂停，请点本机连续语音重试。','not-allowed':'未获麦克风权限，请允许后重试或使用键盘听写。','audio-capture':'没有可用的麦克风，请使用键盘听写。',network:'语音服务连接失败，请改用键盘听写或手动输入。'})[e.error]||'语音服务不可用，请使用键盘听写或手动输入。')
    };
    r.onend=()=>{if(r!==speech)return;speech=null;if(want&&++restarts<=4)setTimeout(()=>{if(want&&!speech)listen()},300);else stop('已暂停，可点连续语音继续。')};
-   r.start();put('nbSpeakText','停止听写');$('Speak').setAttribute('aria-pressed','true');put('nbVoiceHint',voiceHelp)
-  }catch{stop('无法启动语音识别，可使用手机键盘听写。')}
+   r.status=(hint,label)=>{if(r===speech){put('nbSpeakText',label);put('nbVoiceHint',hint)}};
+   $('Speak').setAttribute('aria-pressed','true');r.status(voiceHelp,'停止听写');r.start()
+  }catch{stop('无法启动语音识别，可使用手机键盘听写。');if(!local&&Local)chooseEngine(true)}
  }
  $('Speak').onclick=()=>{
   if(!Speech){$('Text').focus();return}
-  if(want){keepDictation();put('nbVoiceHint','已停止。请核对文字，点「记下这条」保存。');return}
+  if(want){keepDictation();if(val('Text'))consume();put('nbVoiceHint','已停止。请核对文字，点「记下这条」保存。');return}
   want=true;restarts=0;listen()
  };
  window.addEventListener('pagehide',()=>stop());document.addEventListener('visibilitychange',()=>{if(document.hidden&&want)keepDictation()});
- function lock(v){busy=v;for(const k of ['Camera','Choose','OCR','Save','Speak','Remove','Clear'])$(k).disabled=v;for(const b of list('.nbtabs button'))b.disabled=v}
+ function lock(v){busy=v;for(const k of ['Camera','Choose','OCR','Save','Speak','Remove','Clear','Switch'])$(k).disabled=v;for(const b of list('.nbtabs button'))b.disabled=v}
  $('Camera').onclick=()=>{stop();$('Shot').click()};$('Choose').onclick=()=>{stop();$('File').click()};
  $('Shot').onchange=$('File').onchange=async e=>{
   let file=e.target.files[0];if(!file)return;e.target.value='';lock(true);put('nbPhotoMsg','正在压缩照片…');

@@ -1,0 +1,9 @@
+Vosk Browser 0.0.8 by Ciaran O'Reilly. Apache License 2.0.
+https://www.npmjs.com/package/vosk-browser/v/0.0.8
+Unmodified browser distribution, renamed for caching.
+Vosk API and Mandarin small recognition model by Alpha Cephei, Apache License 2.0.
+https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip
+https://github.com/alphacep/vosk-api
+The original model directory has been renamed to model/ and repackaged
+as a gzip-compressed tar archive for use by Vosk Browser. Weights unchanged.
+See LICENSE.txt in this directory for the license text.
