@@ -206,11 +206,11 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <div class="eyebrow">福建选调　 /　 2027</div><h1>福建省情自测</h1>
 <p>在手机和电脑登录同一账号，学习进度自动同步。</p>
 <form hidden id="loginForm">
-<label for="email">账号</label><input id="email" type="text" placeholder="数字账号或邮箱" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
+<label for="email">账号</label><input id="email" type="text" placeholder="用户名或邮箱" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
 <label for="pass">密码</label><input id="pass" placeholder="请输入本站密码" type="password" autocomplete="current-password" required minlength="8">
 <label id="attachBox" hidden><input id="attach" type="checkbox" checked> 登录后自动带入这台设备上的旧练习</label>
 <button class="primary" type="submit">登录并继续</button>
-<details><summary>首次使用邮箱？</summary><p>仅项目团队成员可以注册。请填写上方邮箱和独立密码，至少 8 位，注册后在邮箱中完成验证。已有数字账号请直接登录。</p><button id="signup" type="submit">邮箱注册</button></details>
+<details><summary>首次使用邮箱？</summary><p>仅项目团队成员可以注册。请填写上方邮箱和独立密码，至少 8 位，注册后在邮箱中完成验证。已有用户名请直接登录。</p><button id="signup" type="submit">邮箱注册</button></details>
 </form>
 <p id="authmsg" role="status">正在检查登录状态…</p><div id="recover" hidden><button id="reload">重试</button> <button id="switch">换个账号</button></div>
 </div></section><div id="workspace" hidden><header><div><div><small id="stamp"></small><h1>福建省情自测</h1><small id="meta"></small></div><div><div id="count"></div><small>距资格考试</small></div></div></header>
@@ -305,8 +305,8 @@ for(let n=0;n<ex.length;n+=4)page('申论练习　'+pad(n+1)+' — '+pad(Math.mi
   return fetch(input,{...options,cache:'no-store',keepalive:keep})
  }}
 });
-const accountEmail=s=>/^\d{3,18}$/.test(s)?'fj-id-'+s+'@example.com':s;
-const accountLabel=s=>s?.replace(/^fj-id-(\d{3,18})@example\.com$/,'账号 $1')||'';
+const accountEmail=s=>/^[a-z0-9]{3,18}$/i.test(s)?'fj-id-'+s.toLowerCase()+'@example.com':s;
+const accountLabel=s=>s?.replace(/^fj-id-([a-z0-9]{3,18})@example\.com$/i,'账号 $1')||'';
 let sessionNow=null,mounted=false,attempt=0,closing=false;
 const ownerNow=()=>sessionNow?.user?.id;
 function readStore(key){try{return localStorage.getItem(key)}catch{return null}}
@@ -349,8 +349,8 @@ el('switch').onclick=async()=>{await client.auth.signOut({scope:'local'});locked
 el('loginForm').onsubmit=async e=>{
  e.preventDefault();
  const create=e.submitter?.id==='signup',account=el('email').value.trim(),email=accountEmail(account),password=el('pass').value;
- if(create&&(email!==account||/@example\.(com|org|net)$/i.test(account)))return put('authmsg','数字账号请直接登录。邮箱注册需要使用项目团队成员的邮箱。');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return put('authmsg','请输入数字账号或完整邮箱地址。');
+ if(create&&(email!==account||/@example\.(com|org|net)$/i.test(account)))return put('authmsg','已有用户名请直接登录。邮箱注册需要使用项目团队成员的邮箱。');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return put('authmsg','请输入用户名（3 至 18 位字母或数字）或完整邮箱地址。');
  put('authmsg','正在验证…');list('#loginForm button').forEach(b=>b.disabled=true);
  try{
   const r=create?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
