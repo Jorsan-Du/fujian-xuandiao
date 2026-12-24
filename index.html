@@ -240,7 +240,7 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .wPair .wP{color:#8f3818}
  .wPair .wArrow{color:var(--green);font-weight:700;display:flex;align-items:center}
  .wPair .wS{color:#0d5649}
- .wPair b{font-size:11px;margin-right:4px;opacity:.75}
+ .wPair>.wP>b,.wPair>.wS>b{font-size:11px;margin-right:4px;opacity:.75}
  @media(max-width:650px){
   .wPair{grid-template-columns:1fr;gap:3px}
   .wPair .wArrow{display:none}
@@ -268,8 +268,12 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .wPairExt summary::before{content:"▸ ";display:inline-block}
  .wPairExt[open] summary::before{content:"▾ "}
  .wExtTable{min-width:440px;font-size:12.5px}
- .wExtTable td b{color:var(--green)}
+ .wExtTable td b,.wPairExt strong{color:#0b5d50;font-weight:700;font-size:inherit;opacity:1;margin:0}
+ .wExtNote p{margin:0 0 5px}
+ .wExtNote p:last-child{margin-bottom:0}
  .wExtNote{margin:7px 0 0;padding:6px 8px;border-left:3px solid var(--green);background:#fff;border-radius:4px;color:var(--ink);font-size:12px;line-height:1.55}
+
+ .ref.local{color:#5e706d;background:#eff3f2;border:1px solid #d7e1de;border-radius:4px;padding:0 5px;font-size:11.5px;text-decoration:none;cursor:default}
 [hidden]{display:none!important}
 #gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(155deg,#113e3b 0%,#125650 42%,#f2f5ef 42%);padding:26px 15px}
 .welcome{width:min(100%,430px);background:#fff;border-radius:19px;padding:clamp(24px,5vw,40px);box-shadow:0 15px 50px #113e3b24}
@@ -370,7 +374,7 @@ ${_}`}var O=class extends Error{constructor({message:e,code:r,cause:s,name:n}){v
  const groups=sections.map((s,i)=>({...s,items:cards.filter(c=>c.g===i)})),all=Object.fromEntries(cards.map(c=>[c.id,c]));
  const short=['','核心','重点','补充','了解'];
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const refs=s=>s.split(' ').map(k=>{if(!src[k]||!src[k][1].startsWith('https://'))throw Error(k);let [t,u]=src[k];return '<a class="ref" title="'+esc(t)+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t.split('｜')[0])+' ↗</a>'}).join(' ');
+const refs=s=>s.split(' ').map(k=>{if(!src[k]||(src[k][1]&&!src[k][1].startsWith('https://')))throw Error(k);let [t,u]=src[k];return u?'<a class="ref" title="'+esc(t)+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t.split('｜')[0])+' ↗</a>':'<span class="ref local" title="'+esc(t)+'">'+esc(t.split('｜')[0])+'</span>'}).join(' ');
 const look=ids=>ids.split(' ').map(id=>{if(!all[id])throw Error(id);return '<a href="#'+id+'">'+id+'</a>'}).join(' ');
 const pad=x=>String(x).padStart(2,0);
 const pages=[];
@@ -419,7 +423,7 @@ async function openSession(session){
   if(gen!==attempt)return;
   if(error||!data||!data.payload?.cards?.length)throw Error('no library');
   const d=data.payload;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.m.date)||!d.cards.every(c=>/^[A-Z]\d{2,4}$/.test(c.id)&&Array.isArray(c.regions)&&d.m.periods[c.period])||!d.tests.every(t=>/^P\d+$/.test(t[0]))||!Object.values(d.src).every(x=>/^https:\/\//.test(x[1])))throw Error('bad data');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.m.date)||!d.cards.every(c=>/^[A-Z]\d{2,4}$/.test(c.id)&&Array.isArray(c.regions)&&d.m.periods[c.period])||!d.tests.every(t=>/^P\d+$/.test(t[0]))||!Object.values(d.src).every(x=>x[1]===''||/^https:\/\//.test(x[1])))throw Error('bad data');
   const owners=oldOwners();
   if(!owners.length&&hasOld()&&!el('attach').checked){try{localStorage.setItem('fj2027-merged:skip','yes')}catch{}}
   const allow=owners.length===1?owners[0]===id:!owners.length&&el('attach').checked;
@@ -1306,12 +1310,12 @@ const W_DRAWERS=[
    title:'展开“两山”转化（1 金句 + 产·旅·金·补 4 路径）',
    head:['路径','大白话怎么变现','福建直接套写的例子'],
    rows:[
-    ['产（卖特产）','生态产业化，靠好山好水育特产','武夷岩茶、安溪铁观音、福鼎白茶、林下经济'],
-    ['旅（卖风景）','生态 + 文旅康养研学体验','武夷山茶旅融合、森林康养、古树古村打卡'],
-    ['金（卖权益）','确权算账后抵押交易变现','集体林权抵押贷款（福林贷）、林业碳汇/碳票'],
-    ['补（给补偿）','保护生态由受益方/财政补贴','闽江/九龙江流域横向生态补偿、护林员补助'],
+    ['产（卖特产）','**生态产业化**，靠好山好水育特产','**武夷岩茶、安溪铁观音、福鼎白茶、林下经济**'],
+    ['旅（卖风景）','生态 + **文旅康养研学**体验','**武夷山茶旅融合**、森林康养、古树古村打卡'],
+    ['金（卖权益）','确权算账后**抵押交易变现**','**集体林权抵押贷款（福林贷）、林业碳汇/碳票**'],
+    ['补（给补偿）','保护生态由**受益方/财政补贴**','**闽江/九龙江流域横向生态补偿**、护林员补助'],
    ],
-   note:'收尾金句：畅通“两山”转化通道，健全生态产品价值实现机制，推动“生态颜值 → 经济产值 → 民生价值”。',
+   notes:['**收尾金句**：畅通**“两山”转化**通道，健全**生态产品价值实现机制**，推动**“生态颜值 → 经济产值 → 民生价值”**。'],
   }],
   ['人工巡查效率低、电子档案利用浅','“电子档案 + 无人机/监控”人机协同'],
   ['一线环境险 / 客观困难（山路/动物）','配齐防护装备、优化巡护网格'],
@@ -1329,12 +1333,15 @@ const W_DRAWERS=[
    title:'展开“四下基层”痛点→落地句 + 30/100 字套写',
    head:['想解决的痛点','挑哪一“下”','申论直接套写的落地句（背动词！）'],
    rows:[
-    ['群众不理解、抵触政策','宣传下基层','借大喇叭、板凳会、微信群入户宣讲，把政策讲透算清账'],
-    ['情况不明、闭门造车','调研下基层','驻村走访摸排需求、建立问题清单，避免“拍脑袋”决策'],
-    ['邻里纠纷、信访矛盾多','接访下基层','下沉一线定点接访、倾听诉求，把矛盾化解在萌芽'],
-    ['部门推诿、审批流程慢','现场办公下基层','联动相关部门一线办公、当场会商拍板、限期销号'],
+    ['群众不理解、抵触政策','宣传下基层','借大喇叭、板凳会、微信群**入户宣讲**，把政策讲透算清账'],
+    ['情况不明、闭门造车','调研下基层','驻村走访**摸排需求、建立问题清单**，避免“拍脑袋”决策'],
+    ['邻里纠纷、信访矛盾多','接访下基层','下沉一线**定点接访、倾听诉求**，把矛盾化解在萌芽'],
+    ['部门推诿、审批流程慢','现场办公下基层','联动相关部门**一线办公、当场会商拍板、限期销号**'],
    ],
-   note:'30 字小题版：凝聚多元合力：践行“四下基层”，推进一线宣讲、摸排调研与现场办公；落实党员包片联户，推举村民骨干参与自治，破解单打独斗。｜100 字大题版：强化党建引领，充实基层力量。深化践行“四下基层”（宣调访办），打通服务堵点；压实党员包片联户责任；依托村规民约、积分制推举培育村民骨干与志愿服务队，形成“干部下沉、党员带头、群众参与”共建共治格局。',
+   notes:[
+    '**30 字小题版**：**凝聚多元合力**：践行**“四下基层”**，推进一线宣讲、摸排调研与现场办公；落实**党员包片联户**，推举**村民骨干**参与自治，破解单打独斗。',
+    '**100 字大题版**：**强化党建引领，充实基层力量。**深化践行**“四下基层”**（宣调访办），打通服务堵点；压实**党员包片联户**责任；依托村规民约、积分制推举培育**村民骨干与志愿服务队**，形成**“干部下沉、党员带头、群众参与”**共建共治格局。',
+   ],
   }],
  ]],
 ];
@@ -1346,8 +1353,9 @@ function wireWDrawers(){
   const sum=document.createElement('summary'),nm=document.createElement('span'),cnt=document.createElement('small');
   nm.textContent=title;cnt.textContent=pairs.length+' 对';sum.append(nm,cnt);
   const rows=document.createElement('div');rows.className='wDrawerRows';
+  const fillBold=(node,txt)=>{String(txt).split(/(\*\*[^*]+\*\*)/g).forEach(part=>{if(part.startsWith('**')&&part.endsWith('**')){const s=document.createElement('strong');s.textContent=part.slice(2,-2);node.append(s)}else if(part)node.append(document.createTextNode(part))})};
   pairs.forEach(([prob,sol,ext])=>{
-   const kw=(title+prob+sol+(ext?(ext.title+' '+ext.rows.flat().join(' ')+' '+(ext.note||'')):'')).toLowerCase();
+   const kw=(title+prob+sol+(ext?(ext.title+' '+ext.rows.flat().join(' ')+' '+((ext.notes||[]).join(' '))+(ext.note||'')).replace(/\*\*/g,''):'')).toLowerCase();
    const row=document.createElement('div');row.className='wPair';row.dataset.kw=kw;
    const pEl=document.createElement('div');pEl.className='wP';const pb=document.createElement('b');pb.textContent='问题';pEl.append(pb,prob);
    const arr=document.createElement('div');arr.className='wArrow';arr.textContent='→';
@@ -1360,9 +1368,10 @@ function wireWDrawers(){
     const tb=document.createElement('table');tb.className='refTable wExtTable';
     if(ext.head){const thd=document.createElement('thead'),tr=document.createElement('tr');ext.head.forEach(h=>{const th=document.createElement('th');th.textContent=h;tr.append(th)});thd.append(tr);tb.append(thd)}
     const tbd=document.createElement('tbody');
-    ext.rows.forEach(r=>{const tr=document.createElement('tr');r.forEach((c,ci)=>{const td=document.createElement('td');if(ci===1){const b=document.createElement('b');b.textContent=c;td.append(b)}else td.textContent=c;tr.append(td)});tbd.append(tr)});
+    ext.rows.forEach(r=>{const tr=document.createElement('tr');r.forEach((c,ci)=>{const td=document.createElement('td');if(ci===1){const b=document.createElement('b');fillBold(b,c);td.append(b)}else fillBold(td,c);tr.append(td)});tbd.append(tr)});
     tb.append(tbd);sc.append(tb);d.append(sc);
-    if(ext.note){const nt=document.createElement('p');nt.className='wExtNote';nt.textContent=ext.note;d.append(nt)}
+    if(ext.notes&&ext.notes.length){const nw=document.createElement('div');nw.className='wExtNote';ext.notes.forEach(line=>{const p=document.createElement('p');fillBold(p,line);nw.append(p)});d.append(nw)}
+    else if(ext.note){const nt=document.createElement('p');nt.className='wExtNote';fillBold(nt,ext.note);d.append(nt)}
     row.append(d);
    }
    rows.append(row);
