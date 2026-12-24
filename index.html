@@ -261,6 +261,15 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  #flash .cardDetail{text-align:left;font-size:14px}
 }
 @media print{.cardDetail{display:none!important}}
+
+ .wPairExt{grid-column:1/-1;margin-top:4px;padding:7px 9px;background:#f4faf8;border:1px solid #cce0da;border-radius:7px;font-size:12.5px}
+ .wPairExt summary{display:block;text-align:left;cursor:pointer;color:var(--green);font-weight:600;list-style:none;font-size:12.5px}
+ .wPairExt summary::-webkit-details-marker{display:none}
+ .wPairExt summary::before{content:"▸ ";display:inline-block}
+ .wPairExt[open] summary::before{content:"▾ "}
+ .wExtTable{min-width:440px;font-size:12.5px}
+ .wExtTable td b{color:var(--green)}
+ .wExtNote{margin:7px 0 0;padding:6px 8px;border-left:3px solid var(--green);background:#fff;border-radius:4px;color:var(--ink);font-size:12px;line-height:1.55}
 [hidden]{display:none!important}
 #gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(155deg,#113e3b 0%,#125650 42%,#f2f5ef 42%);padding:26px 15px}
 .welcome{width:min(100%,430px);background:#fff;border-radius:19px;padding:clamp(24px,5vw,40px);box-shadow:0 15px 50px #113e3b24}
@@ -492,12 +501,13 @@ for(const [id,name,title] of [['pdfFile','fujian.pdf','福建省情速背册.pdf
   finally{el(id).disabled=false}
  }
 }
+let latestVer=release.version;
 async function loadHistory(){
  const {data,error}=await client.from('fj_releases').select('version,checked_on,changes').order('version',{ascending:false}).limit(12);
  if(ownerNow()!==owner)return;
  const history=el('history');history.replaceChildren();
  if(error||!data?.length){history.textContent='暂时无法读取更新记录。';return}
- show('editionAlert',data[0].version>release.version);
+ latestVer=Math.max(latestVer,data[0].version);show('editionAlert',data[0].version>release.version);
  for(const r of data){
   const row=document.createElement('details'),title=document.createElement('summary'),info=r.changes;
   title.textContent=r.checked_on+'　·　第 '+r.version+' 版　'+(info.initial?'首次入库':'更新明细');row.append(title);
@@ -510,7 +520,7 @@ async function loadHistory(){
   history.append(row)
  }
 }
-el('newVersion').onclick=()=>location.reload();
+el('newVersion').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',String(latestVer));location.replace(u.toString())};
 el('update').addEventListener('click',loadHistory);
 let lastCheck=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastCheck>180000){lastCheck=Date.now();loadHistory()}});
@@ -1292,7 +1302,17 @@ const W_DRAWERS=[
   ['环节脱节（前分后混）','补齐专用硬件 + 明责考核，杜绝重形式'],
   ['配套短板（交通/停车/如厕/接待/桶远）','因地制宜优化布局、补齐基础设施'],
   ['监管/服务隐患（宰客/食安/差评）','明码标价、严守食安底线、及时回应诉求'],
-  ['灾前防灾弱 / 环境脏乱差','变事后抢救为事前加固；人居整治、“两山”转化'],
+  ['灾前防灾弱 / 环境脏乱差','变事后抢救为事前加固；人居整治、“两山”转化',{
+   title:'展开“两山”转化（1 金句 + 产·旅·金·补 4 路径）',
+   head:['路径','大白话怎么变现','福建直接套写的例子'],
+   rows:[
+    ['产（卖特产）','生态产业化，靠好山好水育特产','武夷岩茶、安溪铁观音、福鼎白茶、林下经济'],
+    ['旅（卖风景）','生态 + 文旅康养研学体验','武夷山茶旅融合、森林康养、古树古村打卡'],
+    ['金（卖权益）','确权算账后抵押交易变现','集体林权抵押贷款（福林贷）、林业碳汇/碳票'],
+    ['补（给补偿）','保护生态由受益方/财政补贴','闽江/九龙江流域横向生态补偿、护林员补助'],
+   ],
+   note:'收尾金句：畅通“两山”转化通道，健全生态产品价值实现机制，推动“生态颜值 → 经济产值 → 民生价值”。',
+  }],
   ['人工巡查效率低、电子档案利用浅','“电子档案 + 无人机/监控”人机协同'],
   ['一线环境险 / 客观困难（山路/动物）','配齐防护装备、优化巡护网格'],
  ]],
@@ -1305,7 +1325,17 @@ const W_DRAWERS=[
  ['⑥ 人才、专业与组织',[
   ['青壮年外流、劳动力不足','引育返乡青年 / 新农人 / 科技特派员'],
   ['缺专业知识（保护性破坏）','先请专家指导修复、建专业应急队、培训干部'],
-  ['人手不足 / 基层单打独斗','党建引领 + 四下基层 + 党员包片 + 推举村民骨干'],
+  ['人手不足 / 基层单打独斗','党建引领 + 四下基层 + 党员包片 + 推举村民骨干',{
+   title:'展开“四下基层”痛点→落地句 + 30/100 字套写',
+   head:['想解决的痛点','挑哪一“下”','申论直接套写的落地句（背动词！）'],
+   rows:[
+    ['群众不理解、抵触政策','宣传下基层','借大喇叭、板凳会、微信群入户宣讲，把政策讲透算清账'],
+    ['情况不明、闭门造车','调研下基层','驻村走访摸排需求、建立问题清单，避免“拍脑袋”决策'],
+    ['邻里纠纷、信访矛盾多','接访下基层','下沉一线定点接访、倾听诉求，把矛盾化解在萌芽'],
+    ['部门推诿、审批流程慢','现场办公下基层','联动相关部门一线办公、当场会商拍板、限期销号'],
+   ],
+   note:'30 字小题版：凝聚多元合力：践行“四下基层”，推进一线宣讲、摸排调研与现场办公；落实党员包片联户，推举村民骨干参与自治，破解单打独斗。｜100 字大题版：强化党建引领，充实基层力量。深化践行“四下基层”（宣调访办），打通服务堵点；压实党员包片联户责任；依托村规民约、积分制推举培育村民骨干与志愿服务队，形成“干部下沉、党员带头、群众参与”共建共治格局。',
+  }],
  ]],
 ];
 function wireWDrawers(){
@@ -1316,12 +1346,26 @@ function wireWDrawers(){
   const sum=document.createElement('summary'),nm=document.createElement('span'),cnt=document.createElement('small');
   nm.textContent=title;cnt.textContent=pairs.length+' 对';sum.append(nm,cnt);
   const rows=document.createElement('div');rows.className='wDrawerRows';
-  pairs.forEach(([prob,sol])=>{
-   const row=document.createElement('div');row.className='wPair';row.dataset.kw=(title+prob+sol).toLowerCase();
+  pairs.forEach(([prob,sol,ext])=>{
+   const kw=(title+prob+sol+(ext?(ext.title+' '+ext.rows.flat().join(' ')+' '+(ext.note||'')):'')).toLowerCase();
+   const row=document.createElement('div');row.className='wPair';row.dataset.kw=kw;
    const pEl=document.createElement('div');pEl.className='wP';const pb=document.createElement('b');pb.textContent='问题';pEl.append(pb,prob);
    const arr=document.createElement('div');arr.className='wArrow';arr.textContent='→';
    const sEl=document.createElement('div');sEl.className='wS';const sb=document.createElement('b');sb.textContent='对策';sEl.append(sb,sol);
-   row.append(pEl,arr,sEl);rows.append(row);
+   row.append(pEl,arr,sEl);
+   if(ext){
+    const d=document.createElement('details');d.className='wPairExt';
+    const sm=document.createElement('summary');sm.textContent=ext.title;d.append(sm);
+    const sc=document.createElement('div');sc.className='refScroll';
+    const tb=document.createElement('table');tb.className='refTable wExtTable';
+    if(ext.head){const thd=document.createElement('thead'),tr=document.createElement('tr');ext.head.forEach(h=>{const th=document.createElement('th');th.textContent=h;tr.append(th)});thd.append(tr);tb.append(thd)}
+    const tbd=document.createElement('tbody');
+    ext.rows.forEach(r=>{const tr=document.createElement('tr');r.forEach((c,ci)=>{const td=document.createElement('td');if(ci===1){const b=document.createElement('b');b.textContent=c;td.append(b)}else td.textContent=c;tr.append(td)});tbd.append(tr)});
+    tb.append(tbd);sc.append(tb);d.append(sc);
+    if(ext.note){const nt=document.createElement('p');nt.className='wExtNote';nt.textContent=ext.note;d.append(nt)}
+    row.append(d);
+   }
+   rows.append(row);
   });
   det.append(sum,rows);box.append(det);
  });
