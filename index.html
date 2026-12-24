@@ -108,10 +108,19 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .mmPanoBtn:hover{background:#edf6f3}
  #mmPano{position:fixed;inset:0;z-index:999;background:rgba(13,34,32,.78);display:flex;flex-direction:column;padding:12px}
  #mmPano[hidden]{display:none}
- .mmPanoBar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f4c46;color:#fff;padding:8px 14px;border-radius:10px 10px 0 0;font-size:14px;font-weight:600}
- .mmPanoBar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
- .mmPanoScroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#f7faf9;border-radius:0 0 10px 10px;padding:24px 26px}
- .mmPanoCanvas{position:relative;display:inline-flex;align-items:center;gap:48px;min-width:1080px;padding:12px 14px 20px}
+ #mmPano.rot90{top:50%;left:50%;right:auto;bottom:auto;width:100vh;width:100dvh;height:100vw;padding:8px;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+ #mmPano.rot90 .mmPanoBar{padding:6px 12px;font-size:13px}
+ #mmPano.rot90 .mmPanoScroll{padding:10px}
+ #mmPanoBar button.active{background:#ffdcad;color:#0f4c46}
+
+ .mmPanoBar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#0f4c46;color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;font-size:13.5px;font-weight:600}
+ .mmPanoTitleWrap{flex:1;min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mmPanoCtrls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+ .mmPanoBar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:4px 9px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+ .mmPanoPct{font-size:11.5px;min-width:38px;text-align:center;opacity:.92;font-weight:600}
+ .mmPanoScroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#f7faf9;border-radius:0 0 10px 10px;padding:14px}
+ .mmPanoSizer{position:relative}
+ .mmPanoCanvas{position:relative;display:inline-flex;align-items:center;gap:48px;width:1080px;padding:16px 20px 24px;transform-origin:0 0}
  .mmPanoLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
  .mmPanoRoot{position:relative;z-index:2;flex:0 0 190px;background:linear-gradient(135deg,#0f4c46,#0c6d63);color:#fff;border-radius:14px;padding:18px 14px;text-align:center;box-shadow:0 8px 20px rgba(15,76,70,.22)}
  .mmPanoRoot b{display:block;font-size:17px;line-height:1.35}
@@ -542,17 +551,39 @@ const mindmaps=m.mindmaps||[];
 const mmNodeChips=[];
 const mmColors=['#1b7a5a','#c4601b','#0d6e6e','#5a3f99','#b03030','#2a558c'];
 const mmBgs=['#edf8f3','#fef4ec','#e9f6f6','#f2eefb','#fdf0f0','#edf3fb'];
+let mmPanoScale=1,mmPanoNatW=1080,mmPanoNatH=700;
+function setPanoZoom(s){
+ mmPanoScale=Math.max(0.28,Math.min(2,s));
+ const cv=el('mmPanoCanvas'),sz=el('mmPanoSizer');
+ if(!cv||!sz)return;
+ cv.style.transform='scale('+mmPanoScale+')';
+ sz.style.width=Math.ceil(mmPanoNatW*mmPanoScale)+'px';
+ sz.style.height=Math.ceil(mmPanoNatH*mmPanoScale)+'px';
+ if(el('mmPanoPct'))put('mmPanoPct',Math.round(mmPanoScale*100)+'%');
+}
+function fitPano(){
+ const sc=el('mmPanoScroll');if(!sc)return;
+ const avail=Math.max(240,sc.clientWidth-28);
+ setPanoZoom(Math.min(1,avail/mmPanoNatW));
+ sc.scrollTo(0,0);
+}
 function openMindmapPano(mm){
  let ov=el('mmPano');
  if(!ov){
   ov=document.createElement('div');ov.id='mmPano';ov.hidden=true;
-  ov.innerHTML='<div class="mmPanoBar"><span id="mmPanoTitle"></span><button type="button" id="mmPanoClose">关闭 ×</button></div><div class="mmPanoScroll"><div class="mmPanoCanvas" id="mmPanoCanvas"></div></div>';
+  ov.innerHTML='<div class="mmPanoBar"><span class="mmPanoTitleWrap" id="mmPanoTitle"></span><div class="mmPanoCtrls"><button type="button" id="mmPanoRot">⟳ 横屏</button><button type="button" id="mmPanoFit">一屏</button><button type="button" id="mmPanoOut">−</button><span class="mmPanoPct" id="mmPanoPct">100%</span><button type="button" id="mmPanoIn">＋</button><button type="button" id="mmPanoFull">100%</button><button type="button" id="mmPanoClose">×</button></div></div><div class="mmPanoScroll" id="mmPanoScroll"><div class="mmPanoSizer" id="mmPanoSizer"><div class="mmPanoCanvas" id="mmPanoCanvas"></div></div></div>';
   document.body.append(ov);
-  el('mmPanoClose').onclick=()=>ov.hidden=true;
-  ov.onclick=e=>{if(e.target===ov)ov.hidden=true};
+  el('mmPanoClose').onclick=()=>{ov.hidden=true;ov.classList.remove('rot90');if(el('mmPanoRot')){el('mmPanoRot').classList.remove('active');put('mmPanoRot','⟳ 横屏')}};
+  el('mmPanoRot').onclick=()=>{const on=ov.classList.toggle('rot90');el('mmPanoRot').classList.toggle('active',on);put('mmPanoRot',on?'⟲ 竖屏':'⟳ 横屏');requestAnimationFrame(()=>requestAnimationFrame(fitPano))};
+  window.addEventListener('resize',()=>{if(!ov.hidden){if(innerWidth>innerHeight&&ov.classList.contains('rot90')){ov.classList.remove('rot90');el('mmPanoRot').classList.remove('active');put('mmPanoRot','⟳ 横屏')}requestAnimationFrame(fitPano)}});
+  el('mmPanoFit').onclick=fitPano;
+  el('mmPanoOut').onclick=()=>setPanoZoom(mmPanoScale-0.15);
+  el('mmPanoIn').onclick=()=>setPanoZoom(mmPanoScale+0.15);
+  el('mmPanoFull').onclick=()=>{setPanoZoom(1);el('mmPanoScroll').scrollTo(0,0)};
+  ov.onclick=e=>{if(e.target===ov)el('mmPanoClose').click()};
  }
  put('mmPanoTitle',mm.title);
- const cv=el('mmPanoCanvas');cv.replaceChildren();
+ const cv=el('mmPanoCanvas');cv.replaceChildren();cv.style.transform='none';
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mmPanoLines');
  const rt=document.createElement('div');rt.className='mmPanoRoot';
  const rb=document.createElement('b');rb.textContent=mm.title.replace(/^\d+\s*/,'');
@@ -573,8 +604,9 @@ function openMindmapPano(mm){
  cv.append(svg,rt,cols);ov.hidden=false;
  requestAnimationFrame(()=>{
   const wr=cv.getBoundingClientRect(),rr=rt.getBoundingClientRect();
+  mmPanoNatW=Math.ceil(cv.scrollWidth);mmPanoNatH=Math.ceil(cv.scrollHeight);
+  svg.setAttribute('width',mmPanoNatW);svg.setAttribute('height',mmPanoNatH);
   const rx=rr.right-wr.left,ry=rr.top+rr.height/2-wr.top;
-  svg.setAttribute('width',cv.scrollWidth);svg.setAttribute('height',cv.scrollHeight);
   const mk=(x1,y1,x2,y2,c,w)=>{
    const mx=(x1+x2)/2,p=document.createElementNS('http://www.w3.org/2000/svg','path');
    p.setAttribute('d','M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2);
@@ -590,6 +622,7 @@ function openMindmapPano(mm){
     mk(bx2,by,lr.left-wr.left,lr.top+lr.height/2-wr.top,c,1.7);
    });
   });
+  if(innerWidth<640&&innerHeight>innerWidth){ov.classList.add('rot90');el('mmPanoRot').classList.add('active');put('mmPanoRot','⟲ 竖屏');requestAnimationFrame(fitPano)}else{fitPano()}
  });
 }
 function renderMindmaps(){
