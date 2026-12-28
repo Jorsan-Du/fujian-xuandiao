@@ -238,13 +238,17 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
  .wDraft{width:100%;min-height:82px;margin-top:8px;padding:9px 10px;border:1px solid #c6ddd7;border-radius:8px;font:inherit;font-size:14px;line-height:1.55;resize:vertical;background:#fcfdfd;color:var(--ink)}
  .wDraft:focus{outline:2px solid var(--green);outline-offset:1px}
  .example .wAnswer[hidden]{display:none!important}
- #wDrawers,#wReview{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+ #wDrawers,#wReview,#wBailu{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
  #writeTools.drawerMode .wTimerRow,#writeTools.drawerMode #wCheat,#writeTools.drawerMode #wReviewGuide{display:none!important}
  #wFilter button[data-wf="drawers"]{border-color:#d8b79f;background:#fff8f2;color:#8c4218}
  #wFilter button[data-wf="drawers"].active{background:#9b4a1c;color:#fff;border-color:#9b4a1c}
  #wFilter button[data-wf="review"]{border-color:#b8c7e0;background:#f4f7fc;color:#274878}
  #wFilter button[data-wf="review"].active{background:#274878;color:#fff;border-color:#274878}
- #wReviewList{display:grid;gap:8px;margin-top:4px}
+ #wFilter button[data-wf="bailu"]{border-color:#cbb8de;background:#f8f4fc;color:#5b2d82}
+ #wFilter button[data-wf="bailu"].active{background:#5b2d82;color:#fff;border-color:#5b2d82}
+ #wReviewList,#wBailuList{display:grid;gap:8px;margin-top:4px}
+ #wBailuList .wRevItem b{color:#5b2d82}
+ #wBailuList .wRevItem p{white-space:pre-line}
  .wRevItem{padding:7px 9px;border-radius:7px;background:#fafcfb;border:1px solid #e6eeec;font-size:13px;line-height:1.5;color:var(--ink)}
  .wRevItem b{display:block;color:#274878;font-size:12px;margin-bottom:2px}
  .wRevItem p{margin:0;color:var(--ink);font-size:13px}
@@ -358,7 +362,7 @@ h2{font-size:26px;margin:15px 0 6px}.sub{font-size:13px;margin-bottom:13px}.item
 <section class="panel" id="quizTools" hidden><div id="qModPills" class="row"></div><div class="row qFilterRow"><select id="qsubject" aria-label="单选模块"><option value="">全部模块</option></select><select id="qtrack" aria-label="单选路线"><option value="">全部路线</option></select><select id="qlevel" aria-label="单选优先级"><option value="">全部优先级</option></select><select id="qstate" aria-label="作答状态"><option value="">全部状态</option><option value="todo">未做</option><option value="wrong">做错</option><option value="right">做对</option><option value="everWrong">曾经错过</option><option value="stubborn">顽固错题(错≥2)</option><option value="retried">已重刷(≥2轮)</option></select><select id="qview" aria-label="显示方式"><option value="page10">10 题/组</option><option value="single">单题专注</option><option value="all">整卷浏览</option></select></div><div class="row quizActions"><button id="qmock" type="button" class="primary">30 题模考</button><button id="qmockResume" type="button" hidden>继续模考</button><button id="qblind" type="button">盲测重刷</button><button id="qsheetBtn" type="button">答题卡</button><button id="qkeysBtn" type="button">答案汇总</button><button id="qreset" type="button">选择重置</button><span id="quizSize"></span></div><div id="qblindBar" hidden><span id="qblindInfo"></span><div class="qblindBtns"><button id="qblindReset" type="button">新一轮盲测</button><button id="qblindExit" type="button">退出盲测</button></div></div><div id="qresetPanel" hidden><div class="row"><button type="button" data-reset="cur">重置当前范围</button><button type="button" data-reset="fujian">福建省情</button><button type="button" data-reset="politics">政治理论</button><button type="button" data-reset="work">基层实务与新法</button><button type="button" data-reset="all">全部重置</button><button type="button" data-reset="purgeAll" class="dangerBtn">彻底清零历史</button></div><div class="row qResetInputRow"><input id="qresetRange" placeholder="如 4 / 10-20 / 3,8" aria-label="指定重置题号"><button id="qresetRangeBtn" type="button">重置题号</button><button id="qresetClose" type="button">收起</button></div><p id="qresetMsg" role="status"></p></div><div id="qmockBar" hidden><div class="qmockHead"><b id="qmockTimer">用时 00:00</b><span id="qmockInfo"></span></div><div class="qmockBtns"><button id="qmockSubmit" type="button" class="primary">交卷出分</button><button id="qmockExit" type="button">退出模考</button></div></div><div id="qstats"></div><div id="qsheet" hidden></div><div id="qpager" class="row" hidden><button id="qprev" type="button">← 上一组</button><span id="qpageInfo"></span><button id="qnext" type="button">下一组 →</button></div></section>
 <p id="notice" hidden></p>
 <div id="flash" class="panel" hidden><div id="mini"></div><small id="progress"></small><h2 id="question"></h2><div id="solution" hidden></div><div id="actions" class="row"><button id="prevCard" hidden type="button">← 上一张</button><button class="primary" id="flip">看答案</button><button id="again" hidden>没记住</button><button id="yes" hidden class="primary">记住了</button><button id="shuffle">换一组</button></div><p id="feedback" role="status"></p></div>
-<section class="panel" id="writeTools" hidden><h3>申论实战工作台（2021—2026 六年真题回忆 + 乡村振兴通用素材）</h3><p><b>考情核心</b>：近六年<b>全考乡村振兴与基层治理</b>（小题 30 分年年换题型，大题 70 分重对策/汇报/决策参考）；提醒：<b>2026 发两张答题卡，第 2 题不紧接第 1 题</b>；<b>12.31 晚必收 2027 新年贺词</b>。草稿自动存本机。</p><div id="wFilter" class="row"><button type="button" data-wf="" class="active">全部</button><button type="button" data-wf="recall">2021—2026 真题回忆</button><button type="button" data-wf="rural">乡村振兴通用素材</button><button type="button" data-wf="short">小题·应用文/分析/对策</button><button type="button" data-wf="report">大题·汇报/决策/策论文</button><button type="button" data-wf="drawers">6 大抽屉 (22 对)</button><button type="button" data-wf="review">复盘&万用句</button></div><div class="row wTimerRow"><b id="wTimer">计时 00:00</b><button type="button" data-wt="60">60 秒口述</button><button type="button" data-wt="1800">30 分小题</button><button type="button" data-wt="3600">60 分大题</button><button type="button" id="wTimerStop">暂停/归零</button><button type="button" id="wToggleAll">展开全部参考</button></div><details id="wCheat"><summary>六大真实题型格式速查 & 乡村振兴“五大振兴”抓手</summary><div class="wCheatBody"><p><b>① 发言提纲（500 字，2026）</b>：称呼 → 共情肯定 → 算利弊账 → 带头/自治/服务/底线 → 开放收尾。</p><p><b>② 信息稿/政务信息（≤300 字，2021/2024）</b>：标题（××扎实推进××）→ 一句导语 → 3—4 个“四字动词+机制”干货分点。</p><p><b>③ 自主对策 / 宣传策划（300—400 字，2022/2025）</b>：自主对策按“标准 → 场景 → 主体 → 资金监督”；宣传策划按“受众亮点 → 线上线下联动 → 发动造势 → 服务保障”。</p><p><b>④ 解释分析 / 图表分析（200—400 字，2023/2024）</b>：解释题“表态释义 → 分层论述 → 落实举措”；图表题“总趋势 → 增速结构 → 对比 → 结论”。</p><p><b>⑤ 汇报/决策参考/对策文章（1000—1500 字，大题 70 分）</b>：标题 → 现状机遇 → 痛点短板 → 分维度对策（主体+抓手+机制）→ 结尾/落款。</p><p><b>⑥ 五大振兴通用抓手</b>：<b>产业</b>（土特产+冷链品控+电商+联农带农）· <b>人才</b>（引育留用+新农人+科特派）· <b>文化</b>（红白理事会+积分制+移风易俗）· <b>生态</b>（千万工程+无废乡村+两山转化）· <b>组织</b>（党建引领+三治融合+基层减负）。</p></div></details><details id="wReviewGuide"><summary>4 步复盘法 + 3 步自评表（4 字前置词公式）</summary><div class="wCheatBody"><p><b>【前置词公式】</b>问题：<code>4 字前置词：短板表现 + 后果</code>（压到总字数 <b>1/3</b>）；对策：<code>4 字前置词：谁来做 + 动词 + 具体机制</code>（留 <b>2/3</b>）。</p><p><b>【4 步复盘（10 分钟）】</b>①对点标 ✅/⚠️/❌（专盯<b>钱、法律、安全、流程</b> 4 类硬点）→ ②只抄 2—3 个升级词 → ③抠掉专有名词存进上方「6 大抽屉」→ ④合上答案 3 分钟默写骨架。</p><p><b>【3 步自评】</b>①材料硬点全没全（70%）→ ②问题对策一一接住（20%）→ ③分段/控字/无身份错位（10%，对群众少用“督导”）。</p></div></details><div id="wDrawers" hidden><div class="wDrawerTools row"><input id="wDrawerSearch" placeholder="搜关键词，如 救不起 / 审批 / 抛荒 / 流量" aria-label="搜索申论抽屉"><button type="button" id="wDrawerExpand">展开全部</button><button type="button" id="wDrawerCollapse">收起全部</button></div><div id="wDrawerList"></div></div><div id="wReview" hidden><div id="wReviewList"></div></div></section>
+<section class="panel" id="writeTools" hidden><h3>申论实战工作台（2021—2026 六年真题回忆 + 乡村振兴通用素材）</h3><p><b>考情核心</b>：近六年<b>全考乡村振兴与基层治理</b>（小题 30 分年年换题型，大题 70 分重对策/汇报/决策参考）；提醒：<b>2026 发两张答题卡，第 2 题不紧接第 1 题</b>；<b>12.31 晚必收 2027 新年贺词</b>。草稿自动存本机。</p><div id="wFilter" class="row"><button type="button" data-wf="" class="active">全部</button><button type="button" data-wf="recall">2021—2026 真题回忆</button><button type="button" data-wf="rural">乡村振兴通用素材</button><button type="button" data-wf="short">小题·应用文/分析/对策</button><button type="button" data-wf="report">大题·汇报/决策/策论文</button><button type="button" data-wf="drawers">6 大抽屉 (22 对)</button><button type="button" data-wf="review">复盘&万用句</button><button type="button" data-wf="bailu">白鹭2027笔记</button></div><div class="row wTimerRow"><b id="wTimer">计时 00:00</b><button type="button" data-wt="60">60 秒口述</button><button type="button" data-wt="1800">30 分小题</button><button type="button" data-wt="3600">60 分大题</button><button type="button" id="wTimerStop">暂停/归零</button><button type="button" id="wToggleAll">展开全部参考</button></div><details id="wCheat"><summary>六大真实题型格式速查 & 乡村振兴“五大振兴”抓手</summary><div class="wCheatBody"><p><b>① 发言提纲（500 字，2026）</b>：称呼 → 共情肯定 → 算利弊账 → 带头/自治/服务/底线 → 开放收尾。</p><p><b>② 信息稿/政务信息（≤300 字，2021/2024）</b>：标题（××扎实推进××）→ 一句导语 → 3—4 个“四字动词+机制”干货分点。</p><p><b>③ 自主对策 / 宣传策划（300—400 字，2022/2025）</b>：自主对策按“标准 → 场景 → 主体 → 资金监督”；宣传策划按“受众亮点 → 线上线下联动 → 发动造势 → 服务保障”。</p><p><b>④ 解释分析 / 图表分析（200—400 字，2023/2024）</b>：解释题“表态释义 → 分层论述 → 落实举措”；图表题“总趋势 → 增速结构 → 对比 → 结论”。</p><p><b>⑤ 汇报/决策参考/对策文章（1000—1500 字，大题 70 分）</b>：标题 → 现状机遇 → 痛点短板 → 分维度对策（主体+抓手+机制）→ 结尾/落款。</p><p><b>⑥ 五大振兴通用抓手</b>：<b>产业</b>（土特产+冷链品控+电商+联农带农）· <b>人才</b>（引育留用+新农人+科特派）· <b>文化</b>（红白理事会+积分制+移风易俗）· <b>生态</b>（千万工程+无废乡村+两山转化）· <b>组织</b>（党建引领+三治融合+基层减负）。</p></div></details><details id="wReviewGuide"><summary>4 步复盘法 + 3 步自评表（4 字前置词公式）</summary><div class="wCheatBody"><p><b>【前置词公式】</b>问题：<code>4 字前置词：短板表现 + 后果</code>（压到总字数 <b>1/3</b>）；对策：<code>4 字前置词：谁来做 + 动词 + 具体机制</code>（留 <b>2/3</b>）。</p><p><b>【4 步复盘（10 分钟）】</b>①对点标 ✅/⚠️/❌（专盯<b>钱、法律、安全、流程</b> 4 类硬点）→ ②只抄 2—3 个升级词 → ③抠掉专有名词存进上方「6 大抽屉」→ ④合上答案 3 分钟默写骨架。</p><p><b>【3 步自评】</b>①材料硬点全没全（70%）→ ②问题对策一一接住（20%）→ ③分段/控字/无身份错位（10%，对群众少用“督导”）。</p></div></details><div id="wDrawers" hidden><div class="wDrawerTools row"><input id="wDrawerSearch" placeholder="搜关键词，如 救不起 / 审批 / 抛荒 / 流量" aria-label="搜索申论抽屉"><button type="button" id="wDrawerExpand">展开全部</button><button type="button" id="wDrawerCollapse">收起全部</button></div><div id="wDrawerList"></div></div><div id="wReview" hidden><div id="wReviewList"></div></div><div id="wBailu" hidden><div class="wDrawerTools row"><input id="wBailuSearch" placeholder="搜关键词，如 戴小帽 / 3W / 拆近括补 / 木桶 / 结尾" aria-label="搜索白鹭笔记"><button type="button" id="wBailuExpand">展开全部</button><button type="button" id="wBailuCollapse">收起全部</button></div><div id="wBailuList"></div></div></section>
 <section class="panel" id="guide" hidden><h2>复习资料</h2><p id="version"></p><div class="row"><button class="primary" id="pdfFile">下载 PDF 速背册</button><button id="ankiFile">下载 Anki 卡片</button></div><p id="fileStatus" role="status"></p><p>用 Anki 导入时按制表符分隔，三列依次为正面、背面和标签，开启 HTML。题库和文件仅登录后可用，请保管好已下载的副本。</p><h3>题库更新记录</h3><div id="history"></div></section><div id="book"></div></main></div><script>var FJClient=(()=>{var Lt=Object.defineProperty;var Ys=Object.getOwnPropertyDescriptor;var Xs=Object.getOwnPropertyNames;var Qs=Object.prototype.hasOwnProperty;var Zs=(t,e)=>{for(var r in e)Lt(t,r,{get:e[r],enumerable:!0})},en=(t,e,r,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of Xs(e))!Qs.call(t,n)&&n!==r&&Lt(t,n,{get:()=>e[n],enumerable:!(s=Ys(e,n))||s.enumerable});return t};var tn=t=>en(Lt({},"__esModule",{value:!0}),t);var bo={};Zs(bo,{createClient:()=>Js});var rn=Symbol.for("@supabase/supabase-js.traceContextExtractor");function wr(){return globalThis[rn]}function ne(t,e){var r={};for(var s in t)Object.prototype.hasOwnProperty.call(t,s)&&e.indexOf(s)<0&&(r[s]=t[s]);if(t!=null&&typeof Object.getOwnPropertySymbols=="function")for(var n=0,s=Object.getOwnPropertySymbols(t);n<s.length;n++)e.indexOf(s[n])<0&&Object.prototype.propertyIsEnumerable.call(t,s[n])&&(r[s[n]]=t[s[n]]);return r}function br(t,e,r,s){function n(i){return i instanceof r?i:new r(function(o){o(i)})}return new(r||(r=Promise))(function(i,o){function a(u){try{c(s.next(u))}catch(h){o(h)}}function l(u){try{c(s.throw(u))}catch(h){o(h)}}function c(u){u.done?i(u.value):n(u.value).then(a,l)}c((s=s.apply(t,e||[])).next())})}var Er=t=>t?(...e)=>t(...e):(...e)=>fetch(...e);var ge=class extends Error{constructor(e,r="FunctionsError",s){super(e),this.name=r,this.context=s}toJSON(){return{name:this.name,message:this.message,context:this.context}}},$e=class extends ge{constructor(e){super("Failed to send a request to the Edge Function","FunctionsFetchError",e)}},ye=class extends ge{constructor(e){super("Relay Error invoking the Edge Function","FunctionsRelayError",e)}},me=class extends ge{constructor(e){super("Edge Function returned a non-2xx status code","FunctionsHttpError",e)}},Ue;(function(t){t.Any="any",t.ApNortheast1="ap-northeast-1",t.ApNortheast2="ap-northeast-2",t.ApSouth1="ap-south-1",t.ApSoutheast1="ap-southeast-1",t.ApSoutheast2="ap-southeast-2",t.CaCentral1="ca-central-1",t.EuCentral1="eu-central-1",t.EuWest1="eu-west-1",t.EuWest2="eu-west-2",t.EuWest3="eu-west-3",t.SaEast1="sa-east-1",t.UsEast1="us-east-1",t.UsWest1="us-west-1",t.UsWest2="us-west-2"})(Ue||(Ue={}));var De=class{constructor(e,{headers:r={},customFetch:s,region:n=Ue.Any}={}){this.url=e,this.headers=r,this.region=n,this.fetch=Er(s)}setAuth(e){this.headers.Authorization=`Bearer ${e}`}invoke(e){return br(this,arguments,void 0,function*(r,s={}){var n,i;let o,a,l;try{let{headers:c,method:u,body:h,signal:f,timeout:d}=s,p={},{region:g}=s;g||(g=this.region);let m=new URL(`${this.url}/${r}`);g&&g!=="any"&&(p["x-region"]=g,m.searchParams.set("forceFunctionRegion",g));let _,b=!!c&&Object.keys(c).some(Le=>Le.toLowerCase()==="content-type");h&&!b?typeof Blob<"u"&&h instanceof Blob||h instanceof ArrayBuffer?(p["Content-Type"]=h.type||"application/octet-stream",_=h):typeof h=="string"?(p["Content-Type"]="text/plain",_=h):typeof FormData<"u"&&h instanceof FormData?_=h:(p["Content-Type"]="application/json",_=JSON.stringify(h)):h&&typeof h!="string"&&!(typeof Blob<"u"&&h instanceof Blob)&&!(h instanceof ArrayBuffer)&&!(typeof FormData<"u"&&h instanceof FormData)?_=JSON.stringify(h):_=h;let w=f;d&&(a=new AbortController,o=setTimeout(()=>a.abort(),d),f?(w=a.signal,l=()=>a.abort(),f.addEventListener("abort",l)):w=a.signal);let S=yield this.fetch(m.toString(),{method:u||"POST",headers:Object.assign(Object.assign(Object.assign({},p),this.headers),c),body:_,signal:w}).catch(Le=>{throw new $e(Le)}),j=S.headers.get("x-relay-error");if(j&&j==="true")throw new ye(S);if(!S.ok)throw new me(S);let k=((n=S.headers.get("Content-Type"))!==null&&n!==void 0?n:"text/plain").split(";")[0].trim().toLowerCase(),A;return k==="application/json"?A=yield S.json():k==="application/octet-stream"||k==="application/pdf"?A=yield S.blob():k==="text/event-stream"?A=S:k==="multipart/form-data"?A=yield S.formData():A=yield S.text(),{data:A,error:null,response:S}}catch(c){return{data:null,error:c,response:c instanceof me||c instanceof ye?c.context:void 0}}finally{o&&clearTimeout(o),l&&((i=s.signal)===null||i===void 0||i.removeEventListener("abort",l))}})}};var oe=class extends Error{constructor(t){super(t.message),this.name="PostgrestError",this.details=t.details,this.hint=t.hint,this.code=t.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}},xr=3,Sr=t=>Math.min(1e3*2**t,3e4),sn=[520,503],Cr=["GET","HEAD","OPTIONS"];function Be(t){"@babel/helpers - typeof";return Be=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(e){return typeof e}:function(e){return e&&typeof Symbol=="function"&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},Be(t)}function nn(t,e){if(Be(t)!="object"||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var s=r.call(t,e||"default");if(Be(s)!="object")return s;throw new TypeError("@@toPrimitive must return a primitive value.")}return(e==="string"?String:Number)(t)}function on(t){var e=nn(t,"string");return Be(e)=="symbol"?e:e+""}function an(t,e,r){return(e=on(e))in t?Object.defineProperty(t,e,{value:r,enumerable:!0,configurable:!0,writable:!0}):t[e]=r,t}function kr(t,e){var r=Object.keys(t);if(Object.getOwnPropertySymbols){var s=Object.getOwnPropertySymbols(t);e&&(s=s.filter(function(n){return Object.getOwnPropertyDescriptor(t,n).enumerable})),r.push.apply(r,s)}return r}function ie(t){for(var e=1;e<arguments.length;e++){var r=arguments[e]!=null?arguments[e]:{};e%2?kr(Object(r),!0).forEach(function(s){an(t,s,r[s])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(r)):kr(Object(r)).forEach(function(s){Object.defineProperty(t,s,Object.getOwnPropertyDescriptor(r,s))})}return t}function Tr(t,e){return new Promise(r=>{if(e?.aborted){r();return}let s=setTimeout(()=>{e?.removeEventListener("abort",n),r()},t);function n(){clearTimeout(s),r()}e?.addEventListener("abort",n)})}function ln(t,e,r,s){return!(!s||r>=xr||!Cr.includes(t)||!sn.includes(e))}async function Pr(t,e,r,s){let n=0;for(;;){let l=ie({},r.headers);n>0&&(l["X-Retry-Count"]=String(n));let c;try{c=await t(e,{method:r.method,headers:l,body:r.body,signal:r.signal})}catch(u){var i;if(u?.name==="AbortError"||u?.code==="ABORT_ERR"||u?.name==="TimeoutError"&&(!((i=r.signal)===null||i===void 0)&&i.aborted)||!Cr.includes(r.method))throw u;if(s&&n<xr){let h=Sr(n);n++,await Tr(h,r.signal);continue}throw u}if(ln(r.method,c.status,n,s)){var o,a;let u=(o=(a=c.headers)===null||a===void 0?void 0:a.get("Retry-After"))!==null&&o!==void 0?o:null,h=u!==null?Math.max(0,parseInt(u,10)||0)*1e3:Sr(n);await c.text(),n++,await Tr(h,r.signal);continue}return c}}var cn=class{constructor(t){var e,r,s,n,i;this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=t.method,this.url=t.url,this.headers=new Headers(t.headers),this.schema=t.schema,this.body=t.body,this.shouldThrowOnError=(e=t.shouldThrowOnError)!==null&&e!==void 0?e:!1,this.signal=t.signal,this.isMaybeSingle=(r=t.isMaybeSingle)!==null&&r!==void 0?r:!1,this.shouldStripNulls=(s=t.shouldStripNulls)!==null&&s!==void 0?s:!1,this.urlLengthLimit=(n=t.urlLengthLimit)!==null&&n!==void 0?n:8e3,this.retryEnabled=(i=t.retry)!==null&&i!==void 0?i:!0,t.fetch?this.fetch=t.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(t,e){return this.headers=new Headers(this.headers),this.headers.set(t,e),this}retry(t){return this.retryEnabled=t,this}then(t,e){var r=this;if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){let o=this.headers.get("Accept");o==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!o||o==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}let s=this.fetch,i=(async()=>{let o={};r.headers.forEach((l,c)=>{o[c]=l});let a=await Pr(s,r.url.toString(),{method:r.method,headers:o,body:JSON.stringify(r.body,(l,c)=>typeof c=="bigint"?c.toString():c),signal:r.signal},r.retryEnabled);return await r.processResponse(a)})();return this.shouldThrowOnError||(i=i.catch(o=>{var a;let l="",c="",u="",h=o?.cause;if(h){var f,d,p,g;let b=(f=h?.message)!==null&&f!==void 0?f:"",w=(d=h?.code)!==null&&d!==void 0?d:"";l=`${(p=o?.name)!==null&&p!==void 0?p:"FetchError"}: ${o?.message}`,l+=`
 
 Caused by: ${(g=h?.name)!==null&&g!==void 0?g:"Error"}: ${b}`,w&&(l+=` (${w})`),h?.stack&&(l+=`
@@ -1416,10 +1420,10 @@ function wireWriting(){
 }
 function applyWriteFilter(){
  if(mode!=='write')return;
- const isDrawers=wFilter==='drawers',isReview=wFilter==='review';
- show('wDrawers',isDrawers);show('wReview',isReview);
- if(el('writeTools'))el('writeTools').classList.toggle('drawerMode',isDrawers||isReview);
- if(isDrawers||isReview){list('.writing').forEach(p=>p.hidden=true);return}
+ const isDrawers=wFilter==='drawers',isReview=wFilter==='review',isBailu=wFilter==='bailu';
+ show('wDrawers',isDrawers);show('wReview',isReview);show('wBailu',isBailu);
+ if(el('writeTools'))el('writeTools').classList.toggle('drawerMode',isDrawers||isReview||isBailu);
+ if(isDrawers||isReview||isBailu){list('.writing').forEach(p=>p.hidden=true);return}
  list('.example').forEach(n=>{
   const lbl=n.querySelector('label')?.textContent||'';
   const isShort=/小题|提纲|倡议|发言|政务信息|信息稿|自主对策|宣传策划|解释分析/.test(lbl);
@@ -1574,6 +1578,14 @@ const W_REVIEW=[
   ['概括“问题+措施”写什么结构？','多要素组合题优先按【话题成组配对】：1. 问题：…… 对策：……（比先堆所有问题再堆所有对策更清晰，防遗漏且不超字）。'],
   ['程度精度 & 企业表态怎么判？','前置词贴材料程度（“弱/小”别拔高成“缺位”），后面补 4—8 字原词；题干未限定“政府端”时，名企数字工厂/带动理念/合作意愿等常会被概括进对策，压成 8 字带上最保险。'],
  ]],
+ ['⑥ 应用文格式 3 秒判别 & 参评材料复盘（2025 通用卷）',[
+  ['称呼（抬头）什么时候写 & 怎么写？','规则：顶格写，后加中文全角冒号（：），换行空两格写正文！① 面对面/写信动员必写：演讲/发言提纲（“各位村民、乡亲们：”）、倡议书/公开信（“广大市民朋友们：/全村父老乡亲们：”）、感谢信（“尊敬的××：”）、上级通知（“各乡镇（街道）、县直有关部门：”）；② 对外/纯陈述可不写：信息稿、政务信息、简报、宣传策划、一般概括/对策、参评材料/调研报告（标题已写明“F市……参评材料”，直接起导语就行！）。记忆：有明确“说话/发文对象”就喊一声，没有就省 1 行！'],
+  ['落款（单位 + 日期）什么时候写？','口诀：“信书报告要落款，提纲信息新闻免”。① 必写：倡议书、公开信、通知、感谢信、参评材料、调研报告（写单位名如“F市政府”，禁写个人真名；无明确日期统一写“XXXX年XX月XX日”）；② 不写：带“提纲”二字（如2026发言提纲）、信息稿/政务信息/简报/宣传策划、非应用文小题；③ 例外：题干明说“不考虑格式”直接省；格子紧到写不下采分点时先保点！'],
+  ['尾段（结尾句）什么时候写？','① 材料末段给了“下一步/展望/待平衡”必写 1 句（本身是采分点！如“平衡好政企关系，持续深化探索”）；② 动员/沟通类（倡议书、发言提纲、公开信）必写 1 句号召（15—25 字）；③ 汇报/参评/调研报告收 1 句表态；④ 字数极紧的政务信息（≤300字）/概括题，写完最后一条直接句号，别强喊口号！'],
+  ['典型案例 / 参评材料固定壳子','标题（抄全引号主题词：F市“××”建设典型案例参评材料）→ 导语（≤40 字：痛点背景+起始年份+成果斐然：）→ 一、二、三、（前置词+段内 1. 2. 3.）→ 下一步表态（1 句）→ 落款（F市政府 / XXXX年XX月XX日）。站位自称用“我市”比通篇重复“F市”更地道！'],
+  ['2025 嵌入式设施复盘 3 条避坑','① 标题宁分两行居中也别砍主题词（不拆词、“的”不放第二行开头；发言提纲可简写，参评材料/政务信息/倡议书必带全引号主题词！）；② 禁自造简称（别写“嵌服”），有政策/标准/机制原词时砍掉比喻（“开绿色通道”→“完善建筑物功能变更政策及相关标准，解决土地性质问题”）；③ 抄准主体与名词（“街道统筹多社区”别写成“统筹工作人员”；“功能单一的服务设施”别写成“单一综合体”），段 8 补“征集居民意见设立店铺”。'],
+  ['25 格纸“红线控格”公式','目标字数 ÷ 25 = 含标题红线行数（如 450÷25 = 第 18 行末尾）！有落款的应用文提前 2—3 行（第 15—16 行）强制收尾；开头务必压进 35—40 字（删掉“接下来我将从三个方面阐述……”演讲腔），稳省 50—60 格！'],
+ ]],
 ];
 function wireWReview(){
  const box=el('wReviewList');if(!box)return;
@@ -1593,6 +1605,85 @@ function wireWReview(){
  });
 }
 wireWReview();
+const W_BAILU=[
+ ['① 审题四要素 & 阅读勾画（扎马步 2.0）',[
+  ['题干四要素审题法','动词（定题型）+ 作答对象（答什么）+ 材料范围 + 作答要求。概括题：概括/总结/梳理/简述/罗列；对策题：建议/措施/方案/启示；综合分析：理解/阐释/认识/评析/评价；应用文：草拟/撰写/公开信/汇报/提纲。“谈谈/分析”属无效动词，须看后面宾语定题型。'],
+  ['作答要求翻译','条理清晰 = 分条书写 + 每条前置提炼短语；观点明确 = 综合分析/作文亮明核心观点；紧扣材料 = 禁脱离材料主观发挥；简明 = 压字数、留原词、删修饰。'],
+  ['句数 & 字数估算公式','字数 ÷ 25 = 行数；行数 ÷ 2 ± 1 = 句数（两行≈标准一句）。参考：150字≈3—4条、200字≈4条、300字≈4—5条、500字≈6条；300字以下一般不分段换行。'],
+  ['逻辑关键词定位','总结词（因此/简言之/由此可见/换言之）；转折词（但是/然而/反而/却→转折后为核心）；递进词（进一步/尤为/更加/乃至）；并列词（同时/另一方面/此外/分号→尽量全取）；定性词（根本/核心/关键/首要/重中之重）。案例本身一般不单独作答，只用来验证或提炼前句。'],
+  ['总分 vs 并列 & 补救三法','总分关系（首尾总结+小案例+关键词重复）→ 留总不留分；并列关系（并列词/分号/换话题）→ 全取。难段补救：①主题词定位（有问有答即答案）；②高频词圈（同段出现≥2次的有效词）；③首尾相接（长句按逗号取首尾半句）。'],
+  ['就近合并 & 戴小帽三步法','合并优先级：同段内 → 相邻两段 → 同主题小范围跨段（禁隔多段硬凑）。戴小帽（前置提炼词）：①首选段落首尾现成规范词；②再从已勾画关键词提炼短语；③前两步都无效才自创。优先级：材料原词 > 适度转述 > 自主概括；对策题忌直接用“问题”当帽子。'],
+ ]],
+ ['② 单一题 / 归纳概括',[
+  ['核心口诀','寻高频，抓首尾；就近并，戴小帽；宁摘抄，勿自创；有条理，控字数。'],
+  ['标准答题结构','[可选总起短句] 题干对象如下：\n1.【前置提炼词】+ 材料要点（摘抄/精简）；\n2.【前置提炼词】+ 材料要点……'],
+  ['避坑铁律','有问必答、不添材料外信息、禁用口语化表达、各条要点之间不重复交叉。'],
+ ]],
+ ['③ 提出对策',[
+  ['核心口诀','对策详细问题简，形式要求别走眼；材料已给无需疑，源点打捞不冒险。'],
+  ['要不要写问题？（只限 2 种）','① 题干明写“先指出问题”或要求“有针对性”；② 材料有问题但题干虚指（如“面临诸多问题，请提建议”）。除此之外，一律不写问题！'],
+  ['要不要一一对应？','仅当题干明写“分别”谈问题并提对应对策时，按“分”分段（段内先问题再对策，也无需逐条机械对应）；除此之外，一律先集中写问题，后集中写对策。'],
+  ['篇幅比例 & 优先级','问题 : 对策 ≈ 1:2 或 1:3！问题只用小词罗列（缺人才/缺资金/不协调），少写原因危害挤占字数。对策优先级：材料直接对策 > 成功经验借鉴 > 问题/原因反向推导。问题段周边细节也可反推充实对策，写完核对所有问题都被接住。'],
+ ]],
+ ['④ 综合分析（词句解释 / 评价 / 比较）',[
+  ['核心口诀','哪有我分析，还是概括你；逻辑常要求，有序才有理；普遍要解释，关注周围句；不怕题目偏，拼命往上扣。'],
+  ['3W 核心逻辑框架','What（释义/表态） → Why（原因/影响/背景） → How（对策/启示）。释义遵循“就近原则”，在目标词句上下文寻找解释，不要远距离翻找！'],
+  ['观点明确 & 分段要求','区分“解释型”与“判断型”题目；第一句后衔接遵循“两近原则”。字数 200—250 字以下一般不分段；250—300 字以上可清晰分段。'],
+ ]],
+ ['⑤ 公文 / 应用文写作',[
+  ['核心口诀','审题算点数，要点齐全逻辑自现；对策写成大条，答题务必分段；语句通顺连贯，词语灵活串联；看清文种格式，切勿自行删减。'],
+  ['分段“五把钥匙”','①讲逻辑（3W） ②讲顺序 ③讲过渡 ④讲故事 ⑤讲规范。'],
+  ['高频文种共通结构','经验交流、工作汇报、考察报告、倡议书等均以“对策/做法”为主（编者按除外），常用结构：背景/目的（开篇引出） + 对策大条（分段/分条展开） + 结语。先预估要点数再分层；除非题干明说“不考虑格式/提纲/要点”，否则补齐规范标题、称谓、落款。'],
+ ]],
+ ['⑥ 大作文：总论点、分论点与“四张皮”',[
+  ['体裁定位 & 四张皮','不硬拆策论文/政论文，统一以议论文（讲道理、摆事实）为主，议论占 5—8 成；正文中只有倒数第二段可写纯对策段。阅卷“四张皮”：①完整（认识论为主、方法论为辅）；②立意（标题准确、开头≤6行）；③布局谋篇（篇幅均衡、首尾照应）；④论述水平（哲学/管理学原理+政治常识+修辞长短句）。'],
+  ['考场两大结构','方案 1（五段三分，国考/联考首选）：开头 → 分论点1 → 分论点2 → 分论点3 → 结尾。\n方案 2（双分论点，素材少/双要素）：开头 → 过渡段 → 分论点1 → 分论点2 → 对策拓展段 → 结尾。八步破局法：认知→开篇→过渡→论点→论证→收尾→本源→时政。'],
+  ['总论点拟定（安全第一）','以《A》/“A”为题：照抄 A 不自拟；理解一句话自拟：缩写成动宾短语；以 A 为主题/话题：完整照抄，不完整组句；双要素：X 既需要 A 又需要 B / 发挥 A 与 B 双轮驱动。'],
+  ['分论点“拆、近、括、补”四步法','①拆题法（准确率最高）：直接从题干拆 2—3 个并列词；②就近法：从作文给定材料（尤重尾段）找并列词；③概括法：用“创新/服务”等通用词概括非作文材料；④补充法：按主体（政府/市场/社会/群众）或领域（经济/制度/社会/文化/生态）或认识论—实践论—方法论补齐。'],
+  ['长论点四步公式（一行至一行半）','(a)总论点主题词 + (b)分论点关键词 + (c)关键词描述（4+4 四字结构） + (d)意义/影响。铁律：每个分论点必须带总论点主题词（永不跑题），可用“需要/还需/更需/应当”连接。'],
+ ]],
+ ['⑦ 大作文 6 段模板 + 10 哲学 & 10 管理学原理',[
+  ['开头段（≤6—8 行）','①政治背景型：政治句（十四个坚持/十个明确/中国式现代化/系统观念）+ What（关注XX）+ Why（不仅…更是…）+ So（引出总论点）；②案例背景型：概括同向案例（排比≤1行）+ 凡此种种皆说明XX重要 + 重申论点。'],
+  ['破题段（双要素适用）','破题句（A 与 B 相辅相成）+ Why1/Why2（释义、必要性、关系、仿写案例）+ So’（可见 A 与 B 有机统一/不可分割）。'],
+  ['过渡段（反面过渡）','问题句（1/3，“摆诸现实，XX 是一大顽疾”）+ 过渡句（1/2，如实事求是/“没有一座岛是孤立的”）+ Why（原因/危害）+ 结题句（1/2，“必然摔跤/难以落地”）。'],
+  ['分论点论述段公式','分论点主旨句 + 道理阐释（哲学/管理学原理）+ 案例佐证（优先材料案例，名言非必需）+ 影响分析 + 回扣分论点。'],
+  ['对策段（约 10 行，仅倒数第二段）','领起句（如“君子之道，辟如行远必自迩……”）+ How1 + How2 + How’（愿景目标）；也可“反面过渡 + 领起句 + 今后（工作技能与工作态度）”。'],
+  ['结尾段（5—6 行）','收束句（双要素再点关系/援引名言“路虽远，行则将至”）+ 大回归（重申总论点关键词：“……贵在持之以恒，也难在持之以恒”）+ 小回归（重申分论点关键词）+ 升华句（排比：“唯有如此，才能……步伐越迈越矫健”）。'],
+  ['10 个常用哲学原理','①物质与意识 / 实践与认识 ②联系的观点 ③发展的观点 ④一分为二 / 对立统一 ⑤量变质变 ⑥否定之否定（扬弃） ⑦认识论（感性→理性→实践） ⑧内外因 ⑨主次矛盾 ⑩实事求是。'],
+  ['10 个常用管理学原理','①蝴蝶效应（小变化→大发展） ②青蛙现象（忧患意识） ③鳄鱼法则（及时止损） ④鲶鱼效应（良性竞争） ⑤头羊效应（带头示范） ⑥刺猬法则（适度距离） ⑦手表定律（统一标准） ⑧破窗效应（直面修正） ⑨二八定律（抓主要关键） ⑩木桶原理（补齐短板）。'],
+ ]],
+ ['⑧ 笔记来源与说明（公开高赞学习笔记汇总）',[
+  ['提取自 7 篇小红书公开笔记','①《27白鹭申论笔记复盘总结（申论小题）》圣杯月 10-17（408赞） ②《白鹭2027国考小题理论笔记》（扎马步2.0）LuLuLu 09-28（2277赞） ③《白鹭申论全套干货》学习小兜子 08-07（289赞） ④《袁东白鹭公考申论大作文融合模版》圣杯月 11-08（2973赞） ⑤《白鹭2027国考大作文笔记4️⃣》（分论点）LuLuLu 10-04（1379赞） ⑥《白lu老师60天上岸大作文总结》网友红领娟 11-07（1139赞） ⑦《白鹭2027国考大作文笔记6️⃣》（结尾段）LuLuLu 10-05（671赞）。'],
+  ['福建选调适配提醒','福建选调申论大题（70 分）常考汇报材料 / 决策参考 / 对策文章（1000—1500 字），练习时请把“议论文模板”与本页「复盘&万用句」①策论文壳子及「6 大抽屉」结合用！'],
+ ]],
+];
+function wireWBailu(){
+ const box=el('wBailuList');if(!box)return;
+ box.replaceChildren();
+ W_BAILU.forEach(([title,items],i)=>{
+  const det=document.createElement('details');det.className='wDrawerCard';det.open=i===0;
+  const sum=document.createElement('summary'),nm=document.createElement('span'),cnt=document.createElement('small');
+  nm.textContent=title;cnt.textContent=items.length+' 条';sum.append(nm,cnt);
+  const rows=document.createElement('div');rows.className='wDrawerRows';
+  items.forEach(([q,a])=>{
+   const row=document.createElement('div');row.className='wRevItem';
+   const qb=document.createElement('b');qb.textContent=q;
+   const ap=document.createElement('p');ap.textContent=a;
+   row.append(qb,ap);rows.append(row);
+  });
+  det.append(sum,rows);box.append(det);
+ });
+ if(el('wBailuSearch'))el('wBailuSearch').oninput=e=>{
+  const kw=e.target.value.trim().toLowerCase();
+  list('#wBailuList .wDrawerCard').forEach(card=>{
+   const hit=!kw||card.textContent.toLowerCase().includes(kw);
+   card.hidden=!hit;if(kw&&hit)card.open=true;
+  });
+ };
+ if(el('wBailuExpand'))el('wBailuExpand').onclick=()=>list('#wBailuList .wDrawerCard:not([hidden])').forEach(c=>c.open=true);
+ if(el('wBailuCollapse'))el('wBailuCollapse').onclick=()=>list('#wBailuList .wDrawerCard:not([hidden])').forEach(c=>c.open=false);
+}
+wireWBailu();
 setInterval(checkDay,30000);window.addEventListener('focus',checkDay);
 loadLocal();attachPrevious();storeLocal();quizView();
 
